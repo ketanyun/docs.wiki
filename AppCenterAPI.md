@@ -43,9 +43,12 @@
 
 ```graphql
 type Query {
-  # 【A1】查询当前租户应用列表
+  # 【A1】: 查询当前租户应用列表
+  appsAdmin(): [App] 
+  # 【A2】: 查询我可访问的应用列表
   apps(): [App] 
-  
+  # 【P1】: 查询已安装`应用标准件模版`
+  productsAdmin() : [Product] 
 }
 ```
 
@@ -54,6 +57,12 @@ type Query {
 type Mutation {
   # 【A4】：新建应用 
   createApp(): App
+  # 【A5】：删除应用 
+  deleteApp(id: String!): App
+  # 【A6】：更新应用 
+  updateApp(id: String!): App
+  # 【P2】：产品激活 
+  activateApp(product: String!): App 
 }
 ```
 
