@@ -22,15 +22,15 @@
 // TYPE {app} 
 {
     "id":{guid},               // 无意义的唯一id
-    "name":{string},           // 可办事项名称
-    "uri":{string},            // 启动uri
-    "code":{string},           // 应用代码，可用于部分api调用，表示该app的发布版
+    "name":{string},           // 应用机读名称
+    "uri":{string},            // 应用首页uri
+    "text":{string},           // 应用名称
     "abbreviation":{string},   // 缩略名
-    "description":{string},    // 服务摘要
+    "description":{string},    // 应用简介
     "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
     "icon":{uri},              // 图标uri
     "palette":{string},        // 调色板颜色，形如：#ff0000
-    "department":{string},     // 负责院系
+    "department":{string},     // 主管部门描述
     "contact":{string},        // 联系人及其方式描述
     "recommend":{integer},     // 推荐度，整数 
     "rating":{integer},        // 评价汇总，0到100分
@@ -38,6 +38,17 @@
     "system":{string},         // 所属系统 
 }
 ```
+
+
+```javascript
+// TYPE {product} 
+{
+    "id":{guid},               // 无意义的唯一id
+    "name":{string},           // 产品名
+    
+}
+```
+
 
 ## Query
 
