@@ -58,6 +58,8 @@ data:
   OAUTH_CLIENT_ID: str()
   OAUTH_CLIENT_SECRET: str()
   OAUTH_AUTHORITY_URL: str()  # OAuth Authority地址，可能是相对链接，如 /sso/oauth2/
-  OAUTH_INTROSPECT_URL: str() # [OAuth内省](https://oauth.net/2/token-introspection)地址, [RFC7662](https://tools.ietf.org/html/rfc7662
+  OAUTH_INTROSPECT_URL: str() # OAuth内省地址*
 )
 ```
+
+* 注：[OAuth内省](https://oauth.net/2/token-introspection)，规范：[RFC7662](https://tools.ietf.org/html/rfc7662
