@@ -62,4 +62,4 @@ data:
 )
 ```
 
-* 注：[OAuth内省](https://oauth.net/2/token-introspection)，规范：[RFC7662](https://tools.ietf.org/html/rfc7662
+* 注：[OAuth内省](https://oauth.net/2/token-introspection)，规范：[RFC7662](https://tools.ietf.org/html/rfc7662)
