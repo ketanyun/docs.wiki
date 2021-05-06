@@ -17,7 +17,7 @@
 ## QApp 
 
 ```yaml
-apiVersion: enmu("ketanyun.cn/v1alpha1")
+apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enmu("QApp")
 metadata:
   name: str()
