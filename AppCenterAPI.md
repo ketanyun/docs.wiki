@@ -25,6 +25,8 @@
     "name":{string},           // 应用机读名称
     "uri":{string},            // 应用首页uri
     "text":{string},           // 应用名称
+    "kind":{enum},             // 应用类型：[OAuth|Static|Canvas|Workflow|Exam|Survey]
+    "code":{string},           // 应用开发工具端的标识，如client_id、工作流代码等
     "abbreviation":{string},   // 缩略名
     "description":{string},    // 应用简介
     "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
@@ -35,7 +37,14 @@
     "recommend":{integer},     // 推荐度，整数 
     "rating":{integer},        // 评价汇总，0到100分
     "rated":{integer},         // 评价次数
-    "system":{string},         // 所属系统 
+    "system":{string},         // 所属系统
+    "uriAdmin":{ur},           // 管理端uri
+    "uriDevel":{ur},           // 开发端uri
+    "release":{boolean},       // 应用是否发布
+    "visible":{boolean},       // 应用是否可见
+    "created":{long},          // 创建时间
+    "updated":{long},          // 更新时间
+    "product":{Product},       // 可选，由产品创建的应用才会有此信息 
 }
 ```
 
@@ -44,22 +53,33 @@
 // TYPE {product} 
 {
     "id":{guid},               // 无意义的唯一id
-    "name":{string},           // 产品名
-    
+    "name":{string},           // 产品机读名称
+    "text":{string},           // 产品名
+    "uri":{uri},               // product://{name}@{market}
+    "version":{string},        // 版本号，如：20210504
+    "market":{string},         // 应用市场id 
+    "tags":{string},           // 标签
+    "timestamp":{long},        // 产品打包时间
+    "created":{long},          // 安装时间
+    "updated":{long},          // 更新时间
 }
 ```
 
+## Params
+* 通用参数说明：
+  * user：对于用户授权的token无需给出，应用授权token调用用户数据时给出
+  * tenant：对于多租户应用的token中无租户信息时才需给出
 
 ## Query
 
 ```graphql
 type Query {
   # 【A1】: 查询当前租户应用列表
-  appsAdmin(): [App] 
+  appsAdmin(tenant: String, filter:AppFilter): [App] 
   # 【A2】: 查询我可访问的应用列表
-  apps(): [App] 
-  # 【P1】: 查询已安装`应用标准件模版`
-  productsAdmin() : [Product] 
+  apps(user:String, tenant: String): [App] 
+  # 【P1】: 查询已安装 "应用标准件模版"
+  productsAdmin(tenant: String) : [Product] 
 }
 ```
 
@@ -67,11 +87,11 @@ type Query {
 ```graphql
 type Mutation {
   # 【A4】：新建应用 
-  createApp(): App
+  createApp(product:String, text:String!, ... ): App
   # 【A5】：删除应用 
   deleteApp(id: String!): App
-  # 【A6】：更新应用 
-  updateApp(id: String!): App
+  # 【A6】：更新应用：调整名称、分类、上下线
+  updateApp(id: String!, text:String, tags:String, release:String): App
   # 【P2】：产品激活 
   activateApp(product: String!): App 
 }
