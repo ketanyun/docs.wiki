@@ -1,9 +1,12 @@
 # 科探 CRD 定义 
+* 所有CRD均需限定命名空间 
+* 
 
-| 名称 | 作用 |
-|------|------|
-| QApp | - |
-| QCanvas | - |
-| QWorkflow | - |
-| QPost | - |
-| QRole | - |
+| Name | Multitenancy | Explained | 
+|------|------|-----|
+| QApp | `Yes` |- | 
+| QCanvas | `Yes` |- |
+| QWorkflow | `Yes` |- |
+| QPost | `Yes` |- |
+| QRole | `No` |- |
+| [QApi](Services) | `?` | - |
