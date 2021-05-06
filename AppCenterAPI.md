@@ -56,10 +56,11 @@
     "name":{string},           // 产品机读名称
     "text":{string},           // 产品名
     "uri":{uri},               // product://{name}@{market}
-    "version":{string},        // 版本号，如：20210504
+    "commit":{string},         // 机读版本号
+    "version":{string},        // 人读版本号，如20210504
+    "timestamp":{long},        // 产品打包时间
     "market":{string},         // 应用市场id 
     "tags":{string},           // 标签
-    "timestamp":{long},        // 产品打包时间
     "created":{long},          // 安装时间
     "updated":{long},          // 更新时间
 }
