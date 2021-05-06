@@ -14,3 +14,4 @@
 | notification | `REST` | 通知API | `notification` | - |
 | barcode | `REST` | 二维码API | - | - |
 | exportapi | `REST` | 导出API | - | - |
+| wopi | `REST` | 文档在线编辑| - | `hosting/discovery` |
