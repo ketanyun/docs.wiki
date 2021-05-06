@@ -7,9 +7,9 @@
 | QApp | `Yes` |- | 
 | QCanvas | `Yes` |- |
 | QWorkflow | `Yes` |- |
-| QPost | `Yes` |- |
+| QPost | `No?` |- |
 | QRole | `No` |- |
-| [QApi](Services) | `?` | - |
+| [QApi](Service) | `?` | - |
 
 
 # 资源定义
