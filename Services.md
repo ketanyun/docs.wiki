@@ -15,3 +15,20 @@
 | barcode | `REST` | 二维码API | - | - |
 | exportapi | `REST` | 导出API | - | - |
 | wopi | `REST` | 文档在线编辑| - | `hosting/discovery` |
+
+# 服务描述CRD
+
+```yaml
+
+apiVersion: enmu("ketanyun.cn/v1alpha1")
+kind: enmu("QApi")
+metadata:
+  name: str()
+  namespace: str(required=False)
+spec:
+  # 
+  service:
+  
+
+
+```
