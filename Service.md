@@ -21,7 +21,7 @@
 ```yaml
 
 apiVersion: enmu("ketanyun.cn/v1alpha1")
-kind: enmu("QApi")
+kind: enmu("QService")
 metadata:
   name: str()
   namespace: str(required=False)
