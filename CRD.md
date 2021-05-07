@@ -9,7 +9,7 @@
 | QWorkflow | `Yes` |- |
 | QPost | `No?` |- |
 | QRole | `No` |- |
-| [QApi](Service) | `?` | - |
+| [QService](Service) | `?` | - |
 
 
 # 资源定义
