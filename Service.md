@@ -26,7 +26,7 @@ metadata:
   name: str()
   namespace: str(required=False)
 spec:
-  # 
+  # 待完善
   service:
   
 
