@@ -5,7 +5,7 @@
 | infoplus | `REST` `GraphQL` | 流程应用开发工具 | `task` 等 | `/apis/v2[d]/` `/apis/v3/` |
 | maker | `GraphQL` | 数据应用开发工具 | `?` | - | 
 | answer | `GraphQL` |  问卷开发工具 | `?` | `/api/v1[d]/` |
-| oauth | `GraphQL` | OAuth和OIDC服务 | `openid` `introspect` | `.well-known/openid-configuration`
+| oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `.well-known/openid-configuration`
 | sso |  `REST` | 身份认证API | `profile` 等 | - | 
 | iga |  `GraphQL` | 身份平台API | `data` | - | 
 | taskapi | `GraphQL` | 待办中心API | `?` | - | 
