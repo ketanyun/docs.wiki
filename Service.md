@@ -48,5 +48,20 @@ spec:
   tenant:
     name: str()           # 租户code
     multitenancy: bool()  # 为true时，租户必须为 "localhost"
+```
 
+# ConfigMap规范  
+* 服务注册或者删除后，应在云原生环境中自动配置ConfigMap，其格式为：
+
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qservice-discovery-cm
+data:
+  OAUTH_CLIENT_ID: str()
+  OAUTH_CLIENT_SECRET: str()
+  OAUTH_AUTHORITY_URL: str()  # OAuth Authority地址，可能是相对链接，如 /sso/oauth2/
+  OAUTH_INTROSPECT_URL: str() # OAuth内省地址*
 ```
