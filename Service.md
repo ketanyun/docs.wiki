@@ -2,11 +2,11 @@
 
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关 | `data` `acl` | // | 
-| infoplus-v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]/`  |
-| infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3/`  |
+| bus | `GraphQL` | 数据网关 | `data` `acl` | - | 
+| infoplus-v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
+| infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3[d]`  |
 | maker | `GraphQL` | 数据应用开发工具 | `?` | `?` | 
-| answer | `GraphQL` |  问卷开发工具 | `?` | `api/v1[d]/` |
+| answer | `GraphQL` |  问卷开发工具 | `?` | `api/v1[d]` |
 | oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 身份认证API | `profile` 等 | - | 
 | iga |  `GraphQL` | 身份平台API | `data` | - | 
@@ -36,9 +36,17 @@ metadata:
   name: str()
   namespace: str(required=False)
 spec:
-  # 待完善
+  # 服务信息 
   service:
-  
-
+    name: str()                       # 服务名，参考上表，用于服务发现 
+    kind: enum("REST", "GraphQL")
+    text: str()                       # 友好的服务名
+    description: str(required=False)  # 描述
+    uri: str(required=False)          # 对外提供服务的地址，可选
+    backend: str()                    # 后端实际地址，即 EndPoint 
+  # 多租信息
+  tenant:
+    name: str()           # 租户code
+    multitenancy: bool()  # 为true时，租户必须为 "localhost"
 
 ```
