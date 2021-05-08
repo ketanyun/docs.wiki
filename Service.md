@@ -1,11 +1,13 @@
 # 服务发现
 
-| 服务名 | Type | Explained | Scope | EndPoint |
+| 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| infoplus | `REST` `GraphQL` | 流程应用开发工具 | `task` 等 | `/apis/v2[d]/` `/apis/v3/` |
-| maker | `GraphQL` | 数据应用开发工具 | `?` | - | 
-| answer | `GraphQL` |  问卷开发工具 | `?` | `/api/v1[d]/` |
-| oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `.well-known/openid-configuration`
+| bus | `GraphQL` | 数据网关 | `data` `acl` | // | 
+| infoplus-v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]/`  |
+| infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3/`  |
+| maker | `GraphQL` | 数据应用开发工具 | `?` | `?` | 
+| answer | `GraphQL` |  问卷开发工具 | `?` | `api/v1[d]/` |
+| oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 身份认证API | `profile` 等 | - | 
 | iga |  `GraphQL` | 身份平台API | `data` | - | 
 | taskapi | `GraphQL` | 待办中心API | `?` | - | 
@@ -14,7 +16,15 @@
 | notification | `REST` | 通知API | `notification` | - |
 | barcode | `REST` | 二维码API | - | - |
 | exportapi | `REST` | 导出API | - | - |
-| wopi | `REST` | 文档在线编辑| - | `hosting/discovery` |
+| wopi | `REST` | 文档在线编辑| - | - |
+
+* `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
+* `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
+* EndPoint可配置为相对路径或者绝对路径，默认应使用相对路径，但各服务的确存在于不同域名时，使用绝对路径
+* 有些服务自身存在服务发现，这包括：
+  * oauth服务发现地址：`.well-known/openid-configuration`
+  * wopi服务发现地址：`hosting/discovery`
+
 
 # 服务描述CRD
 
