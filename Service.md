@@ -3,8 +3,9 @@
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
 | bus | `GraphQL` | 数据网关 | `data` `acl` | - | 
-| infoplus-v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
+| infoplus_v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3[d]`  |
+| infoplus_data | `GraphQL` | 流程数据 | `?` | `apis/v3[d]`  |
 | maker | `GraphQL` | 数据应用开发工具 | `?` | `?` | 
 | answer | `GraphQL` |  问卷开发工具 | `?` | `api/v1[d]` |
 | oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
@@ -61,8 +62,12 @@ metadata:
   name: qservice-discovery
   namespace: {{ .Release.Namespace }}
 data:
-  OAUTH_CLIENT_ID: str()
-  OAUTH_CLIENT_SECRET: str()
-  OAUTH_AUTHORITY_URL: str()  # OAuth Authority地址，可能是相对链接，如 /sso/oauth2/
-  OAUTH_INTROSPECT_URL: str() # OAuth内省地址*
+  # OAuth 服务 
+  OAUTH_AUTHORITY_URL: str()  # OAuth Authority 地址
+  OAUTH_INTROSPECT_URL: str() # OAuth 内省地址
+  OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
+  OAUTH_TOKN_URL: str()       # OAuth Token 地址
+  # 其他服务仅给出 EndPoint 地址
+  {{ Uppercase(服务名) }}_URL: str()      # 其他服务的 EndPoint，可能为相对地址。
+
 ```
