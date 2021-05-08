@@ -58,7 +58,8 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: qservice-discovery-cm
+  name: qservice-discovery
+  namespace: {{ .Release.Namespace }}
 data:
   OAUTH_CLIENT_ID: str()
   OAUTH_CLIENT_SECRET: str()
