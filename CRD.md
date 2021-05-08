@@ -54,6 +54,8 @@ spec:
 ```yaml
 apiVersion: v1
 kind: Secret
+metadata:
+  name: qapp-secret-{{ .Release.name }}
 data:
   OAUTH_CLIENT_ID: str()
   OAUTH_CLIENT_SECRET: str()
