@@ -18,7 +18,7 @@
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
-kind: enmu("QApp")
+kind: enum("QApp")
 metadata:
   name: str()
   namespace: str(required=False)
@@ -26,12 +26,12 @@ spec:
   # 定义需要哪些oauth的scope
   oauth:
     scopes:
-      - name: enmu("data", "openid", "...")
+      - name: enum("data", "openid", "...")
         grant_types:
-          client_credentials: enmu("required", "optional", required=False)
-          authorization_code: enmu("required", "optional", required=False)
-          implicit: enmu("required", "optional", required=False)
-          password: enmu("required", "optional", required=False)
+          client_credentials: enum("required", "optional", required=False)
+          authorization_code: enum("required", "optional", required=False)
+          implicit: enum("required", "optional", required=False)
+          password: enum("required", "optional", required=False)
   # 定义产品化程度
   product:
     # 产品代码，仅产品化需要
