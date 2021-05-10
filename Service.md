@@ -31,8 +31,8 @@
 
 ```yaml
 
-apiVersion: enmu("ketanyun.cn/v1alpha1")
-kind: enmu("QService")
+apiVersion: enum("ketanyun.cn/v1alpha1")
+kind: enum("QService")
 metadata:
   name: str()
   namespace: str(required=False)
