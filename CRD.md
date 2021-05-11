@@ -4,7 +4,7 @@
 
 | Name | Multitenancy | Explained | 
 |------|------|-----|
-| QApp | `Yes` |- | 
+| [QApp](#QApp) | `Yes` |- | 
 | QCanvas | `Yes` |- |
 | QWorkflow | `Yes` |- |
 | QPost | `No?` |- |
@@ -60,5 +60,3 @@ data:
   OAUTH_CLIENT_ID: str()
   OAUTH_CLIENT_SECRET: str()
 ```
-
-* 注：[OAuth内省](https://oauth.net/2/token-introspection)，规范：[RFC7662](https://tools.ietf.org/html/rfc7662)
