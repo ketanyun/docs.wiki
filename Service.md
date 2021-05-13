@@ -13,6 +13,8 @@
 | iga |  `GraphQL` | 身份平台API | `data` | - | 
 | taskapi | `GraphQL` | 待办中心API | `?` | - | 
 | workspace | `GraphQL` | 应用中心（门户）| `?` | - | 
+| knowledge-label | `GraphQL` | 知识标注| - | - |
+| knowledge-bot | `REST` | 知识问答| - | - |
 | fileapi | `REST` | 附件API | `storage` | - |
 | notification | `REST` | 通知API | `notification` | - |
 | barcode | `REST` | 二维码API | - | - |
