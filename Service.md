@@ -25,7 +25,7 @@
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
 * EndPoint可配置为相对路径或者绝对路径，默认应使用相对路径，但各服务的确存在于不同域名时，使用绝对路径
 * 有些服务自身存在服务发现，这包括：
-  * oauth服务发现地址：`.well-known/openid-configuration`
+  * [OpenID Connect服务发现](https://openid.net/specs/openid-connect-discovery-1_0.html)地址：`.well-known/openid-configuration`
   * wopi服务发现地址：`hosting/discovery`
 
 
