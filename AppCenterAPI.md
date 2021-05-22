@@ -44,7 +44,7 @@
     "visible":{boolean},       // 应用是否可见
     "created":{long},          // 创建时间
     "updated":{long},          // 更新时间
-    "template":{AppTemplate},  // 可选，由产品创建的应用才会有此信息 
+    "template":{AppTemplate},  // 可选，由应用模版创建的应用才会有此信息 
 }
 ```
 
