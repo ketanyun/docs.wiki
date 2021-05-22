@@ -31,7 +31,7 @@
     "description":{string},    // 应用简介
     "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
     "icon":{uri},              // 图标uri
-    "palette":{string},        // 调色板颜色，形如：#ff0000
+    "palette":{string},        // 图标调色板颜色，形如：#ff0000
     "department":{string},     // 主管部门描述
     "contact":{string},        // 联系人及其方式描述
     "recommend":{integer},     // 推荐度，整数 
@@ -63,7 +63,7 @@
 ```javascript
 // TYPE {AppVersion} 
 {
-    "name":{string},           // 机读版本号
+    "name":{ID},               // 机读版本号
     "text":{string},           // 人读版本号，如20210504
     "timestamp":{long},        // 版本发布时间
 }
@@ -74,12 +74,13 @@
 {
     "id":{guid},                // 无意义的唯一id
     "name":{string},            // 产品机读名称
-    "text":{string},            // 产品名
+    "text":{string},            // 产品名称
     "market":{                  // 所属应用市场信息，可选
       "name":{ID},                // 应用市场机读代码
       "text":{string},            // 应用市场名称
     },          
     "tags":{string},            // 标签
+    "created":{long},           // 创建时间
     "updated":{long},           // 更新时间
     "currentVersion":{AppVersion}, // 当前启用版本
     "versions":[{AppVersion}],     // 版本列表
@@ -100,7 +101,7 @@ type Query {
   apps(tenant: String, filter:AppFilter): [App!] 
   # 【A2】: 查询我可访问的应用列表
   userApps(user:String, tenant: String): [App!] 
-  # 【P1】: 查询已安装 "应用标准件模版"
+  # 【T1】: 查询已安装 "应用标准件模版"
   appTemplates(tenant: String) : [AppTemplate!] 
 }
 ```
@@ -114,7 +115,7 @@ type Mutation {
   deleteApp(id: String!): App
   # 【A6】：更新应用：调整名称、分类、上下线
   updateApp(id: String!, text:String, tags:String, release:String): App
-  # 【P2】：产品激活。如不指定版本，使用当前发布版本
+  # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
   activateApp(template: String!, version:String): App 
 }
 ```
