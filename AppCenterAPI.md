@@ -75,7 +75,6 @@
     "id":{guid},                // 无意义的唯一id
     "name":{string},            // 产品机读名称
     "text":{string},            // 产品名
-    "timestamp":{long},         // 产品打包时间
     "market":{                  // 所属应用市场信息，可选
       "name":{ID},                // 应用市场机读代码
       "text":{string},            // 应用市场名称
