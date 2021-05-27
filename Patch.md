@@ -11,6 +11,8 @@
   * 每个patch顺序执行，后者作用在前者的结果上 
   * 原子性：对于一组patch，任何一个patch执行失败，需保持原对象不变 
 
+# 格式定义 
+
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QPatch")
@@ -19,16 +21,63 @@ metadata:
   namespace: str(required=False)
 spec:
   patches:
-    # add: 在path处增加一个值，path需选中唯一节点
-    # remove: 删除选中
-    # replace: 
-    # move:
-    # copy:
+    # add: 在 path 处增加一个值，path需选中唯一节点
+    # remove: 删除 path 选中的所有值
+    # replace: 替换 path 选中的指，等价于 remove(path) & add(path, value)
+    # move: 将 from 移动到 path，等价于 add(path, value=remove(from))
+    # copy: 将 from 复制到 path，等价于 add(path, value=select(from))
     - op: enum("add", "remove", "replace", "move", "copy")
+      # 对象位置查询，详见后续章节解释 
       path: str()
-      value: any() 
-      error: enum("ignore", required=False) 
-
-
-
+      # 操作位置，仅对 add 有效，不设置时要求 path 不存在。
+      pos: enum("after", "before", "child", required=False)
+      # 任意对象。在某些情况下如果类型和要操作位置的类型不匹配，产生 "type_mismatch" 错误
+      value: object() 
+      # 仅当 move/copy 必须
+      from: str(required=False) 
+      # 忽略某些错误
+      # any: 任意错误，出错相当于本次 `op` 被忽略 
+      # replace: add 时如 path 存在，则 replace
+      # add: replace 时如 path 不存在，则 add 
+      # miss: remove/replace/move/copy 时 path/from 无法匹配任何位置 
+      suppress: [ enum("any", "create", "overwrite", "miss") ] 
 ```
+
+# Path语法示例 
+  
+* 范例对象
+```json
+{
+   "foo": "bar",
+   "baz": [ "foo", "bar", "qux" ], 
+   "animals": [
+      { "name": "cow", "total": 10 }, 
+      { "name": "cat", "total": 20 }
+   ]
+}
+```
+
+* 示例操作列表 
+
+```javascript
+[
+  // 根对象下增加 "qux": [ ]
+  { "op":"add", "path":"/qux", "value":[ ] }, 
+  // 删除 baz 数组内所有元素 
+  { "op":"remove", "path":"/baz/*" },  
+  // 替换 animals 数组下 name为cow 对象的 total为15
+  { "op":"replace", "path":"/animals/@cow/total", "value": 15 }, 
+]
+```
+* 替换后效果：
+```json 
+{
+   "foo": "bar",
+   "baz": [ ], 
+   "animals": [
+      { "name": "cow", "total": 15 }, 
+      { "name": "cat", "total": 20 }
+   ],
+   "quz": [ ]
+```
+
