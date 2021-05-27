@@ -5,10 +5,10 @@
 | Name | Multitenancy | Explained | 
 |------|------|-----|
 | [QApp](#QApp) | `Yes` | OAuth应用 | 
+| [QService](Service) | `Yes` | 服务注册 |
 | QCanvas | `Yes` | 数据应用 |
 | QWorkflow | `Yes` | 流程应用 |
-| [QService](Service) | `Yes` | 服务注册 |
-| [QPatch](Patch) | `?` | 补丁 |
+| [QPatch](Patch) | `?` | 应用补丁 |
 
 # 资源定义
 
