@@ -4,11 +4,11 @@
 
 | Name | Multitenancy | Explained | 
 |------|------|-----|
-| [QApp](#QApp) | `Yes` |- | 
-| QCanvas | `Yes` |- |
-| QWorkflow | `Yes` |- |
-| [QService](Service) | `Yes` | - |
-| [QPatch](Patch) | `?` | - |
+| [QApp](#QApp) | `Yes` | OAuth应用 | 
+| QCanvas | `Yes` | 数据应用 |
+| QWorkflow | `Yes` | 流程应用 |
+| [QService](Service) | `Yes` | 服务注册 |
+| [QPatch](Patch) | `?` | 补丁 |
 
 # 资源定义
 
