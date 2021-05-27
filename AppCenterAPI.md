@@ -116,7 +116,7 @@ type Mutation {
   # 【A6】：更新应用：调整名称、分类、上下线
   updateApp(id: String!, text:String, tags:String, release:String): App
   # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
-  activateApp(template: String!, version:String): App 
+  activateApp(template: String!, version:String, patch:String): App 
 }
 ```
-
+* 注：应用模版激活中patch参数，参考[QPatch协议](QPatch)
