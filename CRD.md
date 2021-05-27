@@ -7,10 +7,8 @@
 | [QApp](#QApp) | `Yes` |- | 
 | QCanvas | `Yes` |- |
 | QWorkflow | `Yes` |- |
-| QPost | `No?` |- |
-| QRole | `No` |- |
-| [QService](Service) | `?` | - |
-
+| [QService](Service) | `Yes` | - |
+| [QPatch](Patch) | `?` | - |
 
 # 资源定义
 
