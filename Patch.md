@@ -1,4 +1,4 @@
-# Patch协议 
+# QPatch协议 
 * 本协议描述如何变更一个对象(Object)
 * Object可以是JSON格式、YAML格式、XML格式，或者任何面向对象的编程语言中的对象
 * 协议参考：
