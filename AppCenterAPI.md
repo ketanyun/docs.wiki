@@ -119,4 +119,4 @@ type Mutation {
   activateApp(template: String!, version:String, patch:String): App 
 }
 ```
-* 注：应用模版激活中patch参数，参考[QPatch协议](QPatch)
+* 注：应用模版激活中patch参数，参考[QPatch协议](Patch)
