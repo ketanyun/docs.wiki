@@ -45,11 +45,10 @@ spec:
 # Path语法
 
 ```properties
-# 路径由分隔符和片段交替构成
-path = path-separator /
-       *(path-separator segment)
+# 路径由分隔符和片段交替构成，仅分隔符表示根对象
+path = separator / *(separator segment)
 # 分隔符区分单层和多层
-path-separator = / or //
+separator = / or //
 # 片段分为常量、数组查询、通配符
 segment = literal / query / *
 # 数组查询可按属性或name或下标（非负整数）
