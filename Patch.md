@@ -52,12 +52,12 @@ path = path-separator /
 path-separator = / or //
 # 片段分为常量、数组查询、通配符
 segment = literal / query / *
-# 数组查询可按属性或name
-array-query = name-query / prop-query
-# 等价于 @name = literal
-name-query = @literal
-# 按属性查询
-prop-query = [@prop = literal]
+# 数组查询可按属性或name或下标（非负整数）
+array-query = prop-query / name-query / index
+# 按属性值查询
+prop-query = [@prop = value]
+# 等价于［@name = value］
+name-query = @value
 
 ```
 
