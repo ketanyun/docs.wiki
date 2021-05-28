@@ -37,13 +37,31 @@ spec:
       from: str(required=False) 
       # 忽略某些错误
       # any: 任意错误，出错相当于本次 `op` 被忽略 
-      # replace: add 时如 path 存在，则 replace
-      # add: replace 时如 path 不存在，则 add 
+      # overwrite: add 时如 path 存在，则 replace 
       # miss: remove/replace/move/copy 时 path/from 无法匹配任何位置 
-      suppress: [ enum("any", "create", "overwrite", "miss") ] 
+      suppress: [ enum("any", "overwrite", "miss") ] 
 ```
 
-# Path语法示例 
+# Path语法
+
+```properties
+# 路径由分隔符和片段交替构成
+path = path-separator /
+       *(path-separator segment)
+# 分隔符区分单层和多层
+path-separator = / or //
+# 片段分为常量、数组查询、通配符
+segment = literal / query / *
+# 数组查询可按属性或name
+array-query = name-query / prop-query
+# 等价于 @name = literal
+name-query = @literal
+# 按属性查询
+prop-query = [@prop = literal]
+
+```
+
+# 示例 
   
 * 范例对象
 ```json
