@@ -110,13 +110,13 @@ type Query {
 ```graphql
 type Mutation {
   # 【A4】：新建应用 
-  createApp(product:String, text:String!, ... ): App
+  createApp(user:String, tenant: String, product:String, text:String!, ... ): App
   # 【A5】：删除应用 
-  deleteApp(id: String!): App
+  deleteApp(user:String, tenant: String, id: String!): App
   # 【A6】：更新应用：调整名称、分类、上下线
-  updateApp(id: String!, text:String, tags:String, release:String): App
+  updateApp(user:String, tenant: String, id: String!, text:String, tags:String, release:String): App
   # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
-  activateApp(template: String!, version:String, patch:String): App 
+  activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App 
 }
 ```
 * 注：应用模版激活中patch参数，参考[QPatch协议](Patch)
