@@ -6,8 +6,9 @@
 |------|------|-----|
 | [QApp](#QApp) | `Yes` | OAuth应用 | 
 | [QService](Service) | `Yes` | 服务注册 |
-| QCanvas | `Yes` | 数据应用 |
+| [QCanvas](QCanvas) | `Yes` | 数据应用 |
 | QWorkflow | `Yes` | 流程应用 |
+| [QForm](QForm) | `?` | 表单界面定义，被数据应用、流程应用等所引用 |
 | [QPatch](Patch) | `?` | 应用补丁 |
 
 # 资源定义
