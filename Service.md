@@ -2,7 +2,7 @@
 
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关 | `data` `acl` | builtin | 
+| bus | `GraphQL` | 数据网关 | `data` `acl` | `builtin` | 
 | infoplus_v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | `apis/v3[d]`  |
