@@ -2,7 +2,7 @@
 
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关 | `data` `acl` | - | 
+| bus | `GraphQL` | 数据网关 | `data` `acl` | builtin | 
 | infoplus_v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程应用开发工具 | `task` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | `apis/v3[d]`  |
@@ -10,7 +10,10 @@
 | answer | `GraphQL` |  问卷开发工具 | `?` | `api/v1[d]` |
 | oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 身份认证API | `profile` 等 | - | 
-| iga |  `GraphQL` | 身份平台API | `data` | - | 
+| hub |  `GraphQL` | 数据源服务API | `data` | - | 
+| catalog |  `GraphQL` | 数据目录API | `data` | - |
+| iam |  `GraphQL` | 身份访问控制管理API | `data` | - |  
+| iga |  `GraphQL` | 身份治理API | `data` | - | 
 | taskapi | `GraphQL` | 待办中心API | `?` | - | 
 | workspace | `GraphQL` | 应用中心（门户）| `?` | - | 
 | knowledge-label | `GraphQL` | 知识标注| - | - |
