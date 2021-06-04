@@ -1,5 +1,5 @@
 # 概述  
-* 本文档描述平台在 `kubernetes` 中安装的自展过程 
+* 本文档描述科探云平台在 `kubernetes` 中安装的自展过程 
 
 # Bootstrap API
 * 所有需要处理 [Ketanyun CRD](Home) 的 [服务模块](QService)，均需实现此API 
