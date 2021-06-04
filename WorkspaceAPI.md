@@ -1,4 +1,4 @@
-# 应用中心API 
+# 工作区(应用中心)API
 * 旨在定义产品的安装激活和应用的管理接口 
 * 采用GraphQL协议及其[扩展要求](https://github.com/infoplus/canvas-docs/wiki/Provider) 
 * 采用OAuth2协议进行接口授权
