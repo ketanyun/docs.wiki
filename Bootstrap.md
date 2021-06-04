@@ -46,7 +46,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * `KUBECONFIG`：用于连接 `kubernetes` 集群的权限 
 * 处理逻辑：
   * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
-  * 资源对应的服务：通过资源的 metadata.labels.service 获得服务处理程序（如无则不调用），调用该服务的 Bootstrap API 
+  * 通过资源的 metadata.labels.service 获得该资源的 Bootstrap API。如未提供此 label 则无需调用
   * 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥。
   * 对于 QService，调用成功后生成 configmap(`qservice-discovery`) 
   * 对于 QApp，调用成功后生成 secret(`qapp-secret-{{ .Release.name }}`) 
