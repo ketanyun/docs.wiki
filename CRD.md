@@ -1,20 +1,5 @@
-# 科探 CRD 定义 
-* 所有CRD均需限定命名空间 
-* 
-
-| Name | Multitenancy | Explained | 
-|------|------|-----|
-| [QApp](#QApp) | `Yes` | OAuth应用 | 
-| [QService](Service) | `Yes` | 服务注册 |
-| [QRole](Role) | `?` | 描述ACL |
-| [QCanvas](QCanvas) | `Yes` | 数据应用 |
-| QWorkflow | `Yes` | 流程应用 |
-| [QForm](QForm) | `?` | 表单界面定义，被数据应用、流程应用等所引用 |
-| [QPatch](Patch) | `?` | 应用补丁 |
-
-# 资源定义
-
-## QApp 
+# QApp 
+* 定义一个应用。
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
