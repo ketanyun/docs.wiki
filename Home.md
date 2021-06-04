@@ -9,6 +9,6 @@
 | [QService](QService) | `Yes` | 服务注册 |
 | [QRole](QRole) | `?` | 描述ACL |
 | [QCanvas](QCanvas) | `Yes` | 数据应用 |
-| QWorkflow(QWorkflow) | `Yes` | 流程应用 |
+| [QWorkflow](QWorkflow) | `Yes` | 流程应用 |
 | [QForm](QForm) | `?` | 表单界面定义，被数据应用、流程应用等所引用 |
 | [QPatch](Patch) | `?` | 应用补丁 |
