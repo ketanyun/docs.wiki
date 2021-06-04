@@ -41,6 +41,8 @@ kind: enum("QService")
 metadata:
   name: str()
   namespace: str(required=False)
+  labels:
+    service: "bus"                    # 指定处理QService资源的Bootstrap服务
 spec:
   # 服务信息 
   service:
@@ -73,6 +75,9 @@ data:
   OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
   OAUTH_TOKN_URL: str()       # OAuth Token 地址
   # 其他服务仅给出 EndPoint 地址
-  {{ Uppercase(服务名) }}_URL: str()      # 其他服务的 EndPoint，可能为相对地址。
+  BUS_URL: str()              # BUS 服务地址 
+  MAKER_URL: str()            # MAKER 服务地址
+  ... 
+  {{ Uppercase(服务名) }}_URL: str()   # 其他服务的 EndPoint，可能为相对地址。
 
 ```
