@@ -18,7 +18,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 |----------:|:------|:---------------|
 | type | `enum` | `QApp`、`QResource` 等，参考 [Ketanyun CRD](Home) |
 | name | `String` | 该资源名称 |
-| resource | `json` or `yaml`? | CR完整内容 |
+| resource | `json` or `yaml` | CR完整内容 |
 | context  | `json` | 上下文数据，视具体接口而定 |
 
 * 数据类型(待完善) 
