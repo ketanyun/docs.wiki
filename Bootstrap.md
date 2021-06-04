@@ -1,6 +1,5 @@
 # 概述  
 * 本文档描述平台在 `kubernetes` 中安装的自展过程 
-* 自展token设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) ，实际字段不同。
 
 # Bootstrap API
 * 所有需要处理 [Ketanyun CRD](Home) 的 [服务模块](QService)，均需实现此API 
@@ -10,7 +9,7 @@
 * BootstrapAPI 采用 `REST风格`，格式：
 
 ```php
-# 支持增删改，不支持"查"
+# 支持增删改查。查询操作目前尚无需支持。
 CRUD "bootstrap/{type}/{name}" @returns CustomResource
 ```
 * 参数表 
@@ -34,18 +33,53 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 
 # 安装过程 
 ## 1. `kubernetes` + `helm` 
-## 2. `installer`（helm包）
-* 内容：所有CRD + deploy + svc + ingress + secret(`bootstrap-token`) 
+## 2. Chart: `installer`
+* 内容：
+  * 所有CRD
+  * QApp(`installer`) ：在后续`sso`服务启动后自展、并获取其密钥使用。
+  * secret(`bootstrap-token`) ：用于`sso`服务启动前的验证。设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) 
+  * deploy(`installer`) 
+  * svc(`installer`) 
+  * ingress：需通过 helm values 提供域名。
 * 环境变量：
   * `BOOTSTRAP_TOKEN`：随机字符串，通过 envFrom: `bootstrap-token` 配置。
   * `KUBECONFIG`：用于连接 `kubernetes` 集群的权限 
 * 处理逻辑：
-  * 使用 `sa` 登录，尽管
-  * 
-## 3. `sso` (helm包）
-* 内容：QService(`sso` + `iam`) + deploy + svc 
-* 环境变量 `INSTALLER_TOKEN`，envFrom `installer-config`  
+  * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
+  * 资源对应的服务：通过资源的 metadata.labels.service 获得服务处理程序（如无则不调用），调用该服务的 Bootstrap API 
+  * 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥。
+  * 对于 QService，调用成功后生成 configmap(`qservice-discovery`) 
+  * 对于 QApp，调用成功后生成 secret(`qapp-secret-{{ .Release.name }}`) 
+## 3. Chart: `sso`（处理QApp) 
+* 内容：
+  * QService(`oauth` `sso` `iam`)
+  * deploy(`sso` `apis`) + svc(`sso` `apis`) 
+* 环境变量 `BOOTSTRAP_TOKEN`，通过 envFrom: `bootstrap-token` 配置。
+* 资源 QService(`oauth`)，不指定 metadata.labels.service 
 * `sso`模块的[Bootstrap API](#BootstrapAPI) 需支持通过 `INSTALLER_TOKEN` 验证 
-## 4. `hub`（helm包）
-* 内容：QService(`hub`) + deploy + svc 
-* 
+## 4. Chart: `bus`
+* 内容：
+  * QApp(`bus`) 
+  * QService(`bus`) ：自展定义自身服务 
+  * deploy(`bus`) + svc(`bus`)
+* 环境变量：来自 configmap(`qservice-discovery`) 和 secret(`qapp-secret-{{ .Release.name }}`) 
+* 无特殊初始化逻辑 
+## 5. Chart: `maker`
+* 内容：
+  * QApp(`maker`)
+  * QService(`maker`) 
+  * QCanvas(`maker`)：自展定义自身权限
+  * 其他：deploy(`maker`) + svc(`maker`) 
+## 6. Chart: `console` 
+* 内容：
+  * QApp(`console`)
+  * QCanvas(`console`)：自展定义自身权限
+  * 其他：deploy(`console`) + svc(`console`) 
+## 7. 其他应用（略） 
+
+# 租户创建过程
+1. 登录 `installer` -> 租户管理：选择创建租户
+2. 输入 `租户编码`、`租户名称`、`管理员用户名`、`管理员密码`、`管理员岗位`，创建租户 
+3. `installer` 正常调用 `sso` 服务，依次 新建租户、新建用户、设置岗位
+4. `sso`通过 [消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ) 发布 `tenant.created` 等消息 
+5. 其他系统响应此消息，初始化内部数据。
