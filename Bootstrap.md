@@ -1,6 +1,6 @@
 # 概述  
 * 本文档描述平台在 `kubernetes` 中安装的自展过程 
-* 自展token设计参考[Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#bootstrap-tokens) 
+* 自展token设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) ，实际字段不同。
 
 # Bootstrap API
 * 所有需要处理 [Ketanyun CRD](Home) 的 [服务模块](QService)，均需实现此API 
@@ -40,7 +40,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * `BOOTSTRAP_TOKEN`：随机字符串，通过 envFrom: `bootstrap-token` 配置。
   * `KUBECONFIG`：用于连接 `kubernetes` 集群的权限 
 * 处理逻辑：
-  * 试用 `sa` 登录，尽管
+  * 使用 `sa` 登录，尽管
   * 
 ## 3. `sso` (helm包）
 * 内容：QService(`sso` + `iam`) + deploy + svc 
