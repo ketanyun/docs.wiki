@@ -42,7 +42,8 @@ metadata:
   name: str()
   namespace: str(required=False)
   labels:
-    service: "bus"                    # 指定处理QService资源的Bootstrap服务
+    # 指定处理 QService 资源的 Bootstrap 服务为 `bus`。注意 `oauth` 服务无需指定。
+    service: "bus"
 spec:
   # 服务信息 
   service:
