@@ -18,10 +18,10 @@
 | workspace | `GraphQL` | 应用中心（门户）| `?` | - | 
 | knowledge-label | `GraphQL` | 知识标注| - | - |
 | knowledge-bot | `REST` | 知识问答| - | - |
-| fileapi | `REST` | 附件API | `storage` | - |
+| file | `REST` | 附件API | `storage` | - |
 | notification | `REST` | 通知API | `notification` | - |
 | barcode | `REST` | 二维码API | - | - |
-| exportapi | `REST` | 导出API | - | - |
+| export | `REST` | 导出API | - | - |
 | wopi | `REST` | 文档在线编辑| - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
