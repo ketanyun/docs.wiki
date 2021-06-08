@@ -47,7 +47,8 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: qapp-secret-{{ .Release.name }}
+type: Opaque
 data:
-  OAUTH_CLIENT_ID: str()
-  OAUTH_CLIENT_SECRET: str()
+  OAUTH_CLIENT_ID: base64()
+  OAUTH_CLIENT_SECRET: base64)
 ```
