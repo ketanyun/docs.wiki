@@ -46,6 +46,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 * 环境变量：
   * `BOOTSTRAP_TOKEN`：随机字符串，通过 envFrom: `bootstrap-token` 配置。
   * `KUBECONFIG`：用于连接 `kubernetes` 集群的权限 
+  * `NAMESPACE`：当前installer所属的命名空间。后续所有操作限定在此命名空间内
 * 处理逻辑：
   * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
   * 通过资源的 metadata.labels.service 获得该资源的 Bootstrap API。如未提供此 label 则无需调用
