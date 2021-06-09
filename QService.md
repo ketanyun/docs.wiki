@@ -74,7 +74,7 @@ data:
   OAUTH_AUTHORITY_URL: str()  # OAuth Authority 地址
   OAUTH_INTROSPECT_URL: str() # OAuth 内省地址
   OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
-  OAUTH_TOKN_URL: str()       # OAuth Token 地址
+  OAUTH_TOKEN_URL: str()       # OAuth Token 地址
   # 其他服务仅给出 EndPoint 地址
   BUS_URL: str()              # BUS 服务地址 
   MAKER_URL: str()            # MAKER 服务地址
