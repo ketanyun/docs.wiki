@@ -10,6 +10,8 @@ metadata:
   labels:
     # 指定处理 QApp 资源的 Bootstrap 服务为 `sso`
     service: "sso"
+    # helm 安装名
+    release: {{ .Release.name }}
 spec:
   # 定义需要哪些oauth的scope
   oauth:
