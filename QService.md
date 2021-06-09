@@ -5,7 +5,7 @@
 | bus | `GraphQL` | 数据网关 | `data` `acl` `bootstrap` | `builtin` | 
 | infoplus_v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程应用开发工具 | `task` `bootstrap` 等 | `apis/v3[d]`  |
-| infoplus_data | `GraphQL` | 流程数据 | `?` | `apis/v3[d]`  |
+| infoplus_data | `GraphQL` | 流程数据 | `?` | |
 | maker | `GraphQL` | 数据应用开发工具 | `bootstrap` | `?` | 
 | answer | `GraphQL` |  问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
