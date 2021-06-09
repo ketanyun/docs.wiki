@@ -4,7 +4,7 @@
 # Bootstrap API
 * 所有需要处理 [Ketanyun CRD](Home) 的 [服务模块](QService)，均需实现此API 
 * 需验证 scope: `bootstrap`，授权模式：`client_credentials`
-* API地址需为 [QService](QService) 中定义的 service.backend 的上级目录（至多到/context-path/）的/bootstrap  
+* API地址需为可以从该服务 [QService](QService) 中定义的 service.backend 拼装，形如： `$schema://$authority/$context-path/bootstrap`
 > 比如，service.backend = `http://svc:8080/api/v3/`，则BootstrapAPI地址为: `http://svc:8080/api/bootstrap` 
 * BootstrapAPI 采用 `REST风格`，格式：
 
