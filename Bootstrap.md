@@ -73,6 +73,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 * 内容：
   * QApp(`maker`)
   * QService(`maker`) 
+  * QRole(`maker`)：只定义 `client_credentials` 的[ACL](ACL)权限
   * QCanvas(`maker`)：自展定义自身权限
   * 其他：deploy(`maker`) + svc(`maker`) 
 ## 6. Chart: `console` 
