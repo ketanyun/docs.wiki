@@ -22,9 +22,6 @@ spec:
           authorization_code: enum("required", "optional", required=False)
           implicit: enum("required", "optional", required=False)
           password: enum("required", "optional", required=False)
-  acl:
-    # 定义当前应用需要哪些 client_credentials 方式的 ACL。其他授权类型的ACL在 QCanvas 中定义
-    roles: list(QRole)
   # 定义产品化程度
   product:
     # 产品代码，仅产品化需要
