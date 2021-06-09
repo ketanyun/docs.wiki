@@ -49,10 +49,10 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * `NAMESPACE`：当前installer所属的命名空间。后续所有操作限定在此命名空间内 
   * `SERVICE_ORIGIN_URL`：服务发现所需的地址，需要完整的 schema://authority 部分 
 * 处理逻辑：
+  * 根据 SERVICE_ORIGIN_URL 生成 configmap(`qservice-discovery`) 
   * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
   * 通过资源的 metadata.labels.service 获得该资源的 Bootstrap API。如未提供此 label 则无需调用
   * 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥。
-  * 根据 SERVICE_ORIGIN_URL 生成 configmap(`qservice-discovery`) 
   * 对于 QService，调用成功后更新 configmap(`qservice-discovery`) 
   * 对于 QApp，调用成功后生成 secret(`qapp-secret-{{ .Release.name }}`) 
 ## 3. Chart: `sso`（处理QApp) 
