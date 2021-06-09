@@ -47,7 +47,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * `BOOTSTRAP_TOKEN`：随机字符串，通过 envFrom: `bootstrap-token` 配置。
   * `KUBECONFIG`：用于连接 `kubernetes` 集群的权限 
   * `NAMESPACE`：当前installer所属的命名空间。后续所有操作限定在此命名空间内 
-  * `SERVICE_ORIGIN_URL`：服务发现所需的地址，需要完整的 schema://authority 部分 
+  * `SERVICE_ORIGIN_URL`：服务发现所需的地址，需要完整的 `$schema://$authority` 部分 
 * 处理逻辑：
   * 根据 SERVICE_ORIGIN_URL 生成 configmap(`qservice-discovery`) 
   * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
@@ -58,7 +58,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 ## 3. Chart: `sso`（处理QApp) 
 * 内容：
   * QService(`oauth` `sso` `iam`)
-  * deploy(`sso` `apis`) + svc(`sso` `apis`) 
+  * deploy(`sso` `apis`) + svc(`sso` `apis`) ：需配置 configmap(`qservice-discovery`)
 * 环境变量 `BOOTSTRAP_TOKEN`，通过 envFrom: `bootstrap-token` 配置。
 * 资源 QService(`oauth`)，不指定 metadata.labels.service 
 * `sso`模块的[Bootstrap API](#BootstrapAPI) 需支持通过 `BOOTSTRAP_TOKEN` 验证 
