@@ -79,7 +79,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 ## 6. Chart: `console` 
 * 内容：
   * QApp(`console`)
-  * QCanvas(`console`)：自展定义自身权限
+  * QCanvas(`console`)
   * 其他：deploy(`console`) + svc(`console`) 
 ## 7. 其他应用（略） 
 
