@@ -51,8 +51,8 @@ spec:
     name: str()                       # 服务名，参考上表，用于服务发现 
     kind: enum("REST", "GraphQL")
     text: str()                       # 友好的服务名
-    description: str(required=False)  # 描述
-    uri: str(required=False)          # 对外提供服务的地址，可选
+    description: str(required=False)  # 描述 
+    uri: str(required=False)          # 对外提供服务的地址。`GraphQL`类型可不给出，默认 /bus/graphql/{service} 
     backend: str()                    # 后端实际地址，即 EndPoint 
   # 多租信息
   tenant:
