@@ -52,7 +52,8 @@ spec:
     kind: enum("REST", "GraphQL")
     text: str()                       # 友好的服务名
     description: str(required=False)  # 描述 
-    uri: str(required=False)          # 对外提供服务的地址。`GraphQL`类型可不给出，默认 /bus/graphql/{service} 
+    # 对外提供服务的地址。`GraphQL`类型可不给出，默认 /bus/graphql/{service} 
+    uri: str(required=False)          
     backend: str()                    # 后端实际地址，即 EndPoint 
   # 多租信息
   tenant:
@@ -71,6 +72,9 @@ metadata:
   name: qservice-discovery
   namespace: {{ .Release.Namespace }}
 data:
+  # 云服务的通用域名，用于后台直接调用服务时做相对路径拼接 
+  # 格式示例：https://example.com
+  SERVICE_ORIGIN: str()            
   # OAuth 服务 
   OAUTH_AUTHORITY_URL: str()  # OAuth Authority 地址
   OAUTH_INTROSPECT_URL: str() # OAuth 内省地址
@@ -81,7 +85,6 @@ data:
   MAKER_URL: str()            # MAKER 服务地址
   ... 
   {{ Uppercase(服务名) }}_URL: str()  # 其他服务的 EndPoint，可能为相对地址。
-  # 云服务的通用域名。用于后台直接调用服务时，相对路径拼接 
-  SERVICE_ORIGIN: str()            # 格式：https://example.com
+  ...
 
 ```
