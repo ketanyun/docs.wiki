@@ -82,6 +82,6 @@ data:
   ... 
   {{ Uppercase(服务名) }}_URL: str()  # 其他服务的 EndPoint，可能为相对地址。
   # 云服务的通用域名。用于后台直接调用服务时，相对路径拼接 
-  SERVICE_ORIGIN_URL: str()            # 格式：https://example.com
+  SERVICE_ORIGIN: str()            # 格式：https://example.com
 
 ```
