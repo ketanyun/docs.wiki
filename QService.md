@@ -14,15 +14,16 @@
 | catalog |  `GraphQL` | 数据目录API | `data` | - |
 | iam |  `GraphQL` | 身份访问控制管理API | `data` `bootstrap` | - |  
 | iga |  `GraphQL` | 身份治理API | `data` | - | 
-| taskapi | `GraphQL` | 待办中心API | `?` | - | 
-| workspace | `GraphQL` | 应用中心（门户）| `?` | - | 
+| taskapi | `GraphQL` | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `?` | - | 
+| workspace | `GraphQL` | [工作区API（门户应用中心）](WorkspaceAPI)| `?` | - | 
 | knowledge-label | `GraphQL` | 知识标注| - | - |
 | knowledge-bot | `REST` | 知识问答| - | - |
-| file | `REST` | 附件API | `storage` | - |
+| file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
 | notification | `REST` | 通知API | `notification` | - |
 | barcode | `REST` | 二维码API | - | - |
-| export | `REST` | 导出API | - | - |
+| export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
 | wopi | `REST` | 文档在线编辑| - | - |
+| signature | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI)| - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
