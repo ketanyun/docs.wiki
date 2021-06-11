@@ -86,6 +86,6 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 # 租户创建过程
 1. 登录 `installer` -> 租户管理：选择创建租户
 2. 输入 `租户编码`、`租户名称`、`管理员用户名`、`管理员密码`、`管理员岗位`，创建租户 
-3. `installer` 正常调用 `sso` 服务，依次 新建租户、新建用户、设置岗位
+3. `installer` 正常调用 `sso` 服务（或者 `bus` ？），依次 新建租户、新建用户、设置岗位
 4. `sso`通过 [消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ) 发布 `tenant.created` 等消息 
 5. 其他系统响应此消息，初始化内部数据。
