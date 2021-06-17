@@ -19,8 +19,6 @@ spec:
   # 所属 QApp 的信息
   app: 
     name: str()             # 所属应用的 name 
-  roles:
-  - name: str()             # 角色名，应用内唯一
 
 #  '主语' 暂不支持，仅支持应用授权(client_credentials)方式
 #  subjects:                 # 限定角色的主语构成，可以为多组 
