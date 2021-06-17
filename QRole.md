@@ -1,8 +1,9 @@
+# Abstract/概述
 * 定义应用角色，用于控制 [ACL](https://github.com/infoplus/canvas-docs/wiki/ACL) 
 * 规范参考：[CanvasApp Role](https://github.com/infoplus/canvas-docs/wiki/Role) 
   * 待完善部分：应用数据权限定义、用于非 CanvasApp 的定义 
 
-# QRole
+# QRole定义 
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
@@ -21,14 +22,14 @@ spec:
   roles:
   - name: str()             # 角色名，应用内唯一
 
-// '主语' 暂不支持，仅支持应用授权(client_credentials)方式
-// subjects:                 # 限定角色的主语构成，可以为多组 
-//    - user: 
-//        name: str(required=False)   # 用户账号，为空或*表示不限制
-//      dept:
-//        name: str(required=False)   # 部门代码，为空或*表示不限制
-//      post:
-//        name: str(required=False)   # 岗位代码，为空或*表示不限制
+#  '主语' 暂不支持，仅支持应用授权(client_credentials)方式
+#  subjects:                 # 限定角色的主语构成，可以为多组 
+#     - user: 
+#         name: str(required=False)   # 用户账号，为空或*表示不限制
+#       dept:
+#         name: str(required=False)   # 部门代码，为空或*表示不限制
+#       post:
+#         name: str(required=False)   # 岗位代码，为空或*表示不限制
   
   rules:               # 规则数组
     - objects: 
