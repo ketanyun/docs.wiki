@@ -41,6 +41,7 @@
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QService")
 metadata:
+  # 服务名不带helm变量，每份部署唯一（而非每次helm install唯一）
   name: str()
   namespace: str(required=False)
   labels:
