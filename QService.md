@@ -9,7 +9,7 @@
 | maker | `GraphQL` | 数据应用开发工具 | `bootstrap` | `?` | 
 | answer | `GraphQL` |  问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
-| sso |  `REST` | 身份认证API | `profile` 等 | - | 
+| sso |  `REST` | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 | - | 
 | hub |  `GraphQL` | 数据源服务API | `data` | - | 
 | catalog |  `GraphQL` | 数据目录API | `data` | - |
 | iam |  `GraphQL` | 身份访问控制管理API | `data` `bootstrap` | - |  
