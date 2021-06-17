@@ -3,7 +3,7 @@
 
 # QCanvas定义
 
-```
+```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QCanvas")
 metadata:
