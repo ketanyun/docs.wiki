@@ -2,13 +2,13 @@
 
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关 | `data` `acl` `bootstrap` | `builtin` | 
+| bus | `GraphQL` | 数据网关内置服务，含[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ) | `data` `acl` `bootstrap` | `builtin` | 
 | infoplus_v2 | `REST` | 流程应用开发工具 | `task` 等 | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程应用开发工具 | `task` `bootstrap` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | |
 | maker | `GraphQL` | 数据应用开发工具 | `bootstrap` | `?` | 
 | answer | `GraphQL` |  问卷开发工具 | `bootstrap` | `api/v1[d]` |
-| oauth | `REST` | OAuth和OIDC服务 | `openid` `introspect` | `oauth2/` | 
+| oauth | `REST` | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 身份认证API | `profile` 等 | - | 
 | hub |  `GraphQL` | 数据源服务API | `data` | - | 
 | catalog |  `GraphQL` | 数据目录API | `data` | - |
@@ -19,11 +19,12 @@
 | knowledge-label | `GraphQL` | 知识标注| - | - |
 | knowledge-bot | `REST` | 知识问答| - | - |
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
-| notification | `REST` | 通知API | `notification` | - |
-| barcode | `REST` | 二维码API | - | - |
+| notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
+| barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
 | export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
-| wopi | `REST` | 文档在线编辑| - | - |
-| signature | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI)| - | - |
+| wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
+| signature | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | - | - |
+| push | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
@@ -84,7 +85,9 @@ data:
   BUS_URL: str()              # BUS 服务地址 
   MAKER_URL: str()            # MAKER 服务地址
   ... 
-  {{ Uppercase(服务名) }}_URL: str()  # 其他服务的 EndPoint，可能为相对地址。
+  # 其他服务的 EndPoint，可能为相对地址。
+  # 服务名转化规则：【1】服务名大写、【2】中划线变下划线
+  {{ 转化后服务名 }}_URL: str()  
   ...
 
 ```
