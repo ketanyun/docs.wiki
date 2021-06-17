@@ -23,8 +23,8 @@
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
 | export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
 | wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
-| signature | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | - | - |
-| push | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | - | - |
+| signature | `REST` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
+| push | `REST` | 通知推送引擎 | - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
