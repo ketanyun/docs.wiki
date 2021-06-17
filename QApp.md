@@ -5,6 +5,7 @@
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QApp")
 metadata:
+  # 命名空间 + 类型(QApp)内唯一，含 helm release 变量，支持同一个产品多次安装
   name: str()
   namespace: str(required=False)
   labels:
