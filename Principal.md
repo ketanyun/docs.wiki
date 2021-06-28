@@ -1,7 +1,7 @@
-# 概述
+# 0. 概述
 * `账号主体`（Principal） 是指企业内机读的、共识的 `人员标识` 
 
-# ​人员结构解释 
+# ​1. 人员结构解释 
 ```graphql
 type User {
  ​# OpenID: 随机生成、人读不友好，为默认账号主体
@@ -18,13 +18,13 @@ type User {
 }
 ```
 
-#  配置逻辑 
+#  2. 配置逻辑 
 * `账号主体` 需满足条件：唯一、稳定（ => 无语义 => 人读不友好）
 * `账号主体` 可配置为 `openid` 或 `身份编码` 
 * `账号主体配置`，可作为 `平台级配置` 或 `租户级配置（不推荐）` 或 `应用级配置`，优先级上后面覆盖前面 
 
-# "身份编码"作为账号主体的影响 
-## 登录逻辑  
+# 3. "身份编码"作为账号主体的影响 
+## 3.1. 对登录逻辑的影响 
 * 登录应用允许登录的用户身份集合`Sa`，用户该次登录合法的身份集合`Su`，则：
   * `Sa ∩ Su = Ø`：报错 
   * `(Sa ∩ Su) 的身份编码集合的元素数 = 1`：使用该`身份编码`
@@ -34,7 +34,7 @@ type User {
   * 如用户使用用户名等`人员属性`登录，则`Su`为用户所有有效的`身份类型岗`的身份集合
   * 如用户使用特定`身份编码`登录，则`Su`为用户符合该`身份编码`的身份集合 
 
-## 对 id_token 的影响
+## 3.2. 对 id_token 的影响
 * id_token 定义参考 [OpenID Connect协议](https://openid.net/specs/openid-connect-core-1_0.html)
 
 * 扩展后的 id_token 格式
@@ -52,17 +52,30 @@ type User {
   "phone_number": str(),
   "nonce": str(),
   "at_hash": str(),
-  # 扩展属性：账号主体。 openid 模式下不给出此域 
-  "account": str(),
-  # 扩展属性：该用户所属的租户代码
-  "tenant": str(),
-  # 扩展属性：身份编码
-  "userCode": str(),
-  # 扩展属性：身份类型
-  "userType": str(),
-  # 扩展属性：会话ID，表示一次登录。多次漫游视为同一会话 
-  "sid": str(), 
-  # 扩展属性：当前会话的多因子列表，空格分隔 
-  "mfa": str(), 
+  # 后续字段均为扩展字段
+  "account": str(),  # 账号主体 
+  "tenant": str(),   # 该用户所属的租户代码
+  "userCode": str(), # 身份编码
+  "userType": str(), # 身份类型
+  "sid": str(),      # 会话ID，表示一次登录。多次漫游视为同一会话 
+  "mfa": str(),      # 当前会话已验证、未过期的多因子列表，空格分隔 
 }
 ```
+
+## 3.3. 对[EnterpriseAPI](https://github.com/infoplus/docs/wiki/EnterpriseAPI)的影响 
+* 当 EnterpriseAPI 被调用时，根据调用者的 access_token 确定所属应用  
+* 对于调用者的应用所配置（含租户、平台配置）的 `账号主体` 决定 /users 和 /occupies 返回内容的用户id 
+* 对于账号主体为`身份编码`的应用，users 按身份编码拆分，occupies 按身份编码复制。
+> 举例：  
+> 对于人员 张三，工号 007、学号 110，则，  
+```javascript 
+users = [ 
+   { account:007, name:张三 }, 
+   { account:110, name:张三 } 
+]
+occupies = [ 
+  { account:007, postCode:教师, userCode:007 }, 
+  { account:007, postCode:学生, userCode:110 }, 
+  { account:110, postCode:教师, userCode:007 }, 
+  { account:110, postCode:学生, userCode:110 }, 
+]
