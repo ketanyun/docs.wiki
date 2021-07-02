@@ -110,5 +110,58 @@ occupies = [
 
 
 
+<table>
+    <thead>
+        <tr>
+            <th>登录方式</th>
+            <th>应用Principal</th>
+            <th>服务Principal</th>
+            <th>登录获取token</th>
+            <th>用户参数</th>
+            <th>网关$ACCOUNT</th>
+            <th>服务内省</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan=4>身份编号</td>
+            <td rowspan=2>身份编号</td>
+            <td>人员ID</td>
+            <td rowspan=2>身份编号</td>
+            <td>身份编号：服务兼容</td>
+            <td>身份转ID</td>
+            <td>身份转ID</td>
+        </tr>
+        <tr>
+            <td>身份编号</td>
+            <td>透传</td>
+            <td>透传</td>
+            <td>身份编号</td>
+        </tr>
+        <tr>
+            <td rowspan=2>人员ID</td>
+            <td>人员ID</td>
+            <td>透传</td>
+            <td>透传</td>
+            <td>人员ID</td>
+        </tr>
+        <tr>
+            <td>身份编号</td>
+            <td>不支持</td>
+            <td>ID转身份</td>
+            <td>ID转身份</td>        
+        </tr>
+        <tr>
+            <td rowspan=4>人员ID</td>
+            <td rowspan=2>身份编号</td>
+            <td>人员ID</td>
+            <td rowspan=2>身份编号：选身份</td>
+            <td>身份编号：服务兼容</td>
+            <td>身份转ID</td>
+            <td>身份转ID</td>     
+        </tr>
 
+
+    </tbody>
+</table>
 
