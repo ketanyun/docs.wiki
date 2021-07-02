@@ -135,7 +135,7 @@ occupies = [
         </tr>
         <tr>
             <td>身份编号</td>
-            <td style="background-color:red">不支持</td>
+            <td>:no_entry:</td>
             <td>ID转身份</td>
             <td>ID转身份</td>        
         </tr>
@@ -164,11 +164,10 @@ occupies = [
         </tr>
         <tr title="row-8">
             <td>身份编号</td>
-            <td>不支持</td>
+            <td>:no_entry:</td>
             <td>默认身份</td>
             <td>默认身份</td>        
         </tr>
-
     </tbody>
 </table>
 
