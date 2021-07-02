@@ -57,6 +57,8 @@ spec:
     # 对外提供服务的地址。`GraphQL`类型可不给出，默认 /bus/graphql/{service} 
     uri: str(required=False)          
     backend: str()                    # 后端实际地址，即 EndPoint 
+    # 账号主体，默认使用租户级配置，参考 [Principal](Principal)  
+    principal: enum("openid", "usercode", required=False)
   # 多租信息
   tenant:
     name: str()           # 租户code
