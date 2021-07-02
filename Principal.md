@@ -141,9 +141,10 @@ occupies = [
         <tr>
             <td rowspan=2>人员ID</td>
             <td>人员ID</td>
-            <td>透传</td>
-            <td>透传</td>
+            <td rowspan=2>身份编号暗示</td>
             <td>人员ID</td>
+            <td>透传</td>
+            <td>透传</td>
         </tr>
         <tr>
             <td>身份编号</td>
@@ -151,7 +152,7 @@ occupies = [
             <td>ID转身份</td>
             <td>ID转身份</td>        
         </tr>
-        <tr>
+        <tr title="row-5">
             <td rowspan=4>人员ID</td>
             <td rowspan=2>身份编号</td>
             <td>人员ID</td>
@@ -160,7 +161,26 @@ occupies = [
             <td>身份转ID</td>
             <td>身份转ID</td>     
         </tr>
-
+        <tr title="row-6">
+            <td>身份编号</td>
+            <td>身份编号</td>
+            <td>透传</td>
+            <td>透传</td>
+        </tr>
+        <tr title="row-7">
+            <td rowspan=2>人员ID</td>
+            <td>人员ID</td>
+            <td rowspan=2>人员ID</td>
+            <td>人员ID</td>
+            <td>透传</td>
+            <td>透传</td>
+        </tr>
+        <tr title="row-8">
+            <td>身份编号</td>
+            <td>不支持</td>
+            <td>默认身份</td>
+            <td>默认身份</td>        
+        </tr>
 
     </tbody>
 </table>
