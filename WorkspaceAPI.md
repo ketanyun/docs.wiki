@@ -16,83 +16,6 @@
 | 【T1】 |  查询已安装的[应用标准件模版]()  | 各开发工具 + 应用中心封装  |
 | 【T2】 |  应用标准激活  | 各开发工具 + 应用中心封装  |
 
-## Types
-
-```javascript
-// TYPE {App} 
-{
-    "id":{guid},               // 无意义的唯一id
-    "name":{string},           // 应用机读名称
-    "uri":{string},            // 应用首页uri
-    "text":{string},           // 应用名称
-    "kind":{enum},             // 应用类型：[OAuth|Static|Canvas|Workflow|Exam|Survey]
-    "code":{string},           // 应用开发工具端的标识，如client_id、工作流代码等
-    "abbreviation":{string},   // 缩略名
-    "description":{string},    // 应用简介
-    "tags":{string},           // 应用标签，可以有多个，以逗号分隔，第一个作为主分类
-    "icon":{uri},              // 图标uri
-    "palette":{string},        // 图标调色板颜色，形如：#ff0000
-    "department":{string},     // 主管部门描述
-    "contact":{string},        // 联系人及其方式描述
-    "recommend":{integer},     // 推荐度，整数 
-    "rating":{integer},        // 评价汇总，0到100分
-    "rated":{integer},         // 评价次数
-    "system":{string},         // 所属系统
-    "uriAdmin":{ur},           // 管理端uri
-    "uriDevel":{ur},           // 开发端uri
-    "release":{boolean},       // 应用是否发布
-    "visible":{boolean},       // 应用是否可见
-    "created":{long},          // 创建时间
-    "updated":{long},          // 更新时间
-    "template":{AppTemplate},  // 可选，由应用模版创建的应用才会有此信息 
-}
-```
-
-```javascript
-// TYPE {AppTemplate} 
-{
-    "name":{ID},                // 应用模版机读名称
-    "text":{string},            // 应用模版名
-    "tags":{string},            // 标签
-    "product":{AppProduct},        // 所属产品信息
-    "currentVersion":{AppVersion}, // 当前启用版本
-    "versions":[{AppVersion}],     // 版本列表
-}
-```
-
-```javascript
-// TYPE {AppVersion} 
-{
-    "name":{ID},               // 机读版本号
-    "text":{string},           // 人读版本号，如20210504
-    "timestamp":{long},        // 版本发布时间
-}
-```
-
-```javascript
-// TYPE {AppProduct} 
-{
-    "id":{guid},                // 无意义的唯一id
-    "name":{string},            // 产品机读名称
-    "text":{string},            // 产品名称
-    "market":{                  // 所属应用市场信息，可选
-      "name":{ID},                // 应用市场机读代码
-      "text":{string},            // 应用市场名称
-    },          
-    "tags":{string},            // 标签
-    "created":{long},           // 创建时间
-    "updated":{long},           // 更新时间
-    "currentVersion":{AppVersion}, // 当前启用版本
-    "versions":[{AppVersion}],     // 版本列表
-}
-```
-
-
-## Params
-* 通用参数说明：
-  * user：对于用户授权的token无需给出，应用授权token调用用户数据时给出
-  * tenant：对于多租户应用的token中无租户信息时才需给出
-
 ## Query
 
 ```graphql
@@ -119,4 +42,115 @@ type Mutation {
   activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App 
 }
 ```
-* 注：应用模版激活中patch参数，参考[QPatch协议](Patch)
+* 注：应用模版激活中patch参数，参考[QPatch协议](QPatch)
+
+
+## Params
+* 通用参数说明：
+  * user：对于用户授权的token无需给出，应用授权token调用用户数据时给出
+  * tenant：对于多租户应用的token中无租户信息时才需给出
+
+
+## Types
+
+```graphql
+
+# 应用
+type App {
+    id:ID                 # 无意义的唯一id
+    name:String!          # 应用机读名称
+    uri:String            # 应用首页uri
+    text:String!          # 应用名称
+    kind:String!          # 应用类型：[OAuth|Static|Canvas|Workflow|Exam|Survey]
+    code:String           # 应用开发工具端的标识，如client_id、工作流代码等
+    abbreviation:String   # 缩略名
+    description:String    # 应用简介
+    tags:String           # 应用标签，可以有多个，以逗号分隔，第一个作为主分类
+    icon:String           # 图标uri
+    palette:String        # 图标调色板颜色，形如：#ff0000
+    department:String     # 主管部门描述
+    contact:String        # 联系人及其方式描述
+    recommend:Int         # 推荐度，整数
+    rating:Int            # 评价汇总，0到100分
+    rated:Int             # 评价次数
+    system:String         # 所属系统
+    uriAdmin:String       # 管理端uri
+    uriDevel:String       # 开发端uri
+    release:Boolean       # 应用是否发布
+    visible:Boolean       # 应用是否可见
+    created:Int           # 创建时间
+    updated:Int           # 更新时间
+    # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
+    template: AppTemplate
+    # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
+    templateEntry: AppEntry
+}
+
+# 应用模版
+type AppTemplate {
+    name:ID                    # 应用模版机读名称
+    text:String                # 应用模版名
+    tags:String                # 标签
+    product: Product           # 所属产品信息
+    currentVersion:ProductVersion  # 当前启用版本
+    versions:[ProductVersion!]     # 版本列表
+    entries: [AppEntry!]       # 应用入口列表
+}
+
+# 应用入口
+type AppEntry {
+    name: ID!               # 入口标识，用于部分API
+    uri: String!            # 入口链接
+    text: String            # 入口文字
+    description: String     # 入口描述
+    # 支持屏，空集视为不限
+    #   desktop ： 桌面端
+    #   mobile  ： 移动端（所有非桌面端）
+    #     ios     ： 苹果原生App
+    #     android ： 安卓原生App
+    #     wechat  :  微信（含企业微信）
+    #       wechat_pc  ： 微信PC端
+    screens: [String]
+    # 支持用户列表，空集视为不限，语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+    userFilters: [String!]
+}
+
+# 产品
+type Product {
+    id:String                  # 无意义的唯一id
+    name:String!               # 产品机读名称
+    text:String!               # 产品名称
+    created:Int!               # 创建时间
+    updated:Int!               # 更新时间
+    tags:String                # 标签
+    market: AppMarket              # 所属应用市场信息，可选
+    currentVersion:ProductVersion  # 当前启用版本
+    versions:[ProductVersion!]     # 版本列表
+}
+
+# 应用/应用模版的一个版本
+type ProductVersion {
+    name: ID!             # 机读版本号
+    text: String          # 人读版本号，如20210504
+    timestamp: Int        # 版本发布时间
+    activated: Boolean    # 是否激活（当前查询租户）
+}
+
+# 产品市场
+type AppMarket {
+    # 应用市场机读代码
+    name: ID!
+    # 应用市场名称
+    text: String
+}
+
+# 输入类型：应用筛选器
+input AppFilter {
+    # 按ID查询
+    id: StringFilter
+    # 按部门查询
+    dept: StringFilter
+    # 按显示名查询
+    text: StringFilter
+}
+```
