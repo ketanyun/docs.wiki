@@ -103,6 +103,7 @@ type AppTemplate {
 type AppEntry {
     name: ID!               # 入口标识，用于部分API
     uri: String!            # 入口链接
+    icon:String             # 入口图标链接
     text: String            # 入口文字
     description: String     # 入口描述
     # 支持屏，空集视为不限
