@@ -46,12 +46,12 @@ type Mutation {
     deactivateApp(user:String, tenant: String, template:String!): App
 }
 ```
-* 注：应用模版激活中patch参数，参考[QPatch协议](QPatch)
 
 ## Params
 * 通用参数说明：
   * user：对于用户授权的token无需给出，应用授权token调用用户数据时给出
   * tenant：对于多租户应用的token中无租户信息时才需给出
+  * patch: 参考[QPatch协议](QPatch)
 
 
 ## Types
