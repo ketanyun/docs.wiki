@@ -32,18 +32,21 @@ type Query {
 ## Mutation 
 ```graphql
 type Mutation {
-  # 【A4】：新建应用 
-  createApp(user:String, tenant: String, product:String, text:String!, ... ): App
-  # 【A5】：删除应用 
-  deleteApp(user:String, tenant: String, id: String!): App
-  # 【A6】：更新应用：调整名称、分类、上下线
-  updateApp(user:String, tenant: String, id: String!, text:String, tags:String, release:String): App
-  # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
-  activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App 
+    # 【A4】：新建应用
+    createApp(user:String, tenant: String, product:String, text:String!, ... ): App
+    # 【A5】：删除应用
+    deleteApp(user:String, tenant: String, id: String!): App
+    # 【A6】：更新应用：调整名称、分类、上下线
+    updateApp(user:String, tenant: String, id: String!, text:String, tags:String, release:String): App
+    # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
+    activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App
+    # 【T3】：应用升级，版本号必须指定
+    upgradeApp(user:String, tenant: String, template: String!, version:String!, patch:String): App
+    # 【T4】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
+    deactivateApp(user:String, tenant: String, template:String!): App
 }
 ```
 * 注：应用模版激活中patch参数，参考[QPatch协议](QPatch)
-
 
 ## Params
 * 通用参数说明：
@@ -54,7 +57,6 @@ type Mutation {
 ## Types
 
 ```graphql
-
 # 应用
 type App {
     id:ID                 # 无意义的唯一id
