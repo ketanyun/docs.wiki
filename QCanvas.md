@@ -37,10 +37,28 @@ spec:
   data: array() 
   # 角色定义 
   roles: [ QRole() ]
+  # 入口定义 
+  entries: 
+  - name: str()                      # 入口标识，用于部分API
+    uri: str()                       # 入口链接，相对路径，不包含域名部分
+    icon: str(required=False)        # 图标链接，相对路径，不包含域名部分
+    text: str(required=False)        # 入口文字
+    description: str(required=False) # 入口描述
+    # 支持屏，空集视为不限
+    #   desktop ： 桌面端
+    #   mobile  ： 移动端（所有非桌面端）
+    #     ios     ： 苹果原生App
+    #     android ： 安卓原生App
+    #     wechat  :  微信（含企业微信）
+    #       wechat_pc  ： 微信PC端
+    screens: array(String) 
+    # 支持用户列表，空集视为不限，语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+    userFilters: array(String) 
   # 所属应用(QApp)
   app: 
     name: str() 
     autoActivate: bool()  # 新建租户时是否需要自动激活 
+  # 多租信息 
   tenant:
     name: str()           # 租户code
     multitenancy: bool()  # 为true时，租户必须为 "localhost"
