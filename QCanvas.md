@@ -40,6 +40,14 @@ spec:
   # 所属应用(QApp)
   app: 
     name: str() 
+  # 产品信息
+  product:
+    name:str()               # 产品机读名称
+    text:str()               # 产品名称
+    currentVersion:          # 当前版本
+      name:str()               # 机读版本号
+      text:str()               # 人读版本号，如20210504
+      timestamp:int()          # 版本发布时间戳
   tenant:
     name: str()           # 租户code
     multitenancy: bool()  # 为true时，租户必须为 "localhost"
