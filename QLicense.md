@@ -13,7 +13,7 @@ metadata:
     release: {{ .Release.name }}
 spec:
   app:
-    name: str()           # 授权到的应用 
+    name: str()           # 授权到的应用（QApp）
   limit:
     user: integer()
     apps: integer()
