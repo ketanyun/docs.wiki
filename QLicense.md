@@ -3,7 +3,12 @@
 * 使用 [OIDC 服务发现](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig) 提供的 `jwks_uri`
 
 # License 结构 
-* Payload部分明文YAML描述 
+* Payload部分明文
+```json
+// 待完善
+```
+
+# QLicense 结构 
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
