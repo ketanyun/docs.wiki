@@ -1,6 +1,13 @@
 # QApp 
 * 定义一个应用。
 
+## 使用方式
+```bash
+kubectl apply -f https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/qapp.yaml 
+```
+
+## QApp定义
+
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QApp")
