@@ -56,10 +56,7 @@ spec:
     userFilters: array(String) 
   # 所属应用(QApp)
   app: 
+    # QApp 的 metadata.name 
     name: str() 
     autoActivate: bool()  # 新建租户时是否需要自动激活 
-  # 多租信息 
-  tenant:
-    name: str()           # 租户code
-    multitenancy: bool()  # 为true时，租户必须为 "localhost"
 ```
