@@ -1,6 +1,6 @@
 # Abstract/概述
 * 定义数据应用的菜单、页面、数据、权限等信息 
-* 依附于 [QApp](QApp)，不单独使用 
+* 依附于特定的 [QApp](QApp) 
 
 
 # QCanvas定义
