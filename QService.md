@@ -58,7 +58,13 @@ spec:
     uri: str(required=False)          
     backend: str()                    # 后端实际地址，即 EndPoint 
     # 账号主体，默认使用租户级配置，参考 [Principal](Principal)  
-    principal: enum("openid", "usercode", required=False)
+    principal: enum("openid", "usercode", required=False) 
+    # 定义此服务提供哪些 oauth 的 scope
+    scopes:
+      - name: str()
+        # 授权类型，不给出视为全部支持
+        # 可选值：`client_credentials`、`authorization_code`、`implicit`、`password`
+        grant_types: array()
   # 多租信息
   tenant:
     name: str()           # 租户code
