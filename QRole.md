@@ -1,7 +1,8 @@
 # Abstract/概述
 * 定义应用角色，用于控制 [ACL](https://github.com/infoplus/canvas-docs/wiki/ACL) 
-* 规范参考：[CanvasApp Role](https://github.com/infoplus/canvas-docs/wiki/Role) 
-  * 待完善部分：应用数据权限定义、用于非 CanvasApp 的定义 
+* 相关规范参考：[CanvasApp Role](https://github.com/infoplus/canvas-docs/wiki/Role) 
+  * 对比：CanvasApp中Role用于对用户授权，QRole用于对应用授权。
+* 依附于 [QApp](QApp) 或 [QCanvas](QCanvas)，不单独使用 
 
 # QRole定义 
 
@@ -51,9 +52,5 @@ spec:
       # 允许分级授权。r:默认，当前主体拥；w:可授予他人但不能再分级；x:可将x授予其他人
       grant: str() 
  
-  # 多租信息
-  tenant:
-    name: str()           # 租户code
-    multitenancy: bool()  # 为true时，租户必须为 "localhost"
 
 ```
