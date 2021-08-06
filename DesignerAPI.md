@@ -7,12 +7,18 @@
 ```graphql
 
 type query {  ​
- ​slad
+ ​ designerSource(name:String, ) : DesignerSource 
+  designerDataSchemas() : [DataSchema!] 
 }
 
 type mutation {
+  createDesignerSource(name:String, timestamp:Int, source: String) 
+  updateDesignerSource()
+  
+}
 
-save () 
+type DesignerSource {
+  timestamp: Int
 }
 
 
