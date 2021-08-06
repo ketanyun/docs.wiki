@@ -8,7 +8,7 @@
 
 type query {  ​
  ​ designerSource(name:String, ) : DesignerSource 
-  designerDataSchemas() : [DataSchema!] 
+  designerDataSchemas() : [ DataSchema! ] 
 }
 
 type mutation {
@@ -19,6 +19,18 @@ type mutation {
 
 type DesignerSource {
   timestamp: Int
+  # 源代码 
+  source: String 
+  # 主数据结构
+  schema: DataType 
+  # 主数据结构是否允许更改 
+  schemaUpdate: Boolean 
+}
+
+type DataType {
+  # 字段列表 
+  fields: [ DataField ]
+  
 }
 
 
