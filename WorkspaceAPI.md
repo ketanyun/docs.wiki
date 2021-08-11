@@ -115,7 +115,7 @@ type AppEntry {
     #     android ： 安卓原生App
     #     wechat  :  微信（含企业微信）
     #       wechat_pc  ： 微信PC端
-    screens: [String]
+    screens: [String!]
     # 支持用户列表，空集视为不限，语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
     userFilters: [String!]
 }
