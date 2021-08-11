@@ -35,11 +35,11 @@ type Query {
 ```graphql
 type Mutation {
     # 【A4】：新建应用
-    createApp(user:String, tenant: String, product:String, text:String!, ... ): App!
+    createApp(user:String, tenant: String, app: AppInput!): App!
     # 【A5】：删除应用
     deleteApp(user:String, tenant: String, id: String!): App!
     # 【A6】：更新应用：调整名称、分类、上下线
-    updateApp(user:String, tenant: String, id: String!, text:String, tags:String, release:String): App!
+    updateApp(user:String, tenant: String, id: String!, app: AppInput!): App!
     # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
     activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App!
     # 【T3】：应用升级，版本号必须指定
@@ -89,7 +89,7 @@ type App {
     # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
     templateEntry: AppEntry
 }
-
+   
 # 应用模版
 type AppTemplate {
     name:ID                    # 应用模版机读名称
@@ -158,4 +158,19 @@ input AppFilter {
     # 按显示名查询
     text: StringFilter
 }
+
+input AppInput {
+    # 应用显示名
+    text: String
+    ...
+    # 是否上线
+    release: Boolean
+    # 是否可见 
+    visible: Boolean
+    # 发布到的屏，不给出或者为空表示不限制
+    screens: [String!] 
+    # 发布到的用户范围，不给出或者为空表示无人可见 
+    userFilters: [String!]
+}
+
 ```
