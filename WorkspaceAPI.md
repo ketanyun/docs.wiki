@@ -18,6 +18,8 @@
 | 【T3】 |  应用升级  | 各开发工具 + 应用中心封装  |
 | 【T4】 |  应用取消激活  | 各开发工具 + 应用中心封装  |
 
+* 注：对于【T2-T4】，返回值App列表，开发工具和应用中心返回的内容会有所不同：开发工具以工具端应用为单位，应用中心以`应用入口`为单位。
+
 ## Query
 
 ```graphql
@@ -41,11 +43,11 @@ type Mutation {
     # 【A6】：更新应用：调整名称、分类、上下线
     updateApp(user:String, tenant: String, id: String!, app: AppInput!): App!
     # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
-    activateApp(user:String, tenant: String, template: String!, version:String, patch:String): App!
+    activateApp(user:String, tenant: String, template: String!, version:String, patch:String): [App!]!
     # 【T3】：应用升级，版本号必须指定
-    upgradeApp(user:String, tenant: String, template: String!, version:String!, patch:String): App!
+    upgradeApp(user:String, tenant: String, template: String!, version:String!, patch:String): [App!]!
     # 【T4】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
-    deactivateApp(user:String, tenant: String, template:String!): App!
+    deactivateApp(user:String, tenant: String, template:String!): [App!]!
 }
 ```
 
