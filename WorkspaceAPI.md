@@ -24,29 +24,31 @@
 
 ```graphql
 type Query {
-  # 【A1】: 查询当前租户应用列表
-  apps(tenant: String, filter:AppFilter): [App!] 
-  # 【A2】: 查询我可访问的应用列表
-  userApps(user:String, tenant: String): [App!] 
-  # 【T1】: 查询已安装 "应用标准件模版"
-  appTemplates(tenant: String) : [AppTemplate!] 
+  # 【AQ1】: 查询当前租户应用列表
+  apps(tenant: String, filter:AppFilter): [App!]! 
+  # 【AQ2】: 查询我可访问的应用列表
+  userApps(user:String, tenant: String): [App!]! 
+  # 【TQ1】: 查询已安装 "应用标准件模版"
+  appTemplates(tenant: String) : [AppTemplate!]!
+  # 【TQ2】: 查询已安装 "应用标准件模版"
+  appTemplate(tenant: String, id: String!) : AppTemplate! 
 }
 ```
 
 ## Mutation 
 ```graphql
 type Mutation {
-    # 【A4】：新建应用
+    # 【AM1】：新建应用
     createApp(user:String, tenant: String, app: AppInput!): App!
-    # 【A5】：删除应用
+    # 【AM2】：删除应用
     deleteApp(user:String, tenant: String, id: String!): App!
-    # 【A6】：更新应用：调整名称、分类、上下线
+    # 【AM3】：更新应用：调整名称、分类、上下线
     updateApp(user:String, tenant: String, id: String!, app: AppInput!): App!
-    # 【T2】：应用模版激活。如不指定版本，使用当前发布版本
+    # 【TM1】：应用模版激活。如不指定版本，使用当前发布版本
     activateApp(user:String, tenant: String, template: String!, version:String, patch:String): [App!]!
-    # 【T3】：应用升级，版本号必须指定
+    # 【TM2】：应用升级，版本号必须指定
     upgradeApp(user:String, tenant: String, template: String!, version:String!, patch:String): [App!]!
-    # 【T4】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
+    # 【TM3】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
     deactivateApp(user:String, tenant: String, template:String!): [App!]!
 }
 ```
@@ -67,7 +69,7 @@ type App {
     name:String!          # 应用机读名称
     uri:String            # 应用首页uri
     text:String!          # 应用名称
-    kind:String!          # 应用类型：[OAuth|Static|Canvas|Workflow|Exam|Survey]
+    kind:String!          # 应用类型：[oauth|static|canvas|workflow|exam|survey|checkin]
     code:String           # 应用开发工具端的标识，如client_id、工作流代码等
     abbreviation:String   # 缩略名
     description:String    # 应用简介
@@ -95,7 +97,8 @@ type App {
 # 应用模版
 type AppTemplate {
     name:ID                    # 应用模版机读名称
-    text:String                # 应用模版名
+    text:String!               # 应用模版名
+    kind:String!               # 应用类型：[canvas|workflow|exam|survey|checkin]
     tags:String                # 标签
     product: Product           # 所属产品信息
     currentVersion:ProductVersion  # 当前启用版本
