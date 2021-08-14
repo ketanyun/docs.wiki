@@ -97,8 +97,14 @@ type App {
 # 应用模版
 type AppTemplate {
     name:ID                    # 应用模版机读名称
-    text:String!               # 应用模版名
-    kind:String!               # 应用类型：[canvas|workflow|exam|survey|checkin]
+    text:String!               # 应用模版名 
+    # 应用类型枚举：
+    #  canvas: 数据类应用 
+    #  workflow：流程类应用 
+    #  exam：考试类应用 
+    #  survey：问卷类应用 
+    #  checkin：签到类应用 
+    kind:String! 
     tags:String                # 标签
     product: Product           # 所属产品信息
     currentVersion:ProductVersion  # 当前启用版本
