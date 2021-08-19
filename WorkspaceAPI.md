@@ -170,6 +170,16 @@ input AppFilter {
     text: StringFilter
 }
 
+# 输入类型：应模版用筛选器
+input AppTemplateFilter {
+    # 按ID查询
+    id: StringFilter
+    # 按部门查询
+    dept: StringFilter
+    # 按显示名查询
+    text: StringFilter
+}
+
 input AppInput {
     # 应用显示名
     text: String
