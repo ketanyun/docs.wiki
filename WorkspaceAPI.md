@@ -98,6 +98,7 @@ type App {
 type AppTemplate {
     name:ID                    # 应用模版机读名称
     text:String!               # 应用模版名 
+    description:String         # 应用模版简介
     # 应用类型枚举：
     #  canvas: 数据类应用 
     #  workflow：流程类应用 
@@ -106,7 +107,6 @@ type AppTemplate {
     #  checkin：签到类应用 
     kind:String! 
     tags:String                # 标签
-    description:String         # 应用模版简介
     product: Product           # 所属产品信息
     currentVersion:ProductVersion  # 当前启用版本
     versions:[ProductVersion!]     # 版本列表
