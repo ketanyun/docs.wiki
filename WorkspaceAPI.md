@@ -136,8 +136,8 @@ type Product {
     id:String                  # 无意义的唯一id
     name:String!               # 产品机读名称
     text:String!               # 产品名称
-    created:Int!               # 创建时间
-    updated:Int!               # 更新时间
+    created:Int                # 创建时间
+    updated:Int                # 更新时间
     tags:String                # 标签
     market: AppMarket              # 所属应用市场信息，可选
     currentVersion:ProductVersion  # 当前启用版本
