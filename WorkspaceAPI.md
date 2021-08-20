@@ -106,6 +106,7 @@ type AppTemplate {
     #  checkin：签到类应用 
     kind:String! 
     tags:String                # 标签
+    description:String         # 应用模版简介
     product: Product           # 所属产品信息
     currentVersion:ProductVersion  # 当前启用版本
     versions:[ProductVersion!]     # 版本列表
@@ -136,6 +137,7 @@ type Product {
     id:String                  # 无意义的唯一id
     name:String!               # 产品机读名称
     text:String!               # 产品名称
+    description:String         # 产品简介
     created:Int                # 创建时间
     updated:Int                # 更新时间
     tags:String                # 标签
