@@ -3,7 +3,7 @@
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
 | bus | `GraphQL` | 数据网关内置服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
-| bus_subscription | `GraphQL` | 数据网关[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` | `ws/builtin` | 
+| sub | `GraphQL` | 数据网关[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` | `ws/builtin` | 
 | infoplus_v2 | `REST` | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | |
@@ -96,10 +96,10 @@ data:
   # 各服务地址（EndPoint）。一般情况下为相对地址，使用方式：
   # 1. 有request时，使用 request 的Authority部分拼接 `服务地址`
   # 2. 无request时，使用 SERVICE_ORIGIN 拼接 `服务地址` 
-  # 3. `bus_subscription` 服务，使用时需将 `http://` 转为 `ws://`，或将 `https://` 转为 `wss://` 
+  # 3. `sub` 服务，使用时需将 `http://` 转为 `ws://`，或将 `https://` 转为 `wss://` 
   # 服务名转化规则：【1】服务名大写、【2】中划线变下划线
   BUS_URL: str()              # BUS 服务地址 
-  BUS_SUBSCRIPTION_URL: str() # BUS 订阅服务地址 
+  SUB_URL: str()              # BUS 订阅服务地址 
   MAKER_URL: str()            # MAKER 服务地址
   INFOPLUS_V2_URL: str()      # 流程平台v2服务地址。测试版需将 `v2` 替换为 `v2d` 使用 
   INFOPLUS_URL: str()         # 流程平台v3服务地址（GraphQL） 测试版需在结尾追加 `d`
