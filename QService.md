@@ -96,7 +96,7 @@ data:
   # 各服务地址（EndPoint）。一般情况下为相对地址，使用方式：
   # 1. 有request时，使用 request 的Authority部分拼接 `服务地址`
   # 2. 无request时，使用 SERVICE_ORIGIN 拼接 `服务地址` 
-  # 3. `sub` 服务，使用时需将 `http://` 转为 `ws://`，或将 `https://` 转为 `wss://` 
+  # 3. 使用 `sub` 服务，使用时需将 `http(s)://` 转为 `ws(s)://` 后使用。
   # 服务名转化规则：【1】服务名大写、【2】中划线变下划线
   BUS_URL: str()              # BUS 服务地址 
   SUB_URL: str()              # BUS 订阅服务地址 
