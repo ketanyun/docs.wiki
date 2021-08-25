@@ -92,7 +92,7 @@ data:
   OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
   OAUTH_TOKEN_URL: str()      # OAuth Token 地址
   # 数据网关的基础地址
-  BUS_BASE_URL: str()         # 
+  BUS_BASE_URL: str()         # 后接 `小写服务名` 可直接访问各GraphQL的服务 
   # 各服务地址（EndPoint）。一般情况下为相对地址，使用方式：
   # 1. 有request时，使用 request 的Authority部分拼接 `服务地址`
   # 2. 无request时，使用 SERVICE_ORIGIN 拼接 `服务地址` 
