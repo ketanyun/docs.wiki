@@ -3,7 +3,7 @@
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
 | bus | `GraphQL` | 数据网关内置服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
-| sub | `GraphQL` | 数据网关[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` | `ws/builtin` | 
+| sub（待定） | `GraphQL` | 数据网关[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` | `ws/builtin` | 
 | infoplus_v2 | `REST` | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | |
@@ -65,7 +65,12 @@ spec:
       - name: str()
         # 授权类型，不给出视为全部支持
         # 可选值：`client_credentials`、`authorization_code`、`implicit`、`password`
-        grant_types: array()
+        grant_types: array() 
+    # 定义该服务除设置 `服务名_URL` 之外其他需要设置到服务发现configmap中的变量 
+    env:  
+      - name: str()
+        value: str() 
+
   # 多租信息
   tenant:
     name: str()           # 租户code
@@ -91,21 +96,23 @@ data:
   OAUTH_INTROSPECT_URL: str() # OAuth 内省地址
   OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
   OAUTH_TOKEN_URL: str()      # OAuth Token 地址
-  OAUTH_LOGOUT_URL: str()     # OIDC 登出地址
   # 数据网关的基础地址
   BUS_BASE_URL: str()         # 后接 `小写服务名` 可直接访问各GraphQL的服务 
   # 各服务地址（EndPoint）。一般情况下为相对地址，使用方式：
   # 1. 有request时，使用 request 的Authority部分拼接 `服务地址`
   # 2. 无request时，使用 SERVICE_ORIGIN 拼接 `服务地址` 
-  # 3. 使用 `sub` 服务，使用时需将 `http(s)://` 转为 `ws(s)://` 后使用。
+  # 3. 使用 websocket 协议的服务时，使用时需将 `http(s)://` 转为 `ws(s)://` 后使用。
   # 服务名转化规则：【1】服务名大写、【2】中划线变下划线
   BUS_URL: str()              # BUS 服务地址 
-  SUB_URL: str()              # BUS 订阅服务地址 
   MAKER_URL: str()            # MAKER 服务地址
   INFOPLUS_V2_URL: str()      # 流程平台v2服务地址。测试版需将 `v2` 替换为 `v2d` 使用 
   INFOPLUS_URL: str()         # 流程平台v3服务地址（GraphQL） 测试版需在结尾追加 `d`
+  SSO_URL: str()
+  SSO_LOGOUT_URL: str()       # SSO 登出地址 
   ... 
   {其他服务}_URL: str()        # 其他服务访问点地址 
   ...
 
 ```
+
+* 注：`SSO_LOGOUT_URL` `BUS_BASE_URL` `OAUTH_INTROSPECT_URL` 等变量，来自 spec.service.env 
