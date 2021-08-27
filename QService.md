@@ -2,8 +2,7 @@
 
 | 服务名 | Type | Explained | Scope | EndPoint | 
 |-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关内置服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
-| sub（待定） | `GraphQL` | 数据网关[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` | `ws/builtin` | 
+| bus | `GraphQL` | 数据网关内置服务，含[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
 | infoplus_v2 | `REST` | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | |
