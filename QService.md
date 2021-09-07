@@ -96,7 +96,7 @@ data:
   OAUTH_AUTHORIZE_URL: str()  # OAuth Authorize 地址
   OAUTH_TOKEN_URL: str()      # OAuth Token 地址
   # 数据网关的基础地址
-  BUS_BASE_URL: str()         # 后接 `小写服务名` 可直接访问各GraphQL的服务 
+  BUS_BASE_URL: str()         # 后接 `小写服务名` 可直接访问各GraphQL的服务。如，`/bus/graphql/` 
   # 各服务地址（EndPoint）。一般情况下为相对地址，使用方式：
   # 1. 有request时，使用 request 的Authority部分拼接 `服务地址`
   # 2. 无request时，使用 SERVICE_ORIGIN 拼接 `服务地址` 
@@ -104,8 +104,9 @@ data:
   # 服务名转化规则：【1】服务名大写、【2】中划线变下划线
   BUS_URL: str()              # BUS 服务地址 
   MAKER_URL: str()            # MAKER 服务地址
+  INFOPLUS_URL: str()         # 流程平台服务地址（GraphQL, v3） 测试版需在结尾追加 `d`
   INFOPLUS_V2_URL: str()      # 流程平台v2服务地址。测试版需将 `v2` 替换为 `v2d` 使用 
-  INFOPLUS_URL: str()         # 流程平台v3服务地址（GraphQL） 测试版需在结尾追加 `d`
+  INFOPLUS_BASE_URL: str()    # 流程平台基础地址。如，`/infoplus/` 
   SSO_URL: str()
   SSO_LOGOUT_URL: str()       # SSO 登出地址 
   ... 
