@@ -26,19 +26,25 @@ interface DesignerFactory {
  * 设计器
  */
 interface Designer {
+
+    /**
+     * 子设计器设计的对象机读名称
+     */
+    name: string
+
     /**
      * （子=>父）
      * 读取当前设计内容的源码
-     * @param name 机读名称
      */
-    load(name: string) : DesignerSource
+    load() : DesignerSource
     /**
      * （子=>父）
      * @param name 当前设计内容机读名称
      * @param source 设计内容源码
      * @param timestamp，读取时源代码的修改时间，用于父设计器对比是否用冲突 
+     * @param force，时间戳冲突时是否强制保存
      */
-    save(name: string, source: string, timestamp: number) : Boolean
+    save(name: string, source: string, timestamp: number, force: boolean) : Boolean
     /**
      * （子=>父）
      * @param name 读取数据类型定义
