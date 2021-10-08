@@ -14,8 +14,9 @@ interface DesignerFactory {
      * 打开新窗口，获取设计器（子）对象
      * @param url 子设计器的基础链接
      * @param name 子设计器设计的对象机读名称
+     * @param dataSelector 数据目录选择器URL，可选
      */
-    open(url: string, name: string) : Designer
+    open(url: string, name: string, dataSelector: string) : Designer
     /**
      * 获取打开此窗口的设计器（父）对象
      */
@@ -33,28 +34,33 @@ interface Designer {
     name: string
 
     /**
+     * 数据目录选择器URL，可选
+     */
+    dataSelector: string
+
+    /**
      * （子=>父）
      * 读取当前设计内容的源码
      */
-    load() : DesignerSource
+    load() : Promise<DesignerSource>
     /**
      * （子=>父）
      * @param name 当前设计内容机读名称
      * @param source 设计内容源码
-     * @param timestamp，读取时源代码的修改时间，用于父设计器对比是否用冲突 
+     * @param timestamp，读取时源代码的修改时间，用于父设计器对比是否用冲突
      * @param force，时间戳冲突时是否强制保存
      */
-    save(name: string, source: string, timestamp: number, force: boolean) : Boolean
+    save(name: string, source: string, timestamp: number, force: boolean) : Promise<Boolean>
     /**
      * （子=>父）
      * @param name 读取数据类型定义
      */
-    dataType(name: string) : DataType
+    dataType(name: string) : Promise<DataType>
     /**
      * （子=>父）
      * 读取可用的代码表
      */
-    codes() : [DataType]
+    codes() : Promise<[DataType]>
     /**
      * （父=>子）
      * 关闭此设计器
