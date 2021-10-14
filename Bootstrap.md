@@ -80,6 +80,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 * 内容：
   * QApp(`console`)
   * QCanvas(`console`)
+  * QService(`console`)：仅前端服务，用户身份选择器、数据目录选择器  
   * 其他：deploy(`console`) + svc(`console`) 
 ## 7. 其他应用（略） 
 
