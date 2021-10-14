@@ -18,6 +18,7 @@
 | workspace | `GraphQL` | [工作区API（门户应用中心）](WorkspaceAPI)| `?` | - | 
 | knowledge-label | `GraphQL` | 知识标注| - | - |
 | knowledge-bot | `REST` | 知识问答| - | - |
+| news | `GraphQL` | 公告中心API | `data` | - | 
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
 | notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
@@ -25,6 +26,7 @@
 | wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
 | signature | `GraphQL` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
 | push | `REST` | 通知推送引擎 | - | - |
+| console | `Javascript` | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
@@ -112,6 +114,8 @@ data:
   ... 
   {其他服务}_URL: str()        # 其他服务访问点地址 
   ...
+  CONSOLE_USER_SELECTOR_URL: str()   # 用户身份选择器
+  CONSOLE_DATA_SELECTOR_URL: str()   # 数据目录选择器
 
 ```
 
