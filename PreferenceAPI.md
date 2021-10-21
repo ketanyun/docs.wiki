@@ -6,8 +6,10 @@
 * 会定义一些具体的配置结构，比如 `应用授权信息`
 
 # 接口标准 
+* （草稿）：参考 [InfoPlus PreferenceAPI](https://github.com/infoplus/docs/wiki/InfoPlusAPI#1x-user-api)
 
 ```graphql
+
 
 
 
