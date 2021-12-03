@@ -20,6 +20,7 @@
 | knowledge-bot | `REST` | 知识问答| - | - |
 | news | `GraphQL` | 公告中心API | `data` | - | 
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
+| file_v2 | `GraphQL` | 附件API的GraphQL版 | `data` | - |
 | notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
 | export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
