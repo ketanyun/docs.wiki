@@ -22,6 +22,7 @@
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
 | file_v2 | `GraphQL` | 附件API的GraphQL版 | `data` | - |
 | notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
+| notification_v2 | `GraphQL` | 通知API的GraphQL版 | `data` | - |
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
 | export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
 | wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
