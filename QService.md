@@ -25,6 +25,7 @@
 | notification_v2 | `GraphQL` | 通知API的GraphQL版 | `data` | - |
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
 | export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
+| export_v2 | `GraphQL` | [导出API-v2版](https://github.com/ketanyun/docs/wiki/ExportAPIv2) | - | - |
 | wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
 | signature | `GraphQL` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
 | push | `REST` | 通知推送引擎 | - | - |
