@@ -18,12 +18,19 @@ type Mutation {
   exportFile(
     # 导出文件格式，[xslx|docx|pdf|png] 枚举
     format: String!, 
+    ###
+    按照 token 查询导出进度，可选
+    如 token 有效，将会忽略data等后续参数
+    如 token 无效但有 data 参数，则会重新导出并返回新 token
+    如 token 无效且无 data 参数，报 EXPORT_TOKEN_INVALID 错误
+    ###
+    token: String,
     """
-    需要到处的数据，JSON 格式
+    需要导出的数据，JSON 格式。
     对于xlsx导出，格式为：[[ {object} ]] （对象二维数组，对象数据类型需符合 fields[].type ）
     其他格式导出时，data要求参考'补充说明[1]'。
     """
-    data: String!
+    data: String
     """
     字段列表，JSON 格式的数组，格式为： { "type": {字符串}, "label": {字符串} }
     type 可选值参考'补充说明[2]'
@@ -64,7 +71,12 @@ type ExportFile {
 
 
 ## 报错
-* 
+* 报错格式需符合[Provider错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider#%E9%94%99%E8%AF%AF%E6%89%A9%E5%B1%95)
+
+| 错误码  |  Explained   | 
+|----------:|:---------------|
+| BAD_PARAMETER |  参数不合法。并需在detail中给出具体有问题的参数及解释 | 
+| EXPORT_TOKEN_INVALID | token 参数无效，且未给出 data 参数 | 
 
 
 # 示例
