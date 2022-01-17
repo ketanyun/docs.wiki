@@ -18,6 +18,8 @@ type Mutation {
   exportFile(
     # 导出文件格式，[xslx|docx|pdf|png] 枚举，大小写不敏感
     format: String!, 
+    # 导出的文件名，可选。导出多个文件时会追加序号。
+    name: String,
     # 按照 token 查询导出进度，可选
     # 如 token 有效，将会忽略data等后续参数
     # 如 token 无效但有 data 参数，则会重新导出并返回新 token
