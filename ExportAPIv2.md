@@ -3,6 +3,7 @@
   * Excel
   * Word（暂不支持）
   * PDF（暂不支持）
+  * PNG（暂不支持）
 * 本服务为导出API的GraphQL版，原导出API的REST版[点此](https://github.com/infoplus/docs/wiki/ExportAPI)访问 
   * 区别1：本版本直接传输文件内容，而是传输文件URL
   * 区别2：本版本支持异步导出 
@@ -15,7 +16,7 @@ type Mutation {
 
   # 将数据导出成文件
   exportFile(
-    # 导出文件格式，[xslx|docx|pdf|png] 枚举
+    # 导出文件格式，[xslx|docx|pdf|png] 枚举，大小写不敏感
     format: String!, 
     # 按照 token 查询导出进度，可选
     # 如 token 有效，将会忽略data等后续参数
