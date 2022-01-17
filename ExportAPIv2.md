@@ -45,7 +45,7 @@ type ExportResult {
   token: String!
   # 当前处理进度(0, 100)，仅当100时表示导出完成
   progress: Int!
-  # 导出后文件列表。仅图片格式（png）支持多文件导出 
+  # 导出后文件列表。仅图片格式（png）支持多文件导出。进度不到100时可不给出
   files: [ExportFile]
 }
 
