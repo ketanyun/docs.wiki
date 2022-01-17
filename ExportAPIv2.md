@@ -12,29 +12,22 @@
 ```graphql
 
 type Mutation {
-  “”“
-  将数据导出成文件
-  ”“”
+
+  # 将数据导出成文件
   exportFile(
     # 导出文件格式，[xslx|docx|pdf|png] 枚举
     format: String!, 
-    ###
-    按照 token 查询导出进度，可选
-    如 token 有效，将会忽略data等后续参数
-    如 token 无效但有 data 参数，则会重新导出并返回新 token
-    如 token 无效且无 data 参数，报 EXPORT_TOKEN_INVALID 错误
-    ###
+    # 按照 token 查询导出进度，可选
+    # 如 token 有效，将会忽略data等后续参数
+    # 如 token 无效但有 data 参数，则会重新导出并返回新 token
+    # 如 token 无效且无 data 参数，报 EXPORT_TOKEN_INVALID 错误
     token: String,
-    """
-    需要导出的数据，JSON 格式。
-    对于xlsx导出，格式为：[[ {object} ]] （对象二维数组，对象数据类型需符合 fields[].type ）
-    其他格式导出时，data要求参考'补充说明[1]'。
-    """
+    # 需要导出的数据，JSON 格式。
+    # 对于xlsx导出，格式为：[[ {object} ]] （对象二维数组，对象数据类型需符合 fields[].type ）
+    # 其他格式导出时，data要求参考'补充说明[1]'。
     data: String
-    """
-    字段列表，JSON 格式的数组，格式为： { "type": {字符串}, "label": {字符串} }
-    type 可选值参考'补充说明[2]'
-    """
+    # 字段列表，JSON 格式的数组，格式为： { "type": {字符串}, "label": {字符串} }
+    # type 可选值参考'补充说明[2]'
     fields: String
     # 可填充的文件模版的URL，仅 docx|pdf|png 格式支持且必须，xlsx不支持 
     template: String,
@@ -43,9 +36,7 @@ type Mutation {
   ): ExportResult
 }
 
-"""
-导出结果
-"""
+# 导出结果
 type ExportResult {
   # 当前导出任务凭据，用于后续进度查询
   token: String!
@@ -55,9 +46,7 @@ type ExportResult {
   files: [ExportFile]
 }
 
-"""
-一个文件
-"""
+# 导出的文件
 type ExportFile {
   # 文件下载地址 
   uri: String!
