@@ -12,6 +12,8 @@
 | sso |  `REST` | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 | - | 
 | hub |  `GraphQL` | 数据源服务API | `data` | - | 
 | catalog |  `GraphQL` | 数据目录API | `data` | - |
+| mdm |  `GraphQL` | 主数据管理 | `data` | - |
+| standard |  `GraphQL` | 代码表标准 | `data` | - |
 | iam |  `GraphQL` | 身份访问控制管理API | `data` `bootstrap` | - |  
 | iga |  `GraphQL` | 身份治理API | `data` | - | 
 | taskapi | `GraphQL` | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `?` | - | 
