@@ -14,7 +14,11 @@
 type PreferenceItem {
   # 配置项标识
   name: String
-  # 数据类型，同GraphQL的Basic Types[1]中的如下四种：[String|Int|Float|Boolean] 以及字符串集合
+  /** 
+   * 数据类型。包括如下情况
+   * 原子类型。同GraphQL的Basic Types[1]中的如下四种：[String|Int|Float|Boolean] 
+   * 字符串集合(Set)。集合会自动去重复，不保障有序
+   */
   type: String  
   # 字符传值，仅type为String时有效
   valueString: String
@@ -26,6 +30,8 @@ type PreferenceItem {
   valueBoolean: Boolean
   # 字符串集合
   valueStrings: [String!]
+  # 是否支持多租。为true时，不同租户的用户、应用配置可以不同
+  multiTenancy: Boolean
 }
 
 ### 用户配置
@@ -61,11 +67,41 @@ type TenantPreference {
 
 ### 查询接口定义 
 type Query {
-  # 查询租户偏好。对于SaaS应用需使用tenant参数，参考
+  # 查询租户偏好。对于SaaS应用需使用tenant参数，参考Multitenancy文档[2]
   tenantPreference(): TenantPreference!
+  # 查询当前应用偏好，支持查询其他应用偏好、支持多租区分
+  appPreference(client_id: String): AppPreference!
+  # 查询当前用户。支持多租区分
+  userPreference(): AppPreference!
 }
 
 ### 变更接口定义
+
+type Mutation {
+  # 修改租户配置。value参数通过JSON格式表示集合
+  editTenantPreference(name:String!, type:String, value:String!, multiTenancy:Boolean): PreferenceItem!
+  # 租户配置中，集合类型新增元素。如name不存在则自动创建。
+  addTenantPreferenceItem(name:String!, value:String!): PreferenceItem!
+  # 租户配置中，集合类型删除元素。如name不存在或元素不存在，返回成功、但返回值为空。
+  deleteTenantPreferenceItem(name:String!, value:String!): PreferenceItem
+
+  # 修改应用配置。value参数通过JSON格式表示集合
+  editAppPreference(name:String!, type:String, value:String!, multiTenancy:Boolean): PreferenceItem!
+  # 应用配置中，集合类型新增元素。如name不存在则自动创建。
+  addAppPreferenceItem(name:String!, value:String!): PreferenceItem!
+  # 应用配置中，集合类型删除元素。如name不存在或元素不存在，返回成功、但返回值为空。
+  deleteAppPreferenceItem(name:String!, value:String!): PreferenceItem
+
+  # 修改用户配置。value参数通过JSON格式表示集合
+  editUserPreference(name:String!, type:String, value:String!, multiTenancy:Boolean): PreferenceItem!
+  # 用户配置中，集合类型新增元素。如name不存在则自动创建。
+  addUserPreferenceItem(name:String!, value:String!): PreferenceItem!
+  # 用户配置中，集合类型删除元素。如name不存在或元素不存在，返回成功、但返回值为空。
+  deleteUserPreferenceItem(name:String!, value:String!): PreferenceItem
+}
+
+### 订阅接口不在此文档中定义
+### 参考 [MessageQueue](https://github.com/infoplus/canvas-docs/wiki/MQ) 文档中 "preference.changed"
 
 ```
 
