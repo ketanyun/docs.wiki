@@ -23,7 +23,7 @@
 
 # 2. 加密 
 * 加密使用[JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/rfc7515)，整体上继承OpenID的加密验证体系，其中：
-  * OAuth Authority 并非使用集群自带的OAuth，这和 OpenID 体系不同 
+  * OAuth Authority 使用颁发机构（如应用市场）的 OAuth，注意这和集群内 OpenID 体系的不同 
   * 仅支持非对称方式，非对称加密算法使用[OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)提供的公钥
     * 该公钥可通过 [QService](QService) 离线部署 
 
