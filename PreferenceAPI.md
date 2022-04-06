@@ -49,7 +49,9 @@ type AppPreference {
   # 应用 client_id
   name: ID
   # 应用名称
-  text: ID
+  text: String
+  # 应用授权信息，参考License文档[3] 
+  license: String
   # 自定义配置项
   preferences: [PreferenceItem!]
 }
@@ -120,3 +122,4 @@ type Mutation {
 
 * [1] [GraphQL Basic Types](https://graphql.org/graphql-js/basic-types/)
 * [2] [Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
+* [3] [应用License](https://github.com/ketanyun/docs/wiki/License)
