@@ -1,7 +1,7 @@
-# Abstract
+# 0. Abstract
 * 本文旨在描述科探云体系内，应用授权和产品授权的机制 
 
-# License格式
+# 1. 格式
 
 * 内容使用[JSON Web Token (JWT)](https://datatracker.ietf.org/doc/html/rfc7519)格式表示，其中body定如下：
 
@@ -19,14 +19,15 @@
 }
 ```
 
+* [1] 产品完整标识：产品编码[:版本][@应用市场] 
+
+# 2. 加密 
 * 加密使用[JSON Web Signature (JWS)](https://datatracker.ietf.org/doc/html/rfc7515)，整体上继承OpenID的加密验证体系，其中：
   * OAuth Authority 并非使用集群自带的OAuth，这和 OpenID 体系不同 
   * 仅支持非对称方式，非对称加密算法使用[OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)提供的公钥
     * 该公钥可通过 [QService](QService) 离线部署 
 
-* [1] 产品完整标识：产品编码[:版本][@应用市场] 
-
-# License检查 
+# 3. 验证 
 * 需按租户编码检查 
 * [数据网关](https://github.com/infoplus/canvas-docs/wiki/Gateway)负责统一检查 client_id、tenant、exp 
 * 各应用负责检查自定义 Claim 部分 
