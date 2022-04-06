@@ -50,7 +50,7 @@ type AppPreference {
   name: ID
   # 应用名称
   text: String
-  # 应用授权信息，参考License文档[3] 
+  # 应用授权信息，JWT格式，具体解释参考License文档[3] 
   license: String
   # 自定义配置项
   preferences: [PreferenceItem!]
