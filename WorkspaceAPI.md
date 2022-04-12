@@ -25,13 +25,13 @@
 ```graphql
 type Query {
   # 【AQ1】: 查询当前租户应用列表
-  apps(tenant: String, filter: AppFilter): [App!]! 
+  apps(filter: AppFilter): [App!]! 
   # 【AQ2】: 查询我可访问的应用列表
-  userApps(user:String, tenant: String): [App!]! 
+  userApps(user:String): [App!]! 
   # 【TQ1】: 查询可安装/已安装的"应用标准件模版"列表
-  appTemplates(tenant: String, filter: AppTemplateFilter) : [AppTemplate!]!
+  appTemplates(filter: AppTemplateFilter) : [AppTemplate!]!
   # 【TQ2】: 按应用模版ID查询"应用标准件模版" 
-  appTemplate(tenant: String, id: String!) : AppTemplate! 
+  appTemplate(id: String!) : AppTemplate! 
 }
 ```
 
@@ -39,25 +39,26 @@ type Query {
 ```graphql
 type Mutation {
     # 【AM1】：新建应用
-    createApp(user:String, tenant: String, app: AppInput!): App!
+    createApp(user:String, app: AppInput!): App!
     # 【AM2】：删除应用
-    deleteApp(user:String, tenant: String, id: String!): App!
+    deleteApp(user:String, id: String!): App!
     # 【AM3】：更新应用：调整名称、分类、上下线
-    updateApp(user:String, tenant: String, id: String!, app: AppInput!): App!
+    updateApp(user:String, id: String!, app: AppInput!): App!
     # 【TM1】：应用模版激活。如不指定版本，使用当前发布版本
-    activateApp(user:String, tenant: String, template: String!, version:String, patch:String): [App!]!
+    activateApp(user:String, template: String!, version:String, patch:String): [App!]!
     # 【TM2】：应用升级，版本号必须指定
-    upgradeApp(user:String, tenant: String, template: String!, version:String!, patch:String): [App!]!
+    upgradeApp(user:String, template: String!, version:String!, patch:String): [App!]!
     # 【TM3】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
-    deactivateApp(user:String, tenant: String, template:String!): [App!]!
+    deactivateApp(user:String, template:String!): [App!]!
 }
 ```
 
 ## Params
-* 通用参数说明：
+* 通用GraphQL参数说明：
   * user：对于用户授权的token无需给出，应用授权token调用用户数据时给出
-  * tenant：对于多租户应用的token中无租户信息时才需给出
   * patch: 参考[QPatch协议](QPatch)
+* 通用URL参数说明：
+  * tenant：对于多租户应用的token中无租户信息时才需给出，参考[Multitenancy](Multitenancy) 
 
 
 ## Types
