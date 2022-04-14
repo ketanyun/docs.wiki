@@ -14,6 +14,8 @@
 type PreferenceItem {
   # 配置项标识
   name: String
+  # 配置项显示文字
+  text: String
   /** 
    * 数据类型。包括如下情况
    * 原子类型。同GraphQL的Basic Types[1]中的如下四种：[String|Int|Float|Boolean] 
