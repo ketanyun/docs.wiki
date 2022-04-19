@@ -108,6 +108,8 @@ type AppTemplate {
     #  checkin：签到类应用 
     kind:String! 
     tags:String                # 标签
+    autoActivate: Boolean      # 是否新开租户时自动激活 
+    autoUpgrade: Boolean       # 是否自动升级
     product: Product           # 所属产品信息
     currentVersion:ProductVersion  # 当前启用版本
     versions:[ProductVersion!]     # 版本列表
