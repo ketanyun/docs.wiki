@@ -3,7 +3,7 @@
 
 ## 使用方式
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/qapp.yaml 
+kubectl apply -f https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QApp.yaml
 ```
 
 ## QApp定义
