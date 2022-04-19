@@ -43,6 +43,8 @@
 
 # 服务描述CRD
 
+* 完整定义：(https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml)[https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml]
+
 ```yaml
 
 apiVersion: enum("ketanyun.cn/v1alpha1")
@@ -57,7 +59,7 @@ metadata:
 spec:
   # 服务信息 
   service:
-    name: str()                       # 服务名，参考上表，用于服务发现 
+    name: str()                       # 服务名，参考上表，用于服务发现
     kind: enum("REST", "GraphQL")
     text: str()                       # 友好的服务名
     description: str(required=False)  # 描述 
@@ -65,7 +67,15 @@ spec:
     uri: str(required=False)          
     backend: str()                    # 后端实际地址，即 EndPoint 
     # 账号主体，默认使用租户级配置，参考 [Principal](Principal)  
-    principal: enum("openid", "usercode", required=False) 
+    principal: enum("openid", "usercode", required=False)  
+
+    # 关联应用(QApp)
+    app: 
+      # QApp 的 metadata.name 
+      name: str() 
+      # 默认false。true 表示使用 client_id 作为服务名
+      asServiceName: bool()  
+
     # 定义此服务提供哪些 oauth 的 scope
     scopes:
       - name: str()
