@@ -16,5 +16,7 @@
     * 无Request时，使用[SERVICE_ORIGIN环境变量](https://github.com/ketanyun/docs/wiki/QService)
 * 用户token
   * 通过token自动获取当前用户租户 
-* 应用token（client_credentials模式）
-  * 需在服务URL上附加租户参数（tenant）。含GraphQL的接口调用方式
+* 应用token（client_credentials模式），需实现以下两种方式之一：
+  * 通过在服务URL上附加租户参数（tenant）。含GraphQL的接口调用方式
+  * 通过增加 X-Tenant-ID HTTP头
+
