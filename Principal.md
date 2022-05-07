@@ -57,14 +57,16 @@ type User {
   "principal": enum("OPENID", "USER_CODE"),       
   # OAuth的token内省时，token参数的持有应用
   "clientPrincipal": enum("OPENID", "USER_CODE"),
-  "account": str(),  # 账号主体，根据servicePrincipal而定
+  "account": str(),  # 账号主体，根据 principal 而定，非空 
   "tenant": str(),   # 该用户所属的租户代码
-  "userCode": str(), # 身份编码
+  "userCode": str(), # 身份编码，使用默认身份逻辑[1]，仅无身份时为空
   "userType": str(), # 身份类型
   "sid": str(),      # 会话ID，表示一次登录。多次漫游视为同一会话 
   "mfa": str(),      # 当前会话已验证、未过期的多因子列表，空格分隔 
 }
 ```
+
+* [1] 默认身份逻辑：待完善 
 
 ## 3.3. 对[EnterpriseAPI](https://github.com/infoplus/docs/wiki/EnterpriseAPI)的影响 
 * 当 EnterpriseAPI 被调用时，根据调用者的 access_token 确定所属应用  
