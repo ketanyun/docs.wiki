@@ -106,7 +106,7 @@ occupies = [
             <th>登录获取token</th>
             <th>用户参数</th>
             <th>网关$ACCOUNT</th>
-            <th>服务内省</th>
+            <th>OAuth的Token内省</th>
         </tr>
     </thead>
     <tbody>
