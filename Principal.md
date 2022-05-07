@@ -53,7 +53,11 @@ type User {
   "nonce": str(),
   "at_hash": str(),
   # 后续字段均为扩展字段
-  "account": str(),  # 账号主体 
+  # 当前系统的（access_token提供者）的身份主体
+  "principal": enum("OPENID", "USER_CODE"),       
+  # OAuth的token内省时，token参数的持有应用
+  "clientPrincipal": enum("OPENID", "USER_CODE"),
+  "account": str(),  # 账号主体，根据servicePrincipal而定
   "tenant": str(),   # 该用户所属的租户代码
   "userCode": str(), # 身份编码
   "userType": str(), # 身份类型
