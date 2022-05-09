@@ -191,7 +191,7 @@ occupies = [
   2. 默认身份编号：使用`默认身份`的身份编码，没有身份则使用用户名，保底使用`openid`
   3. 用户名优先：同【1】，只是用户名和所有身份优先级调换。
 * 提供 accountFriendly 的接口，包括但不限于，
-  * iam/users、iam/me 等用户查询的接口 
+  * iam/users、iam/me 等用户查询的接口，支持返回结果中提供此字段，并支持按此字段搜索
   * [EnterpriseAPI](https://github.com/infoplus/docs/wiki/EnterpriseAPI) 中人员接口 
 
 
