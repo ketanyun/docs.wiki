@@ -43,7 +43,9 @@
 
 # 服务描述CRD
 
-* 完整定义：[https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml］(https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml)
+* 完整定义：[https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml](https://raw.githubusercontent.com/ketanyun/docs/main/src/main/resources/crd/QService.yaml)
+
+* 摘要定义（经供参考）：
 ```yaml
 
 apiVersion: enum("ketanyun.cn/v1alpha1")
