@@ -134,11 +134,11 @@ type AppEntry {
     # 支持用户列表，空集视为不限，语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
     userFilters: [String!]
     # 激活此应用入口的依赖项，比如依赖于infoplus流程或其他子QCanvas 
-    dependencies: [AppDependency!]
+    dependencies: [AppEntryDependency!]
 }
 
-# 应用依赖项
-type AppDependency {
+# 应用入口激活依赖项
+type AppEntryDependency {
     # 应用模版ID，可用于activateApp的template参数
     name: ID!               
     # 激活该应用的服务名，参考https://github.com/ketanyun/docs/wiki/QService
