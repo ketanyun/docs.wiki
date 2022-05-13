@@ -7,6 +7,9 @@ kubectl apply -f https://raw.githubusercontent.com/ketanyun/docs/main/src/main/r
 ```
 
 ## QApp定义
+* 完整定义：[src/main/resources/crd/QApp.yaml](https://github.com/ketanyun/docs/blob/main/src/main/resources/crd/QApp.yaml)
+
+* 概要参考
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
@@ -29,7 +32,15 @@ spec:
           client_credentials: enum("required", "optional", required=False)
           authorization_code: enum("required", "optional", required=False)
           implicit: enum("required", "optional", required=False)
-          password: enum("required", "optional", required=False)
+          password: enum("required", "optional", required=False) 
+  
+  # 单点认证
+  sso:
+    # 统一登出地址
+    logout_uri: str(required=False)
+    # 多因子认证
+    factors: array()
+
   # 定义产品化程度
   product:
     # 产品代码，仅产品化需要
