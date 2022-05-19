@@ -61,6 +61,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * deploy(`sso` `apis`) + svc(`sso` `apis`) ：需配置 configmap(`qservice-discovery`)
 * 环境变量 `BOOTSTRAP_TOKEN`，通过 envFrom: `bootstrap-token` 配置。
 * 资源 QService(`oauth`)，不指定 metadata.labels.service 
+* 资源 QApp(`apis`)，不指定 metadata.labels.service 或指定为 `installer`（`待议`）
 * `sso`模块的[Bootstrap API](#BootstrapAPI) 需支持通过 `BOOTSTRAP_TOKEN` 验证 
 ## 4. Chart: `bus`
 * 内容：
