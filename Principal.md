@@ -21,7 +21,7 @@ type User {
 #  2. 配置逻辑 
 * `账号主体` 需满足条件：唯一、稳定（ => 无语义 => 人读不友好）
 * `账号主体` 可配置为 `openid` 或 `身份编码` 
-* `账号主体配置`，可作为 `平台级配置` 或 `租户级配置（不推荐）` 或 `应用级配置`，优先级上后面覆盖前面 
+* `账号主体配置` 可逐应用、逐服务（关联到应用）配置
 
 # 3. "身份编码"作为账号主体的影响 
 ## 3.1. 对登录逻辑的影响 
@@ -54,7 +54,7 @@ type User {
   "at_hash": str(),
   # 后续字段均为扩展字段
   # OAuth的token内省时，token参数的持有应用的身份主体
-  "principal": enum("OPENID", "USER_CODE"),
+  "principal": enum("OPENID", "USER_CODE", "USER_NAME"),
   # 当前系统的（access_token提供者）的身份主体
   "servicePrincipal": enum("OPENID", "USER_CODE"),  
   "account": str(),    # 账号主体，根据 principal 而定，非空 
@@ -70,8 +70,8 @@ type User {
 * [1] 默认身份逻辑：待完善 
 
 ## 3.3. 对[EnterpriseAPI](https://github.com/infoplus/docs/wiki/EnterpriseAPI)的影响 
-* 当 EnterpriseAPI 被调用时，根据调用者的 access_token 确定所属应用  
-* 对于调用者的应用所配置（含租户、平台配置）的 `账号主体` 决定 /users 和 /occupies 返回内容的用户id 
+* 当 EnterpriseAPI 被调用时，根据调用者的 access_token.principal 确定所属应用
+* 对于调用者的应用所配置的 `账号主体` 决定 /users 和 /occupies 返回内容的用户id 
 * 对于账号主体为`身份编码`的应用，users 按身份编码拆分，occupies 按身份编码复制。
 > 举例：  
 > 对于人员 张三，工号 007、学号 110，则，  
