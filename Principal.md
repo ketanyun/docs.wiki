@@ -52,12 +52,16 @@ type User {
   "phone_number": str(),
   "nonce": str(),
   "at_hash": str(),
-  # 后续字段均为扩展字段
+
+  # Principal相关的扩展字段
   # OAuth的token内省时，token参数的持有应用的身份主体
   "principal": enum("OPENID", "USER_CODE", "USER_NAME"),
   # 内省系统（access_token提供者）的身份主体，仅内省时返回，因内省调用者而异
   "servicePrincipal": enum("OPENID", "USER_CODE", "USER_NAME"),  
-  "account": str(),    # 账号主体，非空。内省时按 servicePrincipal，登录时按 principal
+  # 账号主体，非空。内省时按 servicePrincipal，登录时按 principal
+  "account": str(),    
+
+  # 其他扩展字段
   "tenant": str(),     # 该用户所属的租户代码
   "userCode": str(),   # 身份编码，使用默认身份逻辑[1]，仅无身份时为空
   "userType": str(),   # 身份类型
