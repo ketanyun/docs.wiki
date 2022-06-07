@@ -123,6 +123,7 @@ type AppEntry {
     icon:String             # 入口图标链接
     text: String            # 入口文字
     description: String     # 入口描述
+    tags: String            # 入口标签
     # 支持屏，空集视为不限
     #   desktop ： 桌面端
     #   mobile  ： 移动端（所有非桌面端）
