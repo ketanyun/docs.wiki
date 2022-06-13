@@ -7,16 +7,31 @@
 
 |  编号  | API | 提供方 | 
 |------|----|-------|
-| 【AQ1】 |  查询当前租户应用列表  |  应用中心  |
+| 【AQ1】 |  查询当前租户应用列表    |  应用中心  |
 | 【AQ2】 |  查询我可访问的应用列表  |  应用中心  |
+| 【AQ3】 |  查询应用评价         |  应用中心  |
+| 【AQ4】 |  查询应用评价查询我的应用评价         |  应用中心  |
 | 【TQ1】 |  查询可安装/已安装的"应用标准件模版"列表  |  各开发工具 + 应用中心封装  |
 | 【TQ2】 |  按应用模版ID查询"应用标准件模版"   |  各开发工具 + 应用中心封装  |
 | 【AM1】 |  应用新建 | 应用中心 |
 | 【AM2】 |  删除（不删开发工具内应用）  |  应用中心 |
 | 【AM3】 |  上下架、属性修改  |  应用中心 |
+| 【AM4】 |  新增应用评价     |  应用中心 |
+| 【AM5】 |  更新应用评价     |  应用中心 |
+| 【AM6】 |  删除应用评价     |  应用中心 |
 | 【TM1】 |  应用模版激活  | 各开发工具 + 应用中心封装  |
 | 【TM2】 |  应用升级  | 各开发工具 + 应用中心封装  |
 | 【TM3】 |  应用取消激活  | 各开发工具 + 应用中心封装  |
+
+* 应用评价API定义 
+
+|  编号  | API | 提供方 | 
+|------|----|-------|
+| 【RQ1】 |  查询应用评价         |  应用中心  |
+| 【RQ2】 |  查询应用评价查询我的应用评价         |  应用中心  |
+| 【RM1】 |  新增应用评价     |  应用中心 |
+| 【RM2】 |  删除应用评价     |  应用中心 |
+| 【RM3】 |  更新应用评价     |  应用中心 |
 
 * 注：对于【T2-T4】，返回值App列表，开发工具和应用中心返回的内容会有所不同：开发工具以工具端应用为单位，应用中心以`应用入口`为单位。
 
@@ -32,6 +47,10 @@ type Query {
   appTemplates(filter: AppTemplateFilter) : [AppTemplate!]!
   # 【TQ2】: 按应用模版ID查询"应用标准件模版" 
   appTemplate(id: String!) : AppTemplate! 
+  # 【RQ1】: 查询应用评价
+  appReviews(filter: AppReviewFilter): [AppReview!]! 
+  # 【RQ2】: 查询我的应用评价
+  userAppReviews(user:String, filter: AppReviewFilter): [AppReview!]! 
 }
 ```
 
@@ -50,6 +69,12 @@ type Mutation {
     upgradeApp(user:String, template: String!, version:String!, patch:String): [App!]!
     # 【TM3】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
     deactivateApp(user:String, template:String!): [App!]!
+    # 【RM1】：新建应用评价
+    createAppReview(user:String, review: AppReviewInput!): AppReview!
+    # 【RM2】：删除应用评价
+    deleteAppReview(user:String, id: String!): AppReview!
+    # 【RM3】：更新应用评价
+    updateAppReview(user:String, id: String!, review: AppReviewInput!): AppReview!
 }
 ```
 
@@ -177,6 +202,26 @@ type AppMarket {
     text: String
 }
 
+# 应用评价
+type AppReview {
+    name: ID!             # 机读ID
+    rate: Int             # 评分，0-100
+    text: String          # 评论
+    user: AppReviewer     # 评价人 
+    created:Int           # 创建时间
+    updated:Int           # 更新时间
+}
+
+# 评价人信息
+type AppReviewer {
+    # 用户账号
+    account: String 
+    # 用户openid
+    openid: String
+    # 用户实名
+    text: String 
+}
+
 # 输入类型：应用筛选器
 input AppFilter {
     # 按ID查询
@@ -197,6 +242,13 @@ input AppTemplateFilter {
     text: StringFilter
 }
 
+# 输入类型：应用筛选器
+input AppReviewFilter {
+    # 按应用查询
+    app: StringFilter
+}
+
+# 应用输入信息
 input AppInput {
     # 应用显示名
     text: String
@@ -209,6 +261,12 @@ input AppInput {
     screens: [String!] 
     # 发布到的用户范围，不给出或者为空表示无人可见 
     userFilters: [String!]
+}
+
+# 应用评价输入信息 
+input AppReviewInput {
+    rate: Int             # 评分，0-100
+    text: String          # 评论
 }
 
 ```
