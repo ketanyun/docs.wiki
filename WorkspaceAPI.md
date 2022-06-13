@@ -268,9 +268,9 @@ type AppReviewConnection {
     totalCount: Int
 }
 
-
 # 应用评价Edge，用于分页
 type AppReviewEdge {
+    cursor: String
     node: AppReview
 }
 
@@ -280,14 +280,11 @@ input AppReviewInput {
     text: String          # 评论
 }
 
-
 # 输入类型：应用筛选器
 input AppReviewFilter {
     # 按应用查询
     app: StringFilter
 }
-
-```graphql
 
 type PageInfo {
     endCursor: String
