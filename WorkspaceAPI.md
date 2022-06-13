@@ -46,9 +46,9 @@ type Query {
   # 【TQ2】: 按应用模版ID查询"应用标准件模版" 
   appTemplate(id: String!) : AppTemplate! 
   # 【RQ1】: 查询应用评价
-  appReviews(filter: AppReviewFilter): [AppReview!]! 
+  appReviews(filter: AppReviewFilter): AppReviewConnection
   # 【RQ2】: 查询我的应用评价
-  userAppReviews(user:String, filter: AppReviewFilter): [AppReview!]! 
+  userAppReviews(user:String, filter: AppReviewFilter): AppReviewConnection
 }
 ```
 
@@ -200,26 +200,6 @@ type AppMarket {
     text: String
 }
 
-# 应用评价
-type AppReview {
-    name: ID!             # 机读ID
-    rate: Int             # 评分，0-100
-    text: String          # 评论
-    user: AppReviewer     # 评价人 
-    created:Int           # 创建时间
-    updated:Int           # 更新时间
-}
-
-# 评价人信息
-type AppReviewer {
-    # 用户账号
-    account: String 
-    # 用户openid
-    openid: String
-    # 用户实名
-    text: String 
-}
-
 # 输入类型：应用筛选器
 input AppFilter {
     # 按ID查询
@@ -240,12 +220,6 @@ input AppTemplateFilter {
     text: StringFilter
 }
 
-# 输入类型：应用筛选器
-input AppReviewFilter {
-    # 按应用查询
-    app: StringFilter
-}
-
 # 应用输入信息
 input AppInput {
     # 应用显示名
@@ -261,10 +235,65 @@ input AppInput {
     userFilters: [String!]
 }
 
+```
+
+* 应用评价相关类型 
+
+```graphql
+
+# 应用评价
+type AppReview {
+    name: ID!             # 机读ID
+    rate: Int             # 评分，0-100
+    text: String          # 评论
+    user: AppReviewer     # 评价人 
+    created:Int           # 创建时间
+    updated:Int           # 更新时间
+}
+
+# 评价人信息
+type AppReviewer {
+    # 用户账号
+    account: String 
+    # 用户openid
+    openid: String
+    # 用户实名
+    text: String 
+}
+
+# 应用评价Connection，用于分页
+type AppReviewConnection {
+    edges: [AppReviewEdge!]
+    pageInfo: PageInfo
+    totalCount: Int
+}
+
+
+# 应用评价Edge，用于分页
+type AppReviewEdge {
+    node: AppReview
+}
+
 # 应用评价输入信息 
 input AppReviewInput {
     rate: Int             # 评分，0-100
     text: String          # 评论
+}
+
+
+# 输入类型：应用筛选器
+input AppReviewFilter {
+    # 按应用查询
+    app: StringFilter
+}
+
+```graphql
+
+type PageInfo {
+    endCursor: String
+    hasNextPage: Boolean
+    hasPreviousPage: Boolean
+    startCursor: String
 }
 
 ```
