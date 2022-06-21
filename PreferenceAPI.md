@@ -63,7 +63,7 @@ type TenantPreference {
   # 租户编码。SaaS应用接口调用时的tenant参数，参考Multitenancy文档[2]
   name: ID
   # 租户名称
-  text: ID
+  text: String
   # 自定义配置项
   preferences: [PreferenceItem!]
 }
