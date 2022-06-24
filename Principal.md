@@ -55,9 +55,9 @@ type User {
 
   # Principal相关的扩展字段
   # OAuth的token内省时，token参数的持有应用的身份主体
-  "principal": enum("OPENID", "USER_CODE", "USER_NAME"),
+  "principal": enum("OPENID", "USER_CODE", "USERNAME"),
   # 内省系统（access_token提供者）的身份主体，仅内省时返回，因内省调用者而异
-  "servicePrincipal": enum("OPENID", "USER_CODE", "USER_NAME"),  
+  "servicePrincipal": enum("OPENID", "USER_CODE", "USERNAME"),  
   # 账号主体，除 OAuth内省 之外，均按 principal 设置。内省时使用 servicePrincipal
   # 如果该主体信息不存在，则返回空字符串
   "account": str(),    
