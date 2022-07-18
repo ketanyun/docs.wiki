@@ -17,7 +17,8 @@
 | iam |  `GraphQL` | 身份访问控制管理API | `data` `bootstrap` | - |  
 | iga |  `GraphQL` | 身份治理API | `data` | - | 
 | taskapi | `GraphQL` | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `?` | - | 
-| workspace | `GraphQL` | [工作区API（门户应用中心）](WorkspaceAPI)| `?` | - | 
+| workspace | `GraphQL` | 应用中心API（即将废弃）| `?` | - | 
+| appcenter | `GraphQL` | [应用中心API](WorkspaceAPI)| `?` | - | 
 | knowledge_label | `GraphQL` | 知识标注| - | - |
 | knowledge_bot | `REST` | 知识问答| - | - |
 | news | `GraphQL` | 公告中心API | `data` | - | 
