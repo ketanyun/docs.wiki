@@ -21,6 +21,7 @@
 | knowledge_label | `GraphQL` | 知识标注| - | - |
 | knowledge_bot | `REST` | 知识问答| - | - |
 | news | `GraphQL` | 公告中心API | `data` | - | 
+| calendar | `GraphQL` | 日程中心API | `data` | - | 
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
 | file_v2 | `GraphQL` | 附件API的GraphQL版 | `data` | - |
 | notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
