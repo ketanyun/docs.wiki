@@ -52,8 +52,8 @@ spec:
     market:
       # 应用市场代码
       name: str(required=False)
-  # 账号主体，默认使用租户级配置，参考 [Principal](Principal)  
-  principal: enum("openid", "usercode", required=False)
+  # 账号主体，默认openid。参考 [Principal](Principal)  
+  principal: enum("openid", "usercode", "username", required=False)
   # 多租信息
   tenant:
     name: str()           # 租户code
