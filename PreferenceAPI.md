@@ -34,6 +34,10 @@ type PreferenceItem {
   valueStrings: [String!]
   # 是否支持多租。为true时，不同租户的用户、应用配置可以不同
   multiTenancy: Boolean
+  # 创建人 openid
+  creator: String
+  # 创建时间
+  created: Int
 }
 
 ### 用户配置
@@ -76,7 +80,10 @@ type Query {
   # 查询当前应用偏好，支持查询其他应用偏好、支持多租区分
   appPreference(client_id: String): AppPreference!
   # 查询当前用户。支持多租区分
-  userPreference(): AppPreference!
+  userPreference(): UserPreference!
+
+  # 查询配置项目列表。支持分页
+  preferenceItems(filter: PreferenceItemFilter):  PreferenceItemConnection
 }
 
 ### 变更接口定义
