@@ -29,7 +29,7 @@
 | news | `GraphQL` | 公告中心API | `data` | - | 
 | calendar | `GraphQL` | 日程中心API | `data` | - | 
 | file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
-| file_v2 | `GraphQL` | 附件API的GraphQL版 | `data` | - |
+| file_v2 | `GraphQL` | [附件API的GraphQL版](https://github.com/infoplus/docs/wiki/FileAPIv2) | `data` | - |
 | notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
 | notification_v2 | `GraphQL` | 通知API的GraphQL版 | `data` | - |
 | barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
