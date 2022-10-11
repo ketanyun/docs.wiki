@@ -21,8 +21,12 @@ type PreferenceItem {
    * 原子类型。同GraphQL的Basic Types[1]中的如下四种：[String|Int|Float|Boolean] 
    * 字符串集合(Set)。集合会自动去重复，不保障有序
    */
-  type: String  
-  # 字符传值，仅type为String时有效
+  type: String
+  /**
+   * 配置方式（控件），可为空。枚举：[Edit|Check|File|Picture]
+   */
+  editor: String  
+  # 字符串值，仅type为String时有效
   valueString: String
   # 整数值
   valueInt: Int
@@ -33,7 +37,7 @@ type PreferenceItem {
   # 字符串集合
   valueStrings: [String!]
   # 是否支持多租。为true时，不同租户的用户、应用配置可以不同
-  multiTenancy: Boolean
+  multiTenancy: Boolean 
   # 创建人 openid
   creator: String
   # 创建时间
