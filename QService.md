@@ -11,6 +11,7 @@
 | infoplus_v2 | `REST` | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
 | infoplus | `GraphQL` | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
 | infoplus_data | `GraphQL` | 流程数据 | `?` | |
+| infoplus_analysis | `GraphQL` | 流程数据分析 | `?` | |
 | maker | `GraphQL` | 数据应用开发工具 | `bootstrap` | `?` | 
 | answer | `GraphQL` |  问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
