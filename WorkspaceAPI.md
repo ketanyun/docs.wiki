@@ -63,8 +63,13 @@ type Mutation {
     updateApp(user:String, id: String!, app: AppInput!): App!
     # 【TM1】：应用模版激活。如不指定版本，使用当前发布版本
     activateApp(user:String, template: String!, version:String, patch:String): [App!]!
-    # 【TM2】：应用升级，版本号必须指定
-    upgradeApp(user:String, template: String!, version:String!, patch:String): [App!]!
+    ###
+    # 【TM2】：应用升级，版本号必须指定 
+    #  参数：suppress={consistency|conflict|any}，可指定一个或多个逗号分隔，默认 consistency
+    #   `conflict` => 对于版本冲突的情况不报错
+    #   `consistency` => 对数据不一致的情况（缺人/岗/服务）不报错
+    ###
+    upgradeApp(user:String, template: String!, version:String!, patch:String, suppress:String): [App!]!
     # 【TM3】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
     deactivateApp(user:String, template:String!): [App!]!
     # 【RM1】：新建应用评价
