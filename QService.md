@@ -39,6 +39,7 @@
 | wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
 | signature | `GraphQL` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
 | push | `REST` | 通知推送引擎 | - | - |
+| preview | `Javascript` | 预览服务 | - | - |
 | console | `Javascript` | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
