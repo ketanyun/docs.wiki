@@ -63,8 +63,8 @@ type Mutation {
     updateApp(user:String, id: String!, app: AppInput!): App!
     # 【TM1】：应用模版激活。如不指定版本，使用当前发布版本 
     #  参数说明：suppress={consistency|conflict|any}，可指定一个或多个逗号分隔，默认 consistency
-    #   `conflict` => 对于版本冲突的情况不报错
-    #   `consistency` => 对数据不一致的情况（缺人/岗/服务）不报错
+    #   `conflict` => 对于版本冲突的情况，使用应用模版内容覆盖已有内容
+    #   `consistency` => 对数据不一致（缺人/岗/服务）的情况，相应的授权将不生效 
     activateApp(user:String, template: String!, version:String, patch:String, suppress:String): [App!]!
     # 【TM2】：应用升级，版本号必须指定。参数 suppress 含义参考【TM1】 
     upgradeApp(user:String, template: String!, version:String!, patch:String, suppress:String): [App!]!
