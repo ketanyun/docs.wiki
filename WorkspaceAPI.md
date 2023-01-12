@@ -62,12 +62,9 @@ type Mutation {
     # 【AM3】：更新应用：调整名称、分类、上下线
     updateApp(user:String, id: String!, app: AppInput!): App!
     # 【TM1】：应用模版激活。如不指定版本，使用当前发布版本 
-    #  参数说明：suppress={consistency|conflict|any}，可指定一个或多个逗号分隔，默认 consistency
-    #   `conflict` => 对于版本冲突的情况，使用应用模版内容覆盖已有内容
-    #   `consistency` => 对数据不一致（缺人/岗/服务）的情况，相应的授权将不生效 
-    activateApp(user:String, template: String!, version:String, patch:String, suppress:String): [App!]!
-    # 【TM2】：应用升级，版本号必须指定。参数 suppress 含义参考【TM1】 
-    upgradeApp(user:String, template: String!, version:String!, patch:String, suppress:String): [App!]!
+    activateApp(user:String, template: String!, version:String, patch:String, option:AppUpgradeOption): [App!]!
+    # 【TM2】：应用升级，版本号必须指定 
+    upgradeApp(user:String, template: String!, version:String!, patch:String, option:AppUpgradeOption): [App!]!
     # 【TM3】: 取消应用激活。对于由模版创建的应用，删除前需先"取消激活"。
     deactivateApp(user:String, template:String!): [App!]!
     # 【RM1】：新建应用评价
@@ -287,6 +284,14 @@ input AppReviewInput {
 input AppReviewFilter {
     # 按应用查询
     app: StringFilter
+}
+
+# 输入类型：应用升级选项
+input AppUpgradeOption {
+    # 对数据不一致（缺人/岗/服务）的处理策略.可选值：[exception|ignore(默认)]
+    consistency: String 
+    # 即当应用模版配置和当前版本冲突时的处理策略。可选值：[exception(默认)|ignore|overwrite]
+    conflict: String
 }
 
 type PageInfo {
