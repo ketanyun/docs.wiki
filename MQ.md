@@ -15,9 +15,10 @@
     "time" : "2018-04-05T17:31:00Z",    // 时间戳 ISO 8601 格式
     "datacontenttype" : "application/json",          // 数据内容类型，目前只支持json  
     "data" : "{\"name\":\"Alice\", \"age\":\"20\"}", // 额外数据，因消息类型而异
-    "tenant": "example.com",            // 消息发布者租户（来自access_token） 
-    "clientid": "n7dkDbprk4JZxDCD9UyU", // 消息发布者应用（来自access_token） 
-    "openid": "n7dkDbprk4JZxDCD9UyU"    // 消息发布者用户（来自access_token） 
+    "tenant": "example.com",            // 消息发布者的租户（来自access_token） 
+    "clientid": "n7dkDbprk4JZxDCD9UyU", // 消息发布者的应用（来自access_token） 
+    "openid": "n7dkDbprk4JZxDCD9UyU",   // 消息发布者的用户（来自access_token） 
+    "services": [ "sso" ],              // 消息发布者的服务（来自 clientid 对应的服务列表，或由消息发布者指定）
 }
 ```
 
@@ -35,13 +36,13 @@
 | app.deactivated`[2]`  | {client-id} | 应用取消激活(租户内删除) | 
 | app.preference.changed | {client-id} | 应用配置变更 |
 | service.invoked | {服务代码} | 网关接口被调用 | 
-| user.created/updated/deleted | {openid} | 用户创建/更新/删除 |
-| user.position.created/updated/deleted | {openid} | 用户身份(三元组)创建/更新/删除 |
+| user.created/updated/deleted`[3]` | {openid} | 用户创建/更新/删除 |
+| user.position.created/updated/deleted`[3]` | {openid} | 用户身份(三元组)创建/更新/删除 |
 | user.logout | {id-token} | 用户登出，用于OIDC后端统一登出|
 | user.preference.changed | {openid} | 用户偏好变化 | 
 | users.changed | "*" | 批量用户变化 |
-| dept.created/updated/deleted | {部门代码} | 部门创建/更新/删除 |
-| post.created/updated/deleted | {岗位代码} | 岗位创建/更新/删除 |
+| dept.created/updated/deleted`[3]` | {部门代码} | 部门创建/更新/删除 |
+| post.created/updated/deleted`[3]` | {岗位代码} | 岗位创建/更新/删除 |
 | datasource.cdc | {数据源ID} | 数据源数据发生变化（binlog） | 
 | infoplus.user.task_changed | {用户账号@域名} | 用户待办发生变化 | 
 | infoplus.user.cc_changed | {用户账号@域名} | 用户抄送发生变化 | 
@@ -52,6 +53,8 @@
   * 对于 maker 应用，`subject` 为 oauth 的 `client_id`，其他开发工具使用的subject可能不同，由各自应用解释
   * `data.tenant` 为当前应用激活的[租户编码](https://github.com/ketanyun/docs/wiki/Multitenancy) 
   * `data.temlateId` 和 [WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI) 中的 [TQ2] 查询的 `id` 参数一致 
+* [3] 对于三元组变更的一些解释 
+  * 支持 `*`，用于一次性pub多个变化 
 
 # Data结构
 * 不同的Topic对应的data的数据结构不同，本节按Topic定义同其对应的data结构 
