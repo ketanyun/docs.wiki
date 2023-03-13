@@ -54,8 +54,6 @@
   * 对于 maker 应用，`subject` 为 oauth 的 `client_id`，其他开发工具使用的subject可能不同，由各自应用解释
   * `data.tenant` 为当前应用激活的[租户编码](https://github.com/ketanyun/docs/wiki/Multitenancy) 
   * `data.temlateId` 和 [WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI) 中的 [TQ2] 查询的 `id` 参数一致 
-* [3] 对于三元组变更的一些解释 
-  * 支持 `*`，用于一次性pub多个变化 
 
 # Data结构
 * 不同的Topic对应的data的数据结构不同，本节按Topic定义同其对应的data结构 
