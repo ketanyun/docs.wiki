@@ -3,7 +3,7 @@
 
 # 通用规范 
 
-* 指标命名规范：`实体_动作_度量`，比如 `api_invoked_total`、`api_response_seconds`
+* 指标命名规范：`实体_动作_度量`，比如 `http_requests_total `。具体参考[官方文档](https://prometheus.io/docs/practices/naming/) 
 * 对于所有指标，如果可以区分租户，使用 `tenant` 标签，内容为租户编码 
 * 对于所有指标，各 `pod` 独立统计，无需考虑跨节点统计 
 * 对于 `counter` 类指标，重启不需要考虑持久化记录，可清零重新统计
