@@ -8,6 +8,7 @@
 * 对于所有指标，各 `pod` 独立统计，无需考虑跨节点统计 
 * 对于 `counter` 类指标，重启不需要考虑持久化记录，可清零重新统计
 * 端口：`9090` ，端点：`/actuator/prometheus` 
+* 数据库连接池、JVM等指标，无需额外统计，由 springboot actuator 默认提供 
 
 # 通用指标
 
@@ -41,3 +42,17 @@ notification_api_invoked_total{channel="sms", result="exception", tenant="t1", }
 triple_count{kind="user", tenant="t1", } 1000.0
 triple_count{kind="dept", tenant="t1", } 50.0
 ```
+
+# 具体指标
+| 模块 | 指标 | 类型 | 标签 | 
+|------|-----|------|-----|
+| infoplus | messenger_invoked_total | counter | `endpoint` `event` `result` |
+| infoplus | background_tasks_total | counter | `type` | 
+| infoplus | license_remaining_days | gauge | `tenant` | 
+| infoplus | triple_count | gauge | `kind` |
+| iga | triple_count | gauge | `kind` |
+| iga | triple_added_total | counter | `kind` `upstream` |
+| iga | triple_updated_total | counter | `kind` `upstream` |
+| iga | triple_deleted_total | counter | `kind` `upstream` |
+| notification | notification_api_invoked_total | counter | `channel` `type` `result` |
+| etl | tasks_executed_total | counter | `result` |
