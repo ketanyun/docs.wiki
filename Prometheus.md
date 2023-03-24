@@ -47,7 +47,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | 模块 | 指标 | 类型 | 标签 | 
 |------|-----|------|-----|
 | infoplus | messenger_invoked_total | counter | `endpoint` `event` `result` |
-| infoplus | background_tasks_total | counter | `type` | 
+| infoplus | background_tasks_total | counter | `kind` `result` | 
 | infoplus | license_remaining_days | gauge | `tenant` | 
 | infoplus | triple_count | gauge | `kind` |
 | iga | triple_count | gauge | `kind` |
