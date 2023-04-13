@@ -30,6 +30,7 @@
 | tenant.created | {tenant}`[1]` | 租户创建 |
 | tenant.updated | {tenant} | 租户更新 |
 | tenant.deleted | {tenant} | 租户删除 | 
+| tenant.ready | {tenant} | 租户创建完成，进入可用状态 | 
 | tenant.preference.changed | {tenant} | 租户配置变更 | 
 | app.created | {client-id} | 应用创建 | 
 | app.activated`[2]`  | {client-id} | 应用激活(租户内安装) | 
