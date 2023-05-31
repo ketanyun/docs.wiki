@@ -43,7 +43,7 @@
 | preview | `Javascript` | 预览服务 | - | - |
 | console | `Javascript` | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
 | copilot | `GraphQL` | AI封装，目前支持QA及其训练 | - | - | 
-
+| dba | `REST` | 数据库自动运维服务，目前仅提供bootstrap服务 | - | - | 
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
