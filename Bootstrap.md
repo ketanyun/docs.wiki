@@ -26,22 +26,22 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 ```javascript 
 // TYPE: CustomResource
 {
-  id: String,       // 仅QApp使用，client_id
-  secret: String,   // 仅QApp使用，client_secret
+  id: String,       // 仅 QApp 使用，client_id
+  secret: String,   // 仅 QApp 使用，client_secret
   datasources: [{
-    url: String,                       // 仅QDataSource使用，数据库连接字符串
-    username: String,                  // 仅QDataSource使用，数据库用户名称
-    password: String,                  // 仅QDataSource使用，数据库用户密码
-    permission: Enum("data", "full", "readonly"), // 仅QDataSource使用，数据库用户类型
+    url: String,            // 仅 QDataSource 使用，数据库连接字符串
+    username: String,       // 仅 QDataSource 使用，数据库用户名称
+    password: String,       // 仅 QDataSource 使用，数据库用户密码
+    permission: Enum("data", "full", "readonly"), // 仅 QDataSource 使用，数据库用户类型
   }],
   // 追加给资源的事件
   events: [{
     message: String,                 // 事件描述
-    kind: Enum("error", "info"),     // 事件类型，存在error表示执行失败，需重使用
+    kind: Enum("error", "info"),     // 事件类型，存在 error 表示执行失败，需重试 
   }],
 }
 
-// TYPE: context
+// PARAM: context
 {
   dependencies: [ JSON ]       // 该CR所依赖的其他资源列表
 }
