@@ -40,8 +40,8 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * 所有CRD
   * QApp(`installer`) ：在后续`sso`服务启动后自展、并获取其密钥使用。
   * secret(`bootstrap-token`) ：用于`sso`服务启动前的验证。设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) 
-  * deploy(`installer`) 
-  * svc(`installer`) 
+  * deploy(`installer`)、deploy(`dba`) 
+  * svc(`installer`)、svc(`dba`) 
   * ingress：需通过 helm values 提供域名。
 * 环境变量：
   * `BOOTSTRAP_TOKEN`：随机字符串，通过 envFrom: `bootstrap-token` 配置。
@@ -55,6 +55,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥。
   * 对于 QService，调用成功后更新 configmap(`qservice-discovery`) 
   * 对于 QApp，调用成功后生成 secret(`qapp-secret-{{ .Release.name }}`) 
+  * 对于 QDataSource，调用成功后生成 secret(`qdatasource-secret-{{ .Release.name }}-{index}`) 
 ## 3. Chart: `sso`（处理QApp) 
 * 内容：
   * QService(`oauth` `sso` `iam`)
