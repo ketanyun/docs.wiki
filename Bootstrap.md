@@ -47,7 +47,10 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 }
 ```
 
-* 报错：通过非200的[HTTP状态码](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html)返回。报错情况下，installer会不断重试，以保障最终一致性。
+* 报错：
+  * 方式1: 通过非200的[HTTP状态码](https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html)返回
+  * 方式2: 200情况下，通过返回值中的error类型的events表示，用于既返回事件、由需要重试的情况
+  * 报错情况下，installer会不断重试，以保障最终一致性。
 
 # 安装过程 
 ## 1. `kubernetes` + `helm` 
