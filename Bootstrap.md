@@ -21,13 +21,29 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 | resource | `json` | CR完整内容 |
 | context  | `json` | 上下文数据，视具体接口而定 |
 
-* 数据类型(待完善) 
+* 数据类型
 
 ```javascript 
 // TYPE: CustomResource
 {
-  id: String,
-  secret: String,
+  id: String,       // 仅QApp使用，client_id
+  secret: String,   // 仅QApp使用，client_secret
+  datasources: [{
+    url: String,                       // 仅QDataSource使用，数据库连接字符串
+    username: String,                  // 仅QDataSource使用，数据库用户名称
+    password: String,                  // 仅QDataSource使用，数据库用户密码
+    permission: Enum("data", "full", "readonly"), // 仅QDataSource使用，数据库用户类型
+  }],
+  // 追加给资源的事件
+  events: [{
+    message: String,                 // 事件描述
+    kind: Enum("error", "info"),     // 事件类型，存在error表示执行失败，需重使用
+  }],
+}
+
+// TYPE: context
+{
+  dependencies: [ JSON ]       // 该CR所依赖的其他资源列表
 }
 ```
 
@@ -39,7 +55,7 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 * 内容：
   * 所有CRD
   * QApp(`installer`)：在后续`sso`服务启动后自展、并获取其密钥使用 
-  * QApp(`dba`)：在后续`sso`服务启动后自展、并获取其密钥传递给`dba`服务使用 
+  * QApp(`dba`)：在后续`sso`服务启动后自展、通过资源方式弱依赖挂载到 deploy(`dba`) 
   * secret(`bootstrap-token`) ：用于`sso`服务启动前的验证。设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) 
   * deploy(`installer`)、deploy(`dba`) 
   * svc(`installer`)、svc(`dba`) 
@@ -53,10 +69,10 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
   * 根据 SERVICE_ORIGIN_URL 生成 configmap(`qservice-discovery`) 
   * 界面登录：使用 kubernetes 的 `sa`，或直接使用 `BOOTSTRAP_TOKEN`。
   * 通过资源的 metadata.labels.service 获得该资源的 Bootstrap API。如未提供此 label 则无需调用
-  * 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥。
+  * `installer` 仅对于 `sso` 服务，调用时使用 `BOOTSTRAP_TOKEN`，其他使用 QApp(`installer`) 产生的密钥
   * 对于 QService，调用成功后更新 configmap(`qservice-discovery`) 
   * 对于 QApp，调用成功后生成 secret(`qapp-secret-{{ .Release.name }}`) 
-  * 对于 QDataSource，调用成功后生成 secret(`qdatasource-secret-{{ .Release.name }}-{index}`) 
+  * 对于 QDataSource，调用成功后生成 secret(`qdatasource-secret-{{ QDataSource.metadata.name }}-{index}`) 
 ## 3. Chart: `sso`（处理QApp) 
 * 内容：
   * QService(`oauth` `sso` `iam`)
