@@ -38,7 +38,8 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 ## 2. Chart: `installer`
 * 内容：
   * 所有CRD
-  * QApp(`installer`) ：在后续`sso`服务启动后自展、并获取其密钥使用。
+  * QApp(`installer`)：在后续`sso`服务启动后自展、并获取其密钥使用 
+  * QApp(`dba`)：在后续`sso`服务启动后自展、并获取其密钥传递给`dba`服务使用 
   * secret(`bootstrap-token`) ：用于`sso`服务启动前的验证。设计理念参考 [Kubernetes Bootstrap Token](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/) 
   * deploy(`installer`)、deploy(`dba`) 
   * svc(`installer`)、svc(`dba`) 
