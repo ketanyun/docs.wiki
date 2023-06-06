@@ -44,19 +44,25 @@ triple_count{kind="dept", tenant="t1", } 50.0
 ```
 
 # 具体指标
-| 模块 | 指标 | 类型 | 标签 | 
-|------|-----|------|-----|
-| infoplus | messenger_invoked_total | counter | `endpoint` `event` `result` |
-| infoplus | background_tasks_total | counter | `kind` `result` | 
-| infoplus | license_remaining_days | gauge | `tenant` | 
-| infoplus | triple_count | gauge | `kind` |
-| iga | triple_tasks_total | counter | `upstream` |
-| iga | triple_count | gauge | `kind` |
-| iga | triple_added_total | counter | `kind` `upstream` |
-| iga | triple_updated_total | counter | `kind` `upstream` |
-| iga | triple_deleted_total | counter | `kind` `upstream` |
-| notification | notification_api_invoked_total | counter | `channel` `type` `result` |
-| etl | tasks_executed_total | counter | `result` |
+| 模块 | 指标<br />标签 | 类型 | | 解释 |
+|------|-----|------|-----|-------|
+| infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数| 
+| infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 
+| infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | 
+| infoplus | triple_count<br />`kind` | gauge | 三元组同步数量 |
+| iga | triple_tasks_total<br /> `upstream` | counter | 身份治理任务运行次数 |
+| iga | triple_count<br /> `kind` `status` | gauge | 底座三元组数量 |
+| iga | triple_added_total<br />`kind` `upstream`  | counter | 底座三元组增加数累加|
+| iga | triple_updated_total<br />`kind` `upstream`  | counter | 底座三元组更新数累加 |
+| iga | triple_deleted_total<br />`kind` `upstream` | counter | 底座三元组删除数累加  |
+| notification | notification_api_invoked_total<br />`channel` `type` `result` | counter | 提醒API被调用次数 |
+| etl | etl_tasks_total<br />`result` | counter | 数据交换任务执行次数 |
+| taskapi | system_push_invoke_total<br /> `system` | counter | 推模式调用次数 |
+| taskapi | system_pull_invoke_total<br /> `system` `type` `status` | counter | 拉模式调用次数 |
+| taskapi | system_invoke_cost_max<br /> `system` `type` `status` | gauge | 接口请求的最大耗时 |
+| taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户的接口调用失败次数 |
+
+## 
 
 ## infoplus:background_tasks_total
 * 流程平台后台任务运行次数 
