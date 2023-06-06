@@ -44,7 +44,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 ```
 
 # 具体指标
-| 模块 | 指标<br />标签 | 类型 | | 解释 |
+| 模块 | 指标<br />标签 | 类型 | 解释 |
 |------|-----|------|-----|-------|
 | infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数| 
 | infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 
