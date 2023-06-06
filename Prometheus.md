@@ -58,6 +58,11 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | notification | notification_api_invoked_total | counter | `channel` `type` `result` |
 | etl | tasks_executed_total | counter | `result` |
 
+## infoplus:background_tasks_total
+* 流程平台后台任务运行次数 
+* kind: `notification` `triple_remote` `triple_memory` `databinding`
+* result: `success` `skip` `exception`
+
 ## iga:triple_tasks_total 
 * 身份治理任务运行次数
 * result: `success` `skip` `exception`
