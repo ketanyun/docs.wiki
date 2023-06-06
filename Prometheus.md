@@ -57,9 +57,8 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | iga | triple_deleted_total<br />`kind` `upstream` | counter | 底座三元组删除数累加  |
 | notification | notification_api_invoked_total<br />`channel` `type` `result` | counter | 提醒API被调用次数 |
 | etl | etl_tasks_total<br />`result` | counter | 数据交换任务执行次数 |
-| taskapi | system_push_invoke_total<br /> `system` | counter | 推模式调用次数 |
-| taskapi | system_pull_invoke_total<br /> `system` `type` `status` | counter | 拉模式调用次数 |
-| taskapi | system_invoke_cost_max<br /> `system` `type` `status` | gauge | 接口请求的最大耗时 |
+| taskapi | system_invoke_total<br /> `system` `mode` `type` `status` | counter | 接口调用次数（含推拉） |
+| taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 |
 | taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户的接口调用失败次数 |
 
 ## 
