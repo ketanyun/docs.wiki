@@ -50,9 +50,14 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | infoplus | background_tasks_total | counter | `kind` `result` | 
 | infoplus | license_remaining_days | gauge | `tenant` | 
 | infoplus | triple_count | gauge | `kind` |
+| iga | triple_tasks_total | counter | `upstream` |
 | iga | triple_count | gauge | `kind` |
 | iga | triple_added_total | counter | `kind` `upstream` |
 | iga | triple_updated_total | counter | `kind` `upstream` |
 | iga | triple_deleted_total | counter | `kind` `upstream` |
 | notification | notification_api_invoked_total | counter | `channel` `type` `result` |
 | etl | tasks_executed_total | counter | `result` |
+
+## iga:triple_tasks_total 
+* 身份治理任务运行次数
+* result: `success` `skip` `exception`
