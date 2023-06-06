@@ -65,9 +65,16 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 ## infoplus:background_tasks_total
 * 流程平台后台任务运行次数 
-* kind: `notification` `triple_remote` `triple_memory` `databinding`
-* result: `success` `skip` `exception`
+* `kind`: `notification` `triple_remote` `triple_memory` `databinding`
+* `result`: `success` `skip` `exception`
 
 ## iga:triple_tasks_total 
 * 身份治理任务运行次数
-* result: `success` `skip` `exception`
+* `result`: `success` `skip` `exception`
+
+## taskapi:system_invoke_total
+* 接口调用次数（含推拉） 
+* `system`：接入系统名
+* `mode`: `push` `pull`
+* `type`: `todo` `doing` `done`
+* `status`: 0表示成功，非0为错误码
