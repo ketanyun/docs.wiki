@@ -75,10 +75,54 @@
 # 使用方式 
 * 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
 * pub接口 
-```
-待完善
+```graphql 
+
+type Mutation {
+  pub(message: MessageInput!): Message
+}
+
+# 参考第一节消息定义 
+type Message {
+    id: ID
+    type: String
+    specversion: String
+    source: String
+    time: Long
+    subject: String
+    datacontenttype: String
+    data: String
+    tenant: String
+    clientid: String  
+    openid: String
+    services: [String]
+}
+    
+# 参考第一节消息定义 
+input MessageInput {
+    id: ID
+    type: String
+    specversion: String
+    source: String
+    time: Long
+    subject: String
+    datacontenttype: String
+    data: String
+    tenant: String
+    clientid: String
+    openid: String
+    services: [String]
+}
+
 ``` 
 * sub接口 
-```
-待完善 
+```graphql
+
+type Subscription {
+    sub(
+        topics: String
+        filter: Filter
+        since: Long
+    ): Message
+}
+
 ```
