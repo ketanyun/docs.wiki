@@ -82,7 +82,8 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 ## bus:api_invoked_seconds
 * 按时间分桶的服务调用次数 
-* 标签定义：
+* 标签定义： 
+
 | 标签 | Explained | 
 |------|------------|
 |`tenant` | 租户标识 |
@@ -90,6 +91,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 |`type` | GraphQL类型名 |
 |`operation` | GraphQL操作名|
 |`client` | client_id |
-|`result`  | 成功返回 `success`，失败使用 [错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)中的错误码，未给出使用 `fail` |
-* 桶定义：
-`0.5` `1` `10` `+INF`
+|`result`  | 成功返回 `success`，失败使用 [错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)中的错误码，未给出使用 `fail` | 
+
+* 桶定义（单位：秒）：
+* `0.5` `1` `10` `+INF`
