@@ -94,4 +94,4 @@ triple_count{kind="dept", tenant="t1", } 50.0
 |`result`  | 成功返回 `success`，失败使用 [错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)中的错误码，未给出使用 `fail` | 
 
 * 桶定义（单位：秒）：
-* `0.5` `1` `10` `+INF`
+* `1` `10` `+INF`
