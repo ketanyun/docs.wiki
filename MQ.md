@@ -41,6 +41,8 @@
 | user.position.created/updated/deleted`[3]` | {openid} | 用户身份(三元组)创建/更新/删除 |
 | user.logout | {id-token} | 用户登出，用于OIDC后端统一登出|
 | user.preference.changed | {openid} | 用户偏好变化 | 
+| user.task.changed | {openid} | 用户待办变化 | 
+| user.notification.changed | {openid} | 用户提醒变化，含新提醒、已读 | 
 | users.changed | `"*"` | 批量用户变化 |
 | dept.created/updated/deleted`[3]` | {部门代码} | 部门创建/更新/删除 |
 | post.created/updated/deleted`[3]` | {岗位代码} | 岗位创建/更新/删除 |
