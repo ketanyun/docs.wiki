@@ -60,6 +60,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | taskapi | system_invoke_total<br /> `system` `mode` `type` `status` | counter | 接口调用次数（含推拉） |
 | taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 |
 | taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户的接口调用失败次数 |
+| bus | api_invoked_ms<br /> `tenant` `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 |
 
 ## 
 
@@ -78,3 +79,17 @@ triple_count{kind="dept", tenant="t1", } 50.0
 * `mode`: `push` `pull`
 * `type`: `todo` `doing` `done`
 * `status`: 0表示成功，非0为错误码
+
+## bus:api_invoked_seconds
+* 按时间分桶的服务调用次数 
+* 标签定义：
+| 标签 | Explained | 
+|------|------------|
+|`tenant` | 租户标识 |
+|`service` | 服务名 |
+|`type` | GraphQL类型名 |
+|`operation` | GraphQL操作名|
+|`client` | client_id |
+|`result`  | 成功返回 `success`，失败使用 [错误扩展](https://github.com/infoplus/canvas-docs/wiki/Provider)中的错误码，未给出使用 `fail` |
+* 桶定义：
+`0.5` `1` `10` `+INF`
