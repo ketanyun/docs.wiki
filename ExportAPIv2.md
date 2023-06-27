@@ -35,7 +35,9 @@ type Mutation {
     # 可填充的文件模版的URL，仅 docx|pdf|png 格式支持且必须，xlsx不支持 
     template: String,
     # 仅xlsx支持。默认值false。当label=true时，第一行为标题栏，显示fields的label字段
-    label: Boolean
+    label: Boolean 
+    # 安全导出：导出文件的 uri 带有一次性 token，下载一次之后链接失效。默认 false
+    secure: Boolean
   ): ExportResult
 }
 
