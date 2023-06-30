@@ -146,6 +146,7 @@ data:
   CONSOLE_USER_SELECTOR_URL: str()   # 用户身份选择器
   CONSOLE_DATA_SELECTOR_URL: str()   # 数据目录选择器
   APPCENTER_DRAWER_URL: str() # 应用中心抽屉地址  
+  IGA_CACHE_REDIS_URL: str()  # 三元组缓存的公开redis服务 
 ```
 
 * 注：`SSO_LOGOUT_URL` `BUS_BASE_URL` `OAUTH_INTROSPECT_URL` 等变量，来自 spec.service.env 
