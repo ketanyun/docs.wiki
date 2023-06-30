@@ -44,23 +44,23 @@ triple_count{kind="dept", tenant="t1", } 50.0
 ```
 
 # 具体指标
-| 模块 | 指标<br />标签 | 类型 | 解释 |
-|------|-----|------|---------|
-| infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | 
-| infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 
-| infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | 
-| infoplus | triple_count<br />`kind` | gauge | 三元组同步数量 |
-| iga | triple_tasks_total<br /> `result` | counter | 身份治理任务运行次数 |
-| iga | triple_count<br /> `kind` `status` | gauge | 底座三元组数量 |
-| iga | triple_added_total<br />`kind` `upstream`  | counter | 底座三元组增加数累加|
-| iga | triple_updated_total<br />`kind` `upstream`  | counter | 底座三元组更新数累加 |
-| iga | triple_deleted_total<br />`kind` `upstream` | counter | 底座三元组删除数累加  |
-| notification | notification_api_invoked_total<br />`channel` `type` `result` | counter | 提醒API被调用次数 |
-| etl | etl_tasks_total<br />`result` | counter | 数据交换任务执行次数 |
-| taskapi | system_invoke_total<br /> `system` `mode` `type` `status` | counter | 接口调用次数（含推拉） |
-| taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 |
-| taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户的接口调用失败次数 |
-| bus | api_invoked_seconds<br /> `tenant` `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 |
+| 模块 | 指标<br />标签 | 类型 | 解释 | 最低版本 |
+|------|-----|------|---------|------|
+| infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | - |
+| infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | - |
+| infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | - |
+| infoplus | triple_count<br />`kind` | gauge | 三元组同步数量 |- |
+| iga | triple_tasks_total<br /> `result` | counter | 身份治理任务运行次数 | 20230629 |
+| iga | triple_count<br /> `kind` `status` | gauge | 底座三元组数量 |- |
+| iga | triple_added_total<br />`kind` `upstream`  | counter | 底座三元组增加数累加| - |
+| iga | triple_updated_total<br />`kind` `upstream`  | counter | 底座三元组更新数累加 |- |
+| iga | triple_deleted_total<br />`kind` `upstream` | counter | 底座三元组删除数累加  |- |
+| notification | notification_api_invoked_total<br />`channel` `type` `result` | counter | 提醒API被调用次数 |- |
+| etl | etl_tasks_total<br />`result` | counter | 数据交换任务执行次数 |- |
+| taskapi | system_invoke_total<br /> `system` `mode` `type` `status` | counter | 接口调用次数（含推拉） | 20230519 |
+| taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 | 20230519 |
+| taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户接口调用失败次数 | 20230519 |
+| bus | api_invoked_seconds<br /> `tenant` `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 |- |
 
 ## 
 
