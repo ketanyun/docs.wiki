@@ -71,7 +71,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 ## iga:triple_tasks_total 
 * 身份治理任务运行次数
-* `result`: `success` `skip` `exception`
+* `result`: `success` `skip` `error`
 
 ## taskapi:system_invoke_total
 * 接口调用次数（含推拉） 
