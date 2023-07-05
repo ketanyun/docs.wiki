@@ -44,6 +44,7 @@
 | console | `Javascript` | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
 | copilot | `GraphQL` | AI封装，目前支持QA及其训练 | - | - | 
 | search | `GraphQL` | 统计数据、索引数据查询 | `data` | - | 
+| trace | `GraphQL` | 用户行为追踪，日志服务 | `data` | - | 
 | dba | `REST` | 数据库自动运维bootstrap服务 | `bootstrap` | - | 
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
