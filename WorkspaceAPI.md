@@ -13,9 +13,9 @@
 | 【AQ2】 |  查询我可访问的应用列表  |  应用中心  |
 | 【TQ1】 |  查询可安装/已安装的"应用标准件模版"列表  |  各开发工具 + 应用中心封装  |
 | 【TQ2】 |  按应用模版ID查询"应用标准件模版"   |  各开发工具 + 应用中心封装  |
-| 【AM1】 |  应用新建 | 应用中心 |
-| 【AM2】 |  删除（不删开发工具内应用）  |  应用中心 |
-| 【AM3】 |  上下架、属性修改  |  应用中心 |
+| 【AM1】 |  应用新建 | 各开发工具 + 应用中心 |
+| 【AM2】 |  删除（不删开发工具内应用）  | 各开发工具 + 应用中心 |
+| 【AM3】 |  上下架、属性修改  | 各开发工具+ 应用中心 |
 | 【TM1】 |  应用模版激活  | 各开发工具 + 应用中心封装  |
 | 【TM2】 |  应用升级  | 各开发工具 + 应用中心封装  |
 | 【TM3】 |  应用取消激活  | 各开发工具 + 应用中心封装  |
@@ -111,11 +111,15 @@ type App {
     release:Boolean       # 应用是否发布
     visible:Boolean       # 应用是否可见
     created:Int           # 创建时间
-    updated:Int           # 更新时间
+    updated:Int           # 更新时间 
+    # 当前启用版本
+    currentVersion: AppVersion
+    # 版本列表
+    versions: [AppVersion!]
     # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
     template: AppTemplate
     # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
-    templateEntry: AppEntry
+    templateEntry: AppEntry 
 }
    
 # 应用模版
@@ -138,6 +142,17 @@ type AppTemplate {
     versions:[ProductVersion!]     # 版本列表
     entries: [AppEntry!]       # 应用入口列表
 }
+
+# 应用版本
+type AppVersion {
+    # 应用版本ID
+    name: ID!
+    # 版本发布时间
+    timestamp: Int
+    # 是否当前版本
+    current: Boolean
+}
+
 
 # 应用入口
 type AppEntry {
@@ -227,6 +242,8 @@ input AppInput {
     ...
     # 是否上线
     release: Boolean
+    # 上/下线版本
+    releaseVersion: String 
     # 是否可见 
     visible: Boolean
     # 发布到的屏，不给出或者为空表示不限制
