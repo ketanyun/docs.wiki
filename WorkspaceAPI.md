@@ -112,6 +112,8 @@ type App {
     visible:Boolean       # 应用是否可见
     created:Int           # 创建时间
     updated:Int           # 更新时间 
+    # 该应用管理员列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+    userFilters: [String!]
     # 当前启用版本
     currentVersion: AppVersion
     # 版本列表
@@ -170,7 +172,7 @@ type AppEntry {
     #     wechat  :  微信（含企业微信）
     #       wechat_pc  ： 微信PC端
     screens: [String!]
-    # 支持用户列表，空集视为不限，语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+    # 支持用户列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
     userFilters: [String!]
     # 激活此应用入口的依赖项，比如依赖于infoplus流程或其他子QCanvas 
     dependencies: [AppEntryDependency!]
