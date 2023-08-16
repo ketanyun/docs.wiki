@@ -28,16 +28,25 @@ CRUD "bootstrap/{type}/{name}" @returns CustomResource
 {
   id: String,       // 仅 QApp 使用，client_id
   secret: String,   // 仅 QApp 使用，client_secret
+  // 用于创建数据源 secret 
   datasources: [{
     url: String,            // 仅 QDataSource 使用，数据库连接字符串
     username: String,       // 仅 QDataSource 使用，数据库用户名称
     password: String,       // 仅 QDataSource 使用，数据库用户密码
     permission: Enum("data", "full", "readonly"), // 仅 QDataSource 使用，数据库用户类型
   }],
+  // 根据 QDataSource 创建 QService，可能是0或1个
+  services: [{
+    name: ID,               // 服务名
+    kind: String,           // 目前仅支持常量 'GraphQL'
+    text: String,           // 显示服务名
+    backend: String,            // 后端服务提供者的内网地址
+    backendContextPath: String  // 后端服务提供者的ContextPath。常规1层的ContextPath可留空
+  }],
   // 追加给资源的事件
   events: [{
     message: String,                 // 事件描述
-    kind: Enum("error", "info"),     // 事件类型，存在 error 表示执行失败，需重试 
+    kind: Enum("error", "info")      // 事件类型，存在 error 表示执行失败，需重试 
   }],
 }
 
