@@ -47,7 +47,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | 模块 | 指标<br />标签 | 类型 | 解释 | 最低版本 |
 |------|-----|------|---------|------|
 | infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | - |
-| infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | - |
+| infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 20230901 |
 | infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | - |
 | infoplus | triple_count<br />`kind` | gauge | 三元组同步数量 |- |
 | iga | triple_tasks_total<br /> `result` | counter | 身份治理任务运行次数 | 20230629 |
@@ -61,6 +61,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 | 20230519 |
 | taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户接口调用失败次数 | 20230519 |
 | bus | api_invoked_seconds<br /> `tenant` `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 | 20230629 |
+| bus | privilege_access_total<br /> `tenant` `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | - |
 
 ## 
 
@@ -95,3 +96,24 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 * 桶定义（单位：秒）：
 * `1` `10` `+INF`
+
+## bus:privilege_access_total
+* 特权接口访问次数
+* 标签定义： 
+
+| 标签 | Explained | 
+|------|------------|
+|`tenant` | 租户标识 |
+|`service` | 服务名 |
+|`type` | GraphQL类型名 |
+|`operation` | GraphQL操作名|
+|`client` | client_id |
+|`result`  | `granted`（正常）`blocked`（阻断）`warning`（告警）`suspected`（可疑） | 
+
+* 对于 result 的额外解释：
+  * `granted`：特权接口调用时，access_token拥有 `privilege` scope，且未触发 suspected 
+  * `blocked`：未正常授权理应被阻断的请求
+  * `warning`：未正常授权理应被阻断的请求（过渡阶段）
+  * `suspected`：
+    * 无论是否授权，大岗位（超过100人岗位）用户token的特权接口请求
+    * 无论是否授权，使用 隐式授权（implicit）模式 获取的token调用特权接口
