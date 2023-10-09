@@ -112,7 +112,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 * 对于 result 的额外解释：
   * `granted`：特权接口调用时，access_token拥有 `privilege` scope，且未触发 suspected 
-  * `blocked`：未正常授权理应被阻断的请求
+  * `blocked`：未正常授权被阻断的请求
   * `warning`：未正常授权理应被阻断的请求（过渡阶段）
   * `suspected`：
     * 无论是否授权，大岗位（超过100人岗位）用户token的特权接口请求
