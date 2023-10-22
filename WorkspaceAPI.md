@@ -153,6 +153,8 @@ type AppVersion {
     timestamp: Int
     # 是否当前版本
     current: Boolean
+    # 应用构件列表
+    blocks: [ AppBlock! ]
 }
 
 
@@ -176,6 +178,8 @@ type AppEntry {
     userFilters: [String!]
     # 激活此应用入口的依赖项，比如依赖于infoplus流程或其他子QCanvas 
     dependencies: [AppEntryDependency!]
+    # 该入口对应的应用构件列表，202310新增
+    blocks: [ AppBlock! ]
 }
 
 # 应用入口激活依赖项
@@ -185,6 +189,19 @@ type AppEntryDependency {
     # 激活该应用的服务名，参考https://github.com/ketanyun/docs/wiki/QService
     # 目前支持：infoplus、answer、maker
     service: String!        
+}
+
+# 有一定业务独立性的应用构件。202310新增
+# 可以是一个菜单、一个流程步骤、一组功能等。一般可以独立授权
+type AppBlock {
+    name: ID!               # 机读标记
+    text: String!           # 人读显示名称
+    # 构件类型，比如：
+    # node ：流程节点
+    # menu ：菜单项
+    kind: String
+    # 可使用该构件的用户身份列表
+    userFilters: [String!]
 }
 
 # 产品
