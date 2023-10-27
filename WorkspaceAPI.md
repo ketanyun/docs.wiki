@@ -40,7 +40,7 @@ type Query {
   # 【AQ1】: 查询当前租户应用列表
   apps(filter: AppFilter): [App!]! 
   # 【AQ2】: 查询我可访问的应用列表
-  userApps(user:String, filter: AppFilter): [App!]! 
+  userApps(user:String): [App!]! 
   # 【TQ1】: 查询可安装/已安装的"应用标准件模版"列表
   appTemplates(filter: AppTemplateFilter) : [AppTemplate!]!
   # 【TQ2】: 按应用模版ID查询"应用标准件模版" 
@@ -122,6 +122,9 @@ type App {
     templateEntry: AppEntry 
     # 可访问该应用的用户身份列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
     userFilters: [ String! ]
+    # 用户当前身份和上述 userFilters 的交集，仅使用用户授权 token 时给出
+    # 注意此处可能有包含关系，比如应用允许 `学生` 访问，用户是 `本科生`，则此处内容为 `本科生`
+    userFiltersMatched: [ String! ]
     # 应用构件列表
     blocks: [ AppBlock! ]
 }
@@ -204,6 +207,9 @@ type AppBlock {
     uri: String  
     # 可使用该构件的用户身份列表 
     userFilters: [ String! ]
+    # 用户当前身份和上述 userFilters 的交集，仅使用用户授权 token 时给出
+    # 注意此处可能有包含关系，比如应用允许 `学生` 访问，用户是 `本科生`，则此处内容为 `本科生`
+    userFiltersMatched: [ String! ]
 }
 
 # 产品
