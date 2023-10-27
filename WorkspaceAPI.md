@@ -250,8 +250,6 @@ input AppFilter {
     dept: StringFilter
     # 按显示名查询
     text: StringFilter
-    # 用户身份，比如 `IT:Developer`、`*:ITAdmin`、`::{openid}`  
-    blockUserFilters: StringFilter
 }
 
 # 输入类型：应模版用筛选器
