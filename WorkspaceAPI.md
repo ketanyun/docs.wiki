@@ -40,7 +40,7 @@ type Query {
   # 【AQ1】: 查询当前租户应用列表
   apps(filter: AppFilter): [App!]! 
   # 【AQ2】: 查询我可访问的应用列表
-  userApps(user:String): [App!]! 
+  userApps(user:String, filter: AppFilter): [App!]! 
   # 【TQ1】: 查询可安装/已安装的"应用标准件模版"列表
   appTemplates(filter: AppTemplateFilter) : [AppTemplate!]!
   # 【TQ2】: 按应用模版ID查询"应用标准件模版" 
@@ -112,8 +112,6 @@ type App {
     visible:Boolean       # 应用是否可见
     created:Int           # 创建时间
     updated:Int           # 更新时间 
-    # 该应用管理员列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
-    userFilters: [String!]
     # 当前启用版本
     currentVersion: AppVersion
     # 版本列表
@@ -122,6 +120,10 @@ type App {
     template: AppTemplate
     # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
     templateEntry: AppEntry 
+    # 可访问该应用的用户身份列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
+    userFilters: [ String! ]
+    # 应用构件列表
+    blocks: [ AppBlock! ]
 }
    
 # 应用模版
@@ -153,8 +155,6 @@ type AppVersion {
     timestamp: Int
     # 是否当前版本
     current: Boolean
-    # 应用构件列表
-    blocks: [ AppBlock! ]
 }
 
 
@@ -200,8 +200,10 @@ type AppBlock {
     # node ：流程节点
     # menu ：菜单项
     kind: String
-    # 可使用该构件的用户身份列表
-    userFilters: [String!]
+    # 可选，该构件的访问链接
+    uri: String  
+    # 可使用该构件的用户身份列表 
+    userFilters: [ String! ]
 }
 
 # 产品
@@ -242,6 +244,8 @@ input AppFilter {
     dept: StringFilter
     # 按显示名查询
     text: StringFilter
+    # 用户身份，比如 `IT:Developer`、`*:ITAdmin`、`::{openid}`  
+    blockUserFilters: StringFilter
 }
 
 # 输入类型：应模版用筛选器
