@@ -102,6 +102,7 @@ type App {
     palette:String        # 图标调色板颜色，形如：#ff0000
     department:String     # 主管部门描述
     contact:String        # 联系人及其方式描述
+    telephone:String      # 联系电话，2023/11 新增
     recommend:Int         # 推荐度，整数
     rating:Int            # 评价汇总，0到100分
     rated:Int             # 评价次数
@@ -205,6 +206,8 @@ type AppBlock {
     kind: String
     # 可选，该构件的访问链接
     uri: String  
+    # 可选，父构件标识（name）
+    parent: String 
     # 可使用该构件的用户身份列表 
     userFilters: [ String! ]
     # 用户当前身份和上述 userFilters 的交集，仅使用用户授权 token 时给出
