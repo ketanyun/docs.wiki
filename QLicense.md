@@ -36,8 +36,8 @@ metadata:
   name: str()
   namespace: str(required=False)
   labels:
-    # 指定处理 QLicense 资源的 Bootstrap 服务为 `sso`
-    service: "sso"
+    # 指定处理 QLicense 资源的 Bootstrap 服务为 `bus`
+    service: "bus"
     # helm 安装名
     release: {{ .Release.name }}
 spec:
