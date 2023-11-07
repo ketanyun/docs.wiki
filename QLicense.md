@@ -1,11 +1,22 @@
 # 概述 
 * 使用 [Java Web Token](https://jwt.io/) 结构
-* 使用 [OIDC 服务发现](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig) 提供的 `jwks_uri`
 
 # License 结构 
-* Payload部分明文
+* Payload部分格式
 ```json
-// 待完善
+{
+  tenant: {
+    name: {string}，        // 租户标识
+    domains: [              // 实际访问域名列表，不支持泛域
+      {string}, 
+    ]
+  },
+  services: [
+    name: {string},          // 服务名
+    features: [ {string} ],  // 功能点，可选
+    expire: {int},           // 过期时间
+  ]
+}
 ```
 
 # QLicense 结构 
@@ -23,15 +34,13 @@ metadata:
     # helm 安装名
     release: {{ .Release.name }}
 spec:
-  app:
-    name: str()           # 授权到的应用（QApp）
-  limit:
-    user: integer()
-    apps: integer()
-    time: timestamp() 
-    features:
-      - name: str()
-        kind: enum("...")
+  text: str()           
+  services:               # 授权到的服务（QService），仅描述
+  - name: str()           # 服务名
+    expire: timestamp()   # 过期时间
+    features:             # 功能点列表，可选
+    - name: str()
+  license: str()          # 实际授权内容，JWT格式
   # 多租信息
   tenant:
     name: str()           # 租户code
