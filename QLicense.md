@@ -2,6 +2,13 @@
 * 使用 [Java Web Token](https://jwt.io/) 结构
 
 # License 结构 
+
+* Header部分格式
+  * iss: 应用市场URL 
+  * aud：租户标识
+  * iat：颁发时间
+  * exp：应等于 max(services[].expire)  
+
 * Payload部分格式
 ```javascript 
 {
