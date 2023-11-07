@@ -3,7 +3,7 @@
 
 # License 结构 
 * Payload部分格式
-```json
+```javascript 
 {
   tenant: {
     name: {string}，        // 租户标识
