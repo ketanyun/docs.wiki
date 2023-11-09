@@ -18,11 +18,15 @@
       {string}, 
     ]
   },
-  services: [
+  services: [{
     name: {string},          // 服务名
     features: [ {string} ],  // 功能点，可选
     expire: {int},           // 过期时间
-  ]
+  }],
+  extensions: [{             // 扩展授权，由服务自行解释。比如：`流程服务`解释`最大允许上线的流程数`
+    key: {string},           
+    val: {string},            
+  }]
 }
 ```
 
@@ -32,18 +36,15 @@
 apiVersion: enum("ketanyun.cn/v1alpha1")
 kind: enum("QLicense")
 metadata:
-  # 命名空间 + 类型(QLicense)内唯一，含 helm release 变量，支持同一个产品多次安装
+  # 命名空间 + 类型(QLicense)内唯一 
   name: str()
-  namespace: str(required=False)
   labels:
     # 指定处理 QLicense 资源的 Bootstrap 服务为 `bus`
     service: "bus"
-    # helm 安装名
-    release: {{ .Release.name }}
 spec:
   text: str()           
   services:               # 授权到的服务（QService），仅描述
-  - name: str()           # 服务名
+  - name: str()           # 服务名 
     expire: timestamp()   # 过期时间
     features:             # 功能点列表，可选
     - name: str()
