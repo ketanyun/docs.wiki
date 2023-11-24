@@ -34,9 +34,8 @@
 
 * 完整定义
 
-```
 kubectl apply -f [https://github.com/ketanyun/docs/blob/main/src/main/resources/crd/QLicense.yaml](https://github.com/ketanyun/docs/blob/main/src/main/resources/crd/QLicense.yaml)
-```
+
 
 ```yaml
 apiVersion: enum("ketanyun.cn/v1alpha1")
