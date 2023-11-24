@@ -97,6 +97,12 @@ spec:
         # 授权类型，不给出视为全部支持
         # 可选值：`client_credentials`、`authorization_code`、`implicit`、`password`
         grant_types: array() 
+
+    # 可授权功能点列表 
+    features:
+      - name: str()  # 功能点标识
+      - text: str()  # 功能点描述 
+
     # 定义该服务除设置 `服务名_URL` 之外其他需要设置到服务发现configmap中的变量 
     env:  
       - name: str()
