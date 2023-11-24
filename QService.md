@@ -5,47 +5,47 @@
 
 # 服务名
 
-| 服务名 | Type | Explained | Scope | EndPoint | 
-|-------|-------|-----------|----------|----------|
-| bus | `GraphQL` | 数据网关内置服务，含[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
-| infoplus_v2 | `REST` | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
-| infoplus | `GraphQL` | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
-| infoplus_data | `GraphQL` | 流程数据 | `?` | |
-| infoplus_analysis | `GraphQL` | 流程数据分析 | `?` | |
-| maker | `GraphQL` | 数据应用开发工具 | `bootstrap` | `?` | 
-| answer | `GraphQL` |  问卷开发工具 | `bootstrap` | `api/v1[d]` |
-| oauth | `REST` | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
-| sso |  `REST` | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 | - | 
-| hub |  `GraphQL` | 数据源服务API | `data` | - | 
-| catalog |  `GraphQL` | 数据目录API | `data` | - |
-| mdm |  `GraphQL` | 主数据管理 | `data` | - |
-| standard |  `GraphQL` | 代码表标准 | `data` | - |
-| etl |  `GraphQL` | 数据交换服务 | `data` | - |
-| iam |  `GraphQL` | 身份访问控制管理API | `data` `bootstrap` | - |  
-| iga |  `GraphQL` | 身份治理API | `data` | - | 
-| taskapi | `GraphQL` | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `?` | - | 
-| workspace | `GraphQL` | 应用中心API（即将废弃）| `?` | - | 
-| appcenter | `GraphQL` | [应用中心API](WorkspaceAPI)| `?` | - | 
-| knowledge_label | `GraphQL` | 知识标注| - | - |
-| knowledge_bot | `REST` | 知识问答| - | - |
-| news | `GraphQL` | 公告中心API | `data` | - | 
-| calendar | `GraphQL` | 日程中心API | `data` | - | 
-| file | `REST` | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
-| file_v2 | `GraphQL` | [附件API的GraphQL版](https://github.com/infoplus/docs/wiki/FileAPIv2) | `data` | - |
-| notification | `REST` | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
-| notification_v2 | `GraphQL` | 通知API的GraphQL版 | `data` | - |
-| barcode | `REST` | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
-| export | `REST` | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
-| export_v2 | `GraphQL` | [导出API-v2版](https://github.com/ketanyun/docs/wiki/ExportAPIv2) | - | - |
-| wopi | `REST` | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
-| signature | `GraphQL` | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
-| push | `REST` | 通知推送引擎 | - | - |
-| preview | `Javascript` | 预览服务 | - | - |
-| console | `Javascript` | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
-| copilot | `GraphQL` | AI封装，目前支持QA及其训练 | - | - | 
-| search | `GraphQL` | 统计数据、索引数据查询 | `data` | - | 
-| trace | `GraphQL` | 用户行为追踪，日志服务 | `data` | - | 
-| dba | `REST` | 数据库自动运维bootstrap服务 | `bootstrap` | - | 
+| 服务名 | Type | 分类 | 显示名 | Explained | Scope | EndPoint | 
+|-------|-------|-----|-----|------|----------|----------|
+| bus | `GraphQL` | 平台 | 数据网关 | 数据网关内置服务，含[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ)服务 | `data` `acl` `bootstrap` | `graphql/builtin` | 
+| infoplus_v2 | `REST` | 工具 | 流程平台 | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) | `apis/v2[d]`  |
+| infoplus | `GraphQL` | 工具 | 流程接口 | 流程平台API v3 | `task` `bootstrap` 等 | `apis/v3[d]`  |
+| infoplus_data | `GraphQL` | 流程 | 流程数据 | 流程数据 | `?` | |
+| infoplus_analysis | `GraphQL` | 平台 | 流程分析 | 流程数据分析 | `?` | |
+| maker | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` | `?` | 
+| answer | `GraphQL` | 工具 | 问卷平台 | 问卷开发工具 | `bootstrap` | `api/v1[d]` |
+| oauth | `REST` | 平台 | 开放授权 | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
+| sso |  `REST` | 平台 | 统一认证 | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 | - | 
+| hub |  `GraphQL` | 平台 | 数据源 |  数据源服务API | `data` | - | 
+| catalog |  `GraphQL` | 平台 | 数据目录 |  数据目录API | `data` | - |
+| mdm |  `GraphQL` | 平台 | 主数据 | 主数据管理 | `data` | - |
+| standard |  `GraphQL` | 代码 | 标准代码 | 代码表标准 | `data` | - |
+| etl |  `GraphQL` | 工具 | 数据交换 | 数据交换服务 | `data` | - |
+| iam |  `GraphQL` | 身份 | 身份管理 |身份访问控制管理API | `data` `bootstrap` | - |  
+| iga |  `GraphQL` | 身份 | 身份治理 | 身份治理API | `data` | - | 
+| taskapi | `GraphQL` | 应用 | 待办中心 | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `?` | - | 
+| workspace | `GraphQL` | 应用 | 聚合门户 | 应用中心API（即将废弃）| `?` | - | 
+| appcenter | `GraphQL` | 应用 | 应用中心 | [应用中心API](WorkspaceAPI)| `?` | - | 
+| knowledge_label | `GraphQL` | 应用 | 知识标注 | 知识标注| - | - |
+| knowledge_bot | `REST` | 应用 | 知识问答 | 知识问答| - | - |
+| news | `GraphQL` | 应用 | 公告中心 | 公告中心API | `data` | - | 
+| calendar | `GraphQL` | 应用 | 日程中心 | 日程中心API | `data` | - | 
+| notification | `REST` | 应用 | 提醒接口 | [通知API](https://github.com/infoplus/docs/wiki/NotificationAPI) | `notification` | - |
+| notification_v2 | `GraphQL` | 应用 | 提醒中心 | 通知API的GraphQL版 | `data` | - |
+| file | `REST` | 应用 | 文件接口 | [附件API](https://github.com/infoplus/docs/wiki/FileAPI) | `storage` | - |
+| file_v2 | `GraphQL` | 应用 | 文件服务 | [附件API的GraphQL版](https://github.com/infoplus/docs/wiki/FileAPIv2) | `data` | - |
+| barcode | `REST` | 应用 | 二维码接口 | [二维码API](https://github.com/infoplus/docs/wiki/BarcodeAPI) | - | - |
+| export | `REST` | 平台 | 导出接口 | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - | - |
+| export_v2 | `GraphQL` | 平台 | 导出服务 | [导出API-v2版](https://github.com/ketanyun/docs/wiki/ExportAPIv2) | - | - |
+| wopi | `REST` | 平台 | 在线编辑 | [文档在线编辑](https://wopi.readthedocs.io/) | - | - |
+| signature | `GraphQL` | 应用 | 签章中心 | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | - |
+| push | `GraphQL` | 应用 | 推送服务 | 暂不支持，未来拼接到提醒中心 | - | - |
+| preview | `Javascript` | 平台 | 预览服务 | 预览服务 | - | - |
+| console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | - |
+| copilot | `GraphQL` | 平台 | 人工智能引擎 | AI封装，目前支持QA及其训练 | - | - | 
+| search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` | - | 
+| trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪，日志服务 | `data` | - | 
+| dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` | - | 
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
