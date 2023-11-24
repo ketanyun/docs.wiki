@@ -1,7 +1,20 @@
 # 服务发现
-* QService定义底座中的公共服务(API)，可供[应用(QApp)](QApp)调用
-* QService的服务名在底座中具有唯一性，不支持helm多副本部署 
-* QService可通过网关地址+服务名访问，也会生成自动生成configmap通过环境变量被其他云原生应用引用
+* QService定义底座中的公共服务(API)，可供 [应用(QApp)](QApp) 调用
+* QService的服务名在底座中具有唯一性，不支持 `helm` 多副本部署 
+* QService可通过网关地址+服务名访问，也会生成自动生成 `configmap` 通过环境变量被其他云原生应用引用
+
+# 服务分类
+
+* 服务分类通过 [标签](https://github.com/ketanyun/docs/wiki/Tags) 定义
+
+| 服务分类 | 标签 | Explained |
+|-------|-------|-------|
+| 平台 | `#Category:Platform` | 通用能力提供 |
+| 代码 | `#Category:Code` | 各级标准代码表 |
+| 工具 | `#Category:Tool` | 开发、运维、治理等工具服务 |
+| 流程 | `#Category:Workflow` | 工作流流转产生的数据 |
+| 身份 | `#Category:Identity` | 人员、组织架构等三元组数据 |
+| 应用 | - | 其他无标签定义的，均视为应用数据 |
 
 # 服务名
 
