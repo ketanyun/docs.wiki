@@ -5,7 +5,7 @@
 
 # 服务名
 
-| 服务名 | Type | 分类 | 显示名 | Explained | Scope | 
+| 服务名 | Type | 分 类 | 显示名 | Explained | Scope | 
 |-------|-------|-------|-----|------|----------| 
 | bus | `GraphQL` | 平台 | 数据网关 | 服务管理、ACL授权、[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ) | `acl` `bootstrap` |
 | infoplus | `GraphQL` | 工具 | 流程平台 | 流程平台API v3 | `data` `bootstrap` | 
