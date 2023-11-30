@@ -71,10 +71,17 @@ spec:
 
 # 验证逻辑
 * 仅对于 标记了 [@feature注解](https://github.com/infoplus/canvas-docs/wiki/Provider) 的 GraphQL 接口进行验证
-* 验证分为 `服务网关验证` 和 `服务自身验证` 两部分
-## 服务网关验证
-* 超时：当多个 QLicense 都能匹配到该服务功能点时，以最大值判定 
-* boolean型功能点：
+* 验证分为 `服务网关验证`、`服务自身验证` 两个过程
+## 1. 服务网关验证
+* 有效：
+  * `exp` 大于 `now()` 的 QLicense 视为有效，否则视为不存在
+  * 对于具体服务，仅当该服务 `expire` 大于 `now()` 时视为有效，否则视为不存在
+* 匹配：
+  * 租户ID匹配
+  * 且至少有一个域名匹配
+  * 且服务名匹配 
+  * 对于 @feature 注解不为空的情况，需匹配到 boolean 类型的 @feature 
+* 如无 QLicense 匹配：授权验证失败，报 `LICENSE_REQUIRED` 异常 
 
 ## 服务自行验证举例
 * 对于 QService 定义：
