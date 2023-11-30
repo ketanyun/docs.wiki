@@ -20,12 +20,12 @@
   },
   services: [{
     name: {string},          // 服务名
-    features: [ {string} ],  // 功能点，可选
     expire: {int},           // 过期时间
-  }],
-  extensions: [{             // 扩展授权，由服务自行解释。比如：`流程服务`解释`最大允许上线的流程数`
-    key: {string},           
-    val: {string},            
+    features: [{             // 功能点，可选
+      name: {string},        // 功能点名称
+      dataType: {string},    // 功能点数据类型，boolean/integer/string 之一
+      value: {object}        // 授权值
+    }],  
   }]
 }
 ```
@@ -51,7 +51,10 @@ spec:
   - name: str()           # 服务名 
     expire: timestamp()   # 过期时间
     features:             # 功能点列表[1]，可选
-    - name: str()
+    - name: str()         # 功能点标识
+    - text: str()         # 功能点名称 
+    - dataType: str()     # 功能点数据类型[2]
+    - value: str()
   license: str()          # 实际授权内容，JWT格式
   # 多租信息
   tenant:
@@ -60,5 +63,32 @@ spec:
 
 ```
 
-* [1] 功能点定义参考：[QService](https://github.com/ketanyun/docs/wiki/QService)
- 
+* [1] 功能点定义参考：[QService](https://github.com/ketanyun/docs/wiki/QService) 
+
+* [2] 功能点数据类型解释：
+  * `boolean` 类型：`true` 表示该功能点被授权，`false` 和 `未给出` 视为未授权。
+  * `integer`/`string` 类型：给出则作为参数传递给 QService 中含有此注解的操作；否则传入空值，是否授权通过由服务逻辑验证。
+
+# 验证逻辑
+* 仅对于 标记了 [@feature注解](https://github.com/infoplus/canvas-docs/wiki/Provider) 的 GraphQL 接口进行验证
+* 验证分为 `服务网关验证` 和 `服务自身验证` 两部分
+## 服务网关验证
+* 超时：当多个 QLicense 都能匹配到该服务功能点时，以最大值判定 
+* boolean型功能点：
+
+## 服务自行验证举例
+* 对于 QService 定义：
+```yaml
+features:
+  - name: maxUser
+    text: 最大用户数
+    dataType: integer
+```
+* 对于 GraphQL 服务接口：
+```graphql
+# @feature maxUser
+mutation createUser(user: UserInfo, maxUser: Int)
+```
+* 例1: QLicense 中 features: [ { name: maxUser, value: 100 } ] 的情况，`createUser` 被调用时会被注入 `maxUser` = `100`
+* 例2: QLicense 中 features: []，虽然不含此 feature，请求依然不会被阻断，`createUser` 被调用时会被注入 `maxUser` = `null`
+* 例3：有多个有效 QLicense 都能匹配到此服务时，以 iat（颁发时间）最新的为准
