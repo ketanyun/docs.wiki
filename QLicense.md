@@ -23,7 +23,6 @@
     expire: {int},           // 过期时间
     features: [{             // 功能点，可选
       name: {string},        // 功能点名称
-      dataType: {string},    // 功能点数据类型，boolean/integer/string 之一
       value: {object}        // 授权值
     }],  
   }]
