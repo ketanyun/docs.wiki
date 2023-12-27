@@ -59,6 +59,7 @@
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
+| function | `GraphQL` | 工具 | 函数编排 | 函数开发与事件编排 | `data` |  
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
