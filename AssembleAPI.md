@@ -1,4 +1,270 @@
 # 概述
-* AssembleAPI（产线接口）定义应用开发工具与产线集成的标准
+* AssembleAPI（产线接口）定义应用开发工具的接口标准，这包括：
+  * 应用开发工具与[应用工厂](Factory)产线集成的标准
+  * 应用开发工具与应用部件设计器的接口标准。比如 `流程平台` 与 `流程设计器`
 
-# 
+# 接口标准
+
+```graphql
+schema {
+    query : Query
+    mutation: Mutation
+}
+
+type Query {
+    """
+    产线配置
+    @defaultQuery
+    """
+    configuration: AssembleConfiguration
+
+    """
+    查询所有部件
+    """
+    parts : [ Part! ]
+
+    """
+    查询部件详情
+    """
+    part(name: String!) : Part!
+}
+
+type Mutation {
+    """
+    创建部件。创建后将包括唯一的部件版本
+    """
+    createPart(
+        # 部件标识，可选，UUID
+        name: String,
+        # 类型
+        kind: String,
+        # 描述
+        description: String
+        # 标签
+        tags: String
+        # 车间信息
+        workshop: WorkshopInput
+    ) : Part!
+
+    """
+    更新部件
+    """
+    updatePart(
+        # 部件标识
+        name: String!,
+        # 描述
+        description: String
+        # 标签
+        tags: String
+        # 车间信息
+        workshop: WorkshopInput
+    ) : Part!
+
+    """
+    删除部件
+    """
+    deletePart(
+        # 部件标识
+        name: String!
+    ) : Part!
+
+    """
+    克隆部件版本
+    """
+    createPartVersion(
+        # 源版本标识
+        name: String!,
+    ): PartVersion!
+
+    """
+    更新部件版本
+    """
+    updatePartVersion(
+        # 组件版本标识
+        name: String!,
+        # 要更新的源代码
+        sources: [ PartSourceInput! ],
+        # 增量更新（默认：true）
+        incremental: Boolean
+    ) : PartVersion!
+
+    """
+    删除部件版本，当最后一个版本删除后，该部件被删除
+    """
+    deletePartVersion(
+        # 组件版本标识
+        name: String!,
+    ): PartVersion!
+
+}
+
+"""
+产线配置
+"""
+type AssembleConfiguration {
+    # 产线支持 AssembleAPI 版本
+    apiVersion: Int
+    # 产线支持的部件类型，枚举：QCanvas、QWorkflow、QSurvey、QFunction
+    partKinds: [ String! ]
+    # 支持的功能列表，枚举
+    #   versions: 支持多版本
+    #   commits: 支持变更历史（暂未定义）
+    #   patches: 支持补丁方式更新
+    features: [ String! ]
+}
+
+"""
+车间，可以装配多个部件
+"""
+type Workshop {
+    # 机读标识
+    name: ID!
+    # 车间管理员
+    userFilters: [ String! ]
+    # 该车间可使用的依赖资源列表
+    dependencies: [ Dependency! ]
+}
+
+"""
+部件：可以独立运行的微服务/微应用
+"""
+type Part {
+    # 组件编码，UUID，租户内唯一
+    name: ID!
+    # 显示名
+    text: String
+    # 描述
+    description: String
+    # 标签
+    tags: String
+    # 类型，包含于 AssembleConfiguration.partKinds
+    kind: String
+    # 所属车间，无车间组件视为遗留组件
+    workshop : Workshop
+    # 各环境当前发布版
+    environments: [ PartEnvironment! ]
+    # 所有版本
+    versions: [ PartVersion! ]
+    # 依赖列表，用于展示
+    dependencies: [ Dependency! ]
+}
+
+"""
+部件版本
+"""
+type PartVersion {
+    # 机读标识
+    name: ID!
+    # 创建时间戳
+    created: Int
+    # 更新时间戳
+    updated: Int
+    # 该部件的各种链接信息
+    actions: [ PartAction! ]
+    # 源代码列表
+    sources: [ PartSource! ]
+    # 部件项
+    items: [ PartItem! ]
+}
+
+"""
+部件项，更细粒度的部件内构成，树结构
+"""
+type PartItem {
+    # 机读标记
+    name: ID!
+    # 人读显示名称
+    text: String!
+    # 构件类型，比如：
+    # node ：流程节点
+    # menu ：菜单项
+    kind: String
+    # 该部件项的各种链接信息
+    actions: [ PartAction! ]
+    # 可选，父构件标识（name）
+    parent: String
+    # 该部件项的依赖
+    dependencies: [ Dependency! ]
+}
+
+"""
+部件环境，记录生产/开发环境分别使用那个版本的部件
+"""
+type PartEnvironment {
+    # 枚举，production/正式环境，development/开发环境
+    kind: String
+    # 该环境使用的部件版本
+    version: PartVersion
+}
+
+"""
+源码：一个特定的程序文件
+"""
+type PartSource {
+    name: ID!
+    # 类型。如 java、vue、QForm、QPatch
+    kind: String
+    # 源码内容
+    content: String
+}
+
+"""
+部件链接
+"""
+type PartAction {
+    # 链接类型：open（默认）、design、configure
+    kind: String
+    # 链接地址
+    uri: String
+}
+
+"""
+依赖
+"""
+type Dependency {
+    # 类型，枚举；
+    #   UserFilter：用户筛选器
+    #   TypeFilter：服务筛选器
+    kind: String
+    # 人读信息
+    text: String
+    # 依赖值
+    value: String!
+}
+
+
+"""
+车间输入
+"""
+input WorkshopInput {
+    # 机读标识
+    name: ID!
+    # 车间管理员
+    userFilters: [ String! ]
+    # 该车间可使用的依赖资源列表
+    dependencies: [ PartDependencyInput! ]
+}
+
+"""
+组件依赖输入
+"""
+input PartDependencyInput {
+    # 类型：UserFilter、TypeFilter
+    kind: String
+    # 人读信息
+    text: String
+    # 依赖值
+    value: String!
+}
+
+"""
+部件源码输入
+"""
+input PartSourceInput {
+    name: ID!
+    # 类型。如 java、vue、QForm
+    kind: String
+    # 源码内容，内容未空表示删除此源码
+    content: String
+}
+```
