@@ -239,8 +239,8 @@ type PartAction {
 """
 type Dependency {
     # 类型，枚举；
-    #   UserFilter：用户筛选器
-    #   TypeFilter：服务筛选器
+    #   UserFilter：用户筛选器，参考：https://github.com/infoplus/docs/wiki/UserFilter
+    #   TypeFilter：服务筛选器，参考：https://github.com/ketanyun/docs/wiki/TypeFilter
     kind: String
     # 人读信息
     text: String
