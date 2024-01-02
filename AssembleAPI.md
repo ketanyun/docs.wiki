@@ -27,6 +27,11 @@ type Query {
     查询部件详情
     """
     part(name: String!) : Part!
+
+    """
+    查询部件版本详情
+    """
+    partVersion(name: String!) : PartVersion!
 }
 
 type Mutation {
@@ -34,10 +39,8 @@ type Mutation {
     创建部件。创建后将包括唯一的部件版本
     """
     createPart(
-        # 部件标识，可选，UUID
-        name: String,
         # 类型
-        kind: String,
+        kind: String
         # 描述
         description: String
         # 标签
@@ -51,13 +54,15 @@ type Mutation {
     """
     updatePart(
         # 部件标识
-        name: String!,
+        name: String!
         # 描述
         description: String
         # 标签
         tags: String
         # 车间信息
         workshop: WorkshopInput
+        # 版本上下线
+        environment: PartEnvironmentInput
     ) : Part!
 
     """
@@ -73,7 +78,7 @@ type Mutation {
     """
     createPartVersion(
         # 源版本标识
-        name: String!,
+        name: String!
     ): PartVersion!
 
     """
@@ -81,9 +86,9 @@ type Mutation {
     """
     updatePartVersion(
         # 组件版本标识
-        name: String!,
+        name: String!
         # 要更新的源代码
-        sources: [ PartSourceInput! ],
+        sources: [ PartSourceInput! ]
         # 增量更新（默认：true）
         incremental: Boolean
     ) : PartVersion!
@@ -93,7 +98,7 @@ type Mutation {
     """
     deletePartVersion(
         # 组件版本标识
-        name: String!,
+        name: String!
     ): PartVersion!
 
 }
@@ -104,13 +109,23 @@ type Mutation {
 type AssembleConfiguration {
     # 产线支持 AssembleAPI 版本
     apiVersion: Int
-    # 产线支持的部件类型，枚举：QCanvas、QWorkflow、QSurvey、QFunction
-    partKinds: [ String! ]
+    # 产线支持的部件类型
+    partKinds: [ AssemblePartKind! ]
     # 支持的功能列表，枚举
     #   versions: 支持多版本
     #   commits: 支持变更历史（暂未定义）
     #   patches: 支持补丁方式更新
     features: [ String! ]
+}
+
+"""
+产线部件类型
+"""
+type AssemblePartKind {
+    # 枚举：QCanvas、QWorkflow、QSurvey、QFunction
+    name: String
+    # 人读名称
+    text: String
 }
 
 """
@@ -145,8 +160,6 @@ type Part {
     environments: [ PartEnvironment! ]
     # 所有版本
     versions: [ PartVersion! ]
-    # 依赖列表，用于展示
-    dependencies: [ Dependency! ]
 }
 
 """
@@ -175,9 +188,10 @@ type PartItem {
     name: ID!
     # 人读显示名称
     text: String!
-    # 构件类型，比如：
+    # 构件类型。如：
     # node ：流程节点
     # menu ：菜单项
+    # function: 函数
     kind: String
     # 该部件项的各种链接信息
     actions: [ PartAction! ]
@@ -214,6 +228,8 @@ type PartSource {
 type PartAction {
     # 链接类型：open（默认）、design、configure
     kind: String
+    # 文字描述
+    text: String
     # 链接地址
     uri: String
 }
@@ -237,8 +253,8 @@ type Dependency {
 车间输入
 """
 input WorkshopInput {
-    # 机读标识
-    name: ID!
+    # 机读标识，空串标识移出车间
+    name: ID
     # 车间管理员
     userFilters: [ String! ]
     # 该车间可使用的依赖资源列表
@@ -266,5 +282,15 @@ input PartSourceInput {
     kind: String
     # 源码内容，内容未空表示删除此源码
     content: String
+}
+
+"""
+部件环境/版本映射输入
+"""
+input PartEnvironmentInput {
+    # 枚举，production/正式环境，development/开发环境
+    kind: String
+    # 该环境使用的部件版本标识，空串标识移除
+    version: String
 }
 ```
