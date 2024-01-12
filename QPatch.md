@@ -34,7 +34,7 @@ spec:
       # 任意对象。在某些情况下如果类型和要操作位置的类型不匹配，产生 "type_mismatch" 错误
       value: object() 
       # value的序列化格式
-      serialization: enum("none", "json")
+      format: enum("none", "json")
       # 仅当 move/copy 必须
       from: str(required=False) 
       # 忽略某些错误
