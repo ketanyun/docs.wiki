@@ -63,12 +63,6 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | bus | api_invoked_seconds<br /> `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 | 20230629 |
 | bus | privilege_access_total<br /> `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | - |
 
-## 通用标签定义 
-* 所有指标都应具备的标识，不再单独解释 
-
-| 标签 | Explained | 
-|------|------------|
-|`tenant` | 租户标识 |
 
 ## infoplus:background_tasks_total
 * 流程平台后台任务运行次数 
