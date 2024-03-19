@@ -67,7 +67,14 @@ triple_count{kind="dept", tenant="t1", } 50.0
 
 ## infoplus:background_tasks_total
 * 流程平台后台任务运行次数 
-* `kind`: `notification` `triple_remote` `triple_memory` `databinding`
+* `kind`:
+  * `notification`: 通知提醒发送
+  * `triple_remote`：身份数据同步（上游到数据库）
+  * `triple_memory`：身份数据同步（数据库到缓存）
+  * `databinding`：数据绑定
+  * `event_expire`: 超时事件、超时办理、超时终止 
+  * `form_tagger`：重新计算表单名称、标签的后台任务
+  * `openid_updater`: 用户id批量替换的后台任务
 * `result`: `success` `skip` `exception`
 
 ## iga:triple_tasks_total 
