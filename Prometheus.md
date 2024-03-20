@@ -37,7 +37,7 @@ notification_api_invoked_total{channel="sms", result="exception", tenant="t1", }
 * 类型 `gauge`，记录访问时度量 
 * 举例：身份平台三元组记数 
 ```shell
-# HELP 身份平台三元组记数 
+# HELP 身份平台三元组记数，kind为user/dept/post/occupy之一；upstream为权威源标识 
 # TYPE triple_count gauge
 triple_count{kind="user", tenant="t1", } 1000.0
 triple_count{kind="dept", tenant="t1", } 50.0
