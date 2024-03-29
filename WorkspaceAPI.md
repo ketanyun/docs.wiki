@@ -93,7 +93,8 @@ type App {
     name:String!          # 应用机读名称
     uri:String            # 应用首页uri
     text:String!          # 应用名称
-    kind:String!          # 应用类型：[oauth|static|canvas|workflow|exam|survey|checkin]
+    kind:String           # 应用类型（按来源）：[oauth|static|canvas|workflow|exam|survey|checkin]
+    trait:String.         # 应用分类（按特征）
     code:String           # 应用开发工具端的标识，如client_id、工作流代码等
     abbreviation:String   # 缩略名
     description:String    # 应用简介
@@ -107,8 +108,8 @@ type App {
     rating:Int            # 评价汇总，0到100分
     rated:Int             # 评价次数
     system:String         # 所属系统
-    uriAdmin:String       # 管理端uri
-    uriDevel:String       # 开发端uri
+    uriAdmin:String       # 管理端uri 
+    # uriDevel:String       # 开发端uri，2024/03 废弃
     release:Boolean       # 应用是否发布
     visible:Boolean       # 应用是否可见
     created:Int           # 创建时间
@@ -119,8 +120,10 @@ type App {
     versions: [AppVersion!]
     # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
     template: AppTemplate
-    # 可选，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
+    # 可选，对应的应用模版入口，由应用模版创建的应用才会有此信息。查询时只需给出 name 等基础信息
     templateEntry: AppEntry 
+    # 额外的应用入口信息
+    extraEntries: [ AppEntry ]
     # 可访问该应用的用户身份列表。语法参考：[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)
     userFilters: [ String! ]
     # 用户当前身份和上述 userFilters 的交集，仅使用用户授权 token 时给出
