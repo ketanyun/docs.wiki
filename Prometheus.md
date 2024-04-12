@@ -62,6 +62,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户接口调用失败次数 | 20230519 |
 | bus | api_invoked_seconds<br /> `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 | 20230629 |
 | bus | privilege_access_total<br /> `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | - |
+| bus | license_remaining_days<br /> `service` | gauge | 授权剩余天数 | - |
 
 
 ## infoplus:background_tasks_total
@@ -120,4 +121,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
   * `warning`：未正常授权理应被阻断的请求（过渡阶段）
   * `suspected`：
     * 无论是否授权，大岗位（超过100人岗位）用户token的特权接口请求
-    * 无论是否授权，使用 隐式授权（implicit）模式 获取的token调用特权接口
+    * 无论是否授权，使用 隐式授权（implicit）模式 获取的token调用特权接口 
+
+## bus:license_remaining_days
+* 授权剩余天数，可以为负数（表示已过期）
