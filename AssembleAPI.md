@@ -258,13 +258,13 @@ input WorkshopInput {
     # 车间管理员
     userFilters: [ String! ]
     # 该车间可使用的依赖资源列表
-    dependencies: [ PartDependencyInput! ]
+    dependencies: [ DependencyInput! ]
 }
 
 """
 组件依赖输入
 """
-input PartDependencyInput {
+input DependencyInput {
     # 类型：UserFilter、TypeFilter
     kind: String
     # 人读信息
