@@ -21,17 +21,17 @@ type Query {
     """
     查询所有部件
     """
-    parts : [ Part! ]
+    parts(filter: PartFilter) : [ Part! ]
 
     """
     查询部件详情
     """
-    part(name: String!) : Part!
+    part(name: String!, filter: PartFilter) : Part!
 
     """
     查询部件版本详情
     """
-    partVersion(name: String!) : PartVersion!
+    partVersion(name: String!, filter: PartVersionFilter) : PartVersion!
 }
 
 type Mutation {
@@ -47,6 +47,8 @@ type Mutation {
         tags: String
         # 车间信息
         workshop: WorkshopInput
+        # 过滤器
+        filter: PartFilter
     ) : Part!
 
     """
@@ -63,6 +65,8 @@ type Mutation {
         workshop: WorkshopInput
         # 版本上下线
         environment: PartEnvironmentInput
+        # 过滤器
+        filter: PartFilter
     ) : Part!
 
     """
@@ -71,6 +75,8 @@ type Mutation {
     deletePart(
         # 部件标识
         name: String!
+        # 过滤器
+        filter: PartFilter
     ) : Part!
 
     """
@@ -79,6 +85,8 @@ type Mutation {
     createPartVersion(
         # 源版本标识
         name: String!
+        # 过滤器
+        filter: PartVersionFilter
     ): PartVersion!
 
     """
@@ -91,6 +99,8 @@ type Mutation {
         sources: [ PartSourceInput! ]
         # 增量更新（默认：true）
         incremental: Boolean
+        # 过滤器
+        filter: PartVersionFilter
     ) : PartVersion!
 
     """
@@ -99,6 +109,9 @@ type Mutation {
     deletePartVersion(
         # 组件版本标识
         name: String!
+        # 过滤器
+        # @description("用于DataFilter数据权限控制")
+        filter: PartVersionFilter
     ): PartVersion!
 
 }
@@ -292,5 +305,33 @@ input PartEnvironmentInput {
     kind: String
     # 该环境使用的部件版本标识，空串标识移除
     version: String
+}
+
+"""
+部件过滤器
+"""
+input PartFilter {
+    # 数据过滤器
+    # @description("用于DataFilter数据权限控制")
+    data: StringFilter
+}
+
+"""
+部件版本过滤器
+"""
+input PartVersionFilter {
+    # 数据过滤器
+    # @description("用于DataFilter数据权限控制")
+    data: StringFilter
+}
+
+"""
+字符串过滤器
+"""
+input StringFilter {
+    # 等于运算符
+    eq: String
+    # 包含运算符
+    in: [ String! ]
 }
 ```
