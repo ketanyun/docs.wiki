@@ -312,7 +312,7 @@ input PartEnvironmentInput {
 """
 input PartFilter {
     # 数据过滤器
-    # @description("用于DataFilter数据权限控制")
+    # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
 }
 
@@ -321,7 +321,7 @@ input PartFilter {
 """
 input PartVersionFilter {
     # 数据过滤器
-    # @description("用于DataFilter数据权限控制")
+    # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
 }
 
