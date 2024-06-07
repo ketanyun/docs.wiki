@@ -3,9 +3,9 @@
 * QService的服务名在底座中具有唯一性，不支持 `helm` 多副本部署 
 * QService可通过网关地址+服务名访问，也会生成自动生成 `configmap` 通过环境变量被其他云原生应用引用
 
-# 服务分类
+# 服务分类与服务规范
 
-* 服务分类通过 [标签](https://github.com/ketanyun/docs/wiki/Tags) 定义
+* 服务分类与种族均通过 [标签](https://github.com/ketanyun/docs/wiki/Tags) 定义
 
 | 服务分类 | 标签 | Explained |
 |-------|-------|-------|
@@ -16,16 +16,23 @@
 | 身份 | `#Category:Identity` | 人员、组织架构等三元组数据 |
 | 应用 | - | 其他无标签定义的，均视为应用数据 |
 
+| 服务种族 | 标签 | Explained |
+|-------|-------|-------|
+| [自展](https://github.com/ketanyun/docs/wiki/Bootstrap)`B` | `#Spec:Bootstrap` | 该服务支持CRD处理 |
+| [组装](https://github.com/ketanyun/docs/wiki/AssembleAPI)`A` | `#Spec:Assemble` | 该服务支持超级工厂组装，提供部件设计能力 |
+| [工作区](https://github.com/ketanyun/docs/wiki/WorkspaceAPI)`W` | `#Spec:Workspace` | 该服务提供应用模版和激活能力 |
+
+
 # 服务名
 
 | 服务名 | Type | Cate | 显示名 | Explained | Scope | 
 |-------|-------|-------|-----|------|----------| 
 | bus | `GraphQL` | 平台 | 数据网关 | 服务管理、ACL授权、[消息队列](https://github.com/infoplus/canvas-docs/wiki/MQ) | `acl` `bootstrap` |
-| infoplus | `GraphQL` | 工具 | 流程平台 | 流程平台API v3 | `data` `bootstrap` | 
+| infoplus`A` | `GraphQL` | 工具 | 流程平台 | 流程平台API v3 | `data` `bootstrap` | 
 | infoplus_v2 | `REST` | 工具 | 流程接口 | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) |
 | infoplus_data | `GraphQL` | 流程 | 流程数据 | - | `data` |
 | infoplus_analysis | `GraphQL` | 平台 | 流程分析 | 流程数据分析 | `data` |
-| maker | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` | `data` | 
+| maker`A``B` | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` | `data` | 
 | answer | `GraphQL` | 工具 | 问卷平台 | 问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | 平台 | 开放授权 | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 平台 | 统一认证 | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 |
@@ -59,7 +66,7 @@
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
-| function | `GraphQL` | 工具 | 函数编排 | 函数开发与事件编排 | `data` |  
+| function`A``B` | `GraphQL` | 工具 | 函数编排 | 函数开发与事件编排 | `data` |  
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
