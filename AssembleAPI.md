@@ -32,6 +32,11 @@ type Query {
     查询部件版本详情
     """
     partVersion(name: String!, filter: PartVersionFilter) : PartVersion!
+
+    """
+    导出部件版本详情
+    """
+    exportPartVersion(name: String! filter: PartVersionFilter) : PartVersion!
 }
 
 type Mutation {
@@ -91,14 +96,30 @@ type Mutation {
 
     """
     更新部件版本
+    @description("可更新源代码、插槽、依赖中的一个或多个")
     """
     updatePartVersion(
         # 组件版本标识
         name: String!
         # 要更新的源代码
         sources: [ PartSourceInput! ]
-        # 增量更新（默认：true）
+        # 要更新的插槽
+        slots: [ PartSlotInput! ]
+        # 要更新的依赖
+        dependencies: [ DependencyInput! ]
+        # 增量更新（默认：true），仅对
         incremental: Boolean
+        # 过滤器
+        filter: PartVersionFilter
+    ) : PartVersion!
+
+    """
+    导入部件版本
+    """
+    importPartVersion(
+        # 组件版本标识
+        # 要更新的源代码
+        sources: [ PartSourceInput! ]
         # 过滤器
         filter: PartVersionFilter
     ) : PartVersion!
@@ -113,6 +134,18 @@ type Mutation {
         # @description("用于DataFilter数据权限控制")
         filter: PartVersionFilter
     ): PartVersion!
+
+    """
+    给部件版本增加或删除补丁
+    """
+    patchPartVersion(
+        # 组件版本标识
+        name: String!
+        # 补丁列表，delete表示删除
+        patches: [ PartSourcePatchInput! ]
+        # 过滤器
+        filter: PartVersionFilter
+    ) : PartVersion!
 
 }
 
@@ -138,6 +171,16 @@ type AssemblePartKind {
     # 枚举：QCanvas、QWorkflow、QSurvey、QFunction
     name: String
     # 人读名称
+    text: String
+}
+
+"""
+用户
+"""
+type AssembleUser {
+    # 用户账号
+    openid: String!
+    # 显示名
     text: String
 }
 
@@ -185,10 +228,10 @@ type PartVersion {
     created: Int
     # 更新时间戳
     updated: Int
-    # 该部件的各种链接信息
-    actions: [ PartAction! ]
     # 源代码列表
     sources: [ PartSource! ]
+    # 根部件项，描述部件版本自身
+    item: PartItem
     # 部件项
     items: [ PartItem! ]
 }
@@ -212,6 +255,8 @@ type PartItem {
     parent: String
     # 该部件项的依赖
     dependencies: [ Dependency! ]
+    # 该部件项的插槽
+    slots: [ PartSlot! ]
 }
 
 """
@@ -233,13 +278,50 @@ type PartSource {
     kind: String
     # 源码内容
     content: String
+    # 补丁列表
+    patches: [ PartSourcePatch! ]
+}
+
+"""
+一次手工操作
+"""
+type PartSourcePatch {
+    # 机读标识
+    name: ID!
+    # 操作内容
+    text: String
+    # 操作人
+    operator: AssembleUser
+    # 原子操作列表
+    ops: [ PartSourcePatchOp! ]!
+}
+
+"""
+一次原子操作
+"""
+type PartSourcePatchOp {
+    # 操作名
+    # @description("add, remove, replace, move, copy")
+    op: String!
+    # 对象位置查询
+    # @description("语法参考：https://github.com/ketanyun/docs/wiki/QPatch")
+    path: String!
+    # 操作位置，仅对 add 有效，不设置时要求 path 不存在。
+    # @description("after, before, child")
+    pos: String
+    # 操作对象
+    # @description("JSON格式；在某些情况下如果类型和要操作位置的类型不匹配，产生 type_mismatch 错误")
+    value: String
+    # 仅当 move/copy 必须
+    from: String
 }
 
 """
 部件链接
 """
 type PartAction {
-    # 链接类型：open（默认）、design、configure
+    # 链接类型
+    # @description("open（默认）、design、configure")
     kind: String
     # 文字描述
     text: String
@@ -248,12 +330,31 @@ type PartAction {
 }
 
 """
+部件插槽
+"""
+type PartSlot {
+    # 插槽标识
+    name: ID!
+    # 插槽类型
+    # @description("link")
+    kind: String
+    # 文字描述
+    text: String
+    # 插槽取值
+    # @description("因插槽类型而异；支持变量，格式 ${VAR}，变量内容需根据实际环境从网关按 label=assemble 读取")
+    value: String
+}
+
+"""
 依赖
 """
 type Dependency {
+    # 机读标识，用于更新
+    name: ID
     # 类型，枚举；
     #   UserFilter：用户筛选器，参考：https://github.com/infoplus/docs/wiki/UserFilter
     #   TypeFilter：服务筛选器，参考：https://github.com/ketanyun/docs/wiki/TypeFilter
+    #   OAuthClient: 应用
     kind: String
     # 人读信息
     text: String
@@ -278,7 +379,9 @@ input WorkshopInput {
 组件依赖输入
 """
 input DependencyInput {
-    # 类型：UserFilter、TypeFilter
+    # 机读标识，用于更新
+    name: ID
+    # 类型：UserFilter、TypeFilter、OAuthClient
     kind: String
     # 人读信息
     text: String
@@ -295,6 +398,46 @@ input PartSourceInput {
     kind: String
     # 源码内容，内容未空表示删除此源码
     content: String
+    # 是否删除，仅用于增量模式，默认 false
+    delete: Boolean
+}
+
+"""
+部件源码补丁输入
+"""
+input PartSourcePatchInput {
+    # 机读标识，用于删除
+    name: ID
+    # 被补丁的源代码标识
+    source: String
+    # 操作内容
+    text: String
+    # 原子操作列表
+    ops: [ PartSourcePatchOpInput! ]
+    # 是否删除，默认 false
+    delete: Boolean
+}
+
+"""
+一次原子操作输入
+"""
+input PartSourcePatchOpInput {
+    # 操作名
+    # @description("add, remove, replace, move, copy")
+    op: String!
+    # 操作内容，人读
+    text: String
+    # 对象位置查询
+    # @description("语法参考：https://github.com/ketanyun/docs/wiki/QPatch")
+    path: String!
+    # 操作位置，仅对 add 有效，不设置时要求 path 不存在。
+    # @description("after, before, child")
+    pos: String
+    # 操作对象
+    # @description("JSON格式；在某些情况下如果类型和要操作位置的类型不匹配，产生 type_mismatch 错误")
+    value: String
+    # 仅当 move/copy 必须
+    from: String
 }
 
 """
@@ -307,6 +450,24 @@ input PartEnvironmentInput {
     version: String
 }
 
+
+"""
+部件插槽输入
+"""
+input PartSlotInput {
+    # 插槽标识
+    name: ID
+    # 插槽类型
+    # @description("link")
+    kind: String
+    # 文字描述
+    text: String
+    # 插槽取值
+    # @description("因插槽类型而异；支持变量，格式 ${VAR}，变量内容需根据实际环境从网关按 label=assemble 读取")
+    value: String
+}
+
+
 """
 部件过滤器
 """
@@ -314,7 +475,7 @@ input PartFilter {
     # 数据过滤器
     # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
-    # 网关过滤器 
+    # 网关过滤器
     _ORs: [ PartFilter ]
 }
 
@@ -325,7 +486,7 @@ input PartVersionFilter {
     # 数据过滤器
     # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
-    # 网关过滤器 
+    # 网关过滤器
     _ORs: [ PartVersionFilter ]
 }
 
