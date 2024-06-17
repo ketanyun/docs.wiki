@@ -37,6 +37,8 @@
 
 ```graphql
 type Query {
+  # 服务发现
+  configuration: WorkspaceConfiguration
   # 【AQ1】: 查询当前租户应用列表
   apps(filter: AppFilter): [App!]! 
   # 【AQ2】: 查询我可访问的应用列表
@@ -87,6 +89,15 @@ type Mutation {
 ## Types
 
 ```graphql
+# 工作区配置
+type WorkspaceConfiguration {
+    # 版本号
+    # 当前定义版本为 20240618
+    apiVersion: Int
+    # 保留
+    features: [ String! ]
+}
+
 # 应用
 type App {
     id:ID                 # 无意义的唯一id
@@ -227,9 +238,17 @@ type Product {
     created:Int                # 创建时间
     updated:Int                # 更新时间
     tags:String                # 标签
+    chart: ProductChart            # 产品包信息
     market: AppMarket              # 所属应用市场信息，可选
     currentVersion:ProductVersion  # 当前启用版本
     versions:[ProductVersion!]     # 版本列表
+}
+
+# 产品包信息
+type ProductChart {
+    name: String!           # Chart名
+    text: String            # Chart人读名称
+    release: String         # 安装时的Release名
 }
 
 # 应用/应用模版的一个版本
