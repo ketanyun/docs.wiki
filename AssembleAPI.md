@@ -292,6 +292,10 @@ type PartSourcePatch {
     text: String
     # 操作人
     operator: AssembleUser
+    # 创建时间戳
+    created: Int
+    # 更新时间戳
+    updated: Int
     # 原子操作列表
     ops: [ PartSourcePatchOp! ]!
 }
