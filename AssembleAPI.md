@@ -1,3 +1,11 @@
+# 概述
+* AssembleAPI（产线接口）定义应用开发工具的接口标准，这包括：
+  * 应用开发工具与[应用工厂](Factory)产线集成的标准
+  * 应用开发工具与应用部件设计器的接口标准。比如 `流程平台` 与 `流程设计器`
+
+# 接口标准
+
+```graphql
 schema {
     query : Query
     mutation: Mutation
@@ -284,10 +292,6 @@ type PartSourcePatch {
     text: String
     # 操作人
     operator: AssembleUser
-    # 创建时间戳
-    created: Int
-    # 更新时间戳
-    updated: Int
     # 原子操作列表
     ops: [ PartSourcePatchOp! ]!
 }
@@ -495,3 +499,4 @@ input StringFilter {
     # 包含运算符
     in: [ String! ]
 }
+```
