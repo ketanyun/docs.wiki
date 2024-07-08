@@ -309,8 +309,13 @@ type PartSourcePatchOp {
     op: String!
     # 对象位置查询
     # @description("语法参考：https://github.com/ketanyun/docs/wiki/QPatch")
+    # @description("add: 在 path 处增加一个值，path需选中唯一节点")
+    # @description("remove: 删除 path 选中的所有值")
+    # @description("replace: 替换 path 选中的指，等价于 remove(path) & add(path, value)")
+    # @description("move: 将 from 移动到 path，等价于 add(path, value=remove(from))")
+    # @description("copy: 将 from 复制到 path，等价于 add(path, value=select(from))")
     path: String!
-    # 操作位置，仅对 add 有效，不设置时要求 path 不存在。
+    # 操作位置，仅对 add（和隐含 add 的 move/copy）有效，不设置时要求 path 不存在。
     # @description("after, before, child")
     pos: String
     # 操作对象
