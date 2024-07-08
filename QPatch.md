@@ -29,7 +29,7 @@ spec:
     - op: enum("add", "remove", "replace", "move", "copy")
       # 对象位置查询，详见后续章节解释 
       path: str()
-      # 操作位置，仅对 add 有效，不设置时要求 path 不存在。
+      # 操作位置，仅对 add（和隐含 add 的 move/copy）有效，不设置时要求 path 不存在。
       pos: enum("after", "before", "child", required=False)
       # 任意对象。在某些情况下如果类型和要操作位置的类型不匹配，产生 "type_mismatch" 错误
       value: object() 
