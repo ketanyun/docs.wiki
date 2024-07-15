@@ -50,6 +50,8 @@ type Mutation {
         description: String
         # 标签
         tags: String
+        # 应用信息
+        client: ClientInput
         # 车间信息
         workshop: WorkshopInput
         # 过滤器
@@ -66,6 +68,8 @@ type Mutation {
         description: String
         # 标签
         tags: String
+        # 应用信息
+        client: ClientInput
         # 车间信息
         workshop: WorkshopInput
         # 版本上下线
@@ -157,11 +161,6 @@ type AssembleConfiguration {
     apiVersion: Int
     # 产线支持的部件类型
     partKinds: [ AssemblePartKind! ]
-    # 支持的功能列表，枚举
-    #   versions: 支持多版本
-    #   commits: 支持变更历史（暂未定义）
-    #   patches: 支持补丁方式更新
-    features: [ String! ]
 }
 
 """
@@ -172,6 +171,12 @@ type AssemblePartKind {
     name: String
     # 人读名称
     text: String
+    # 支持的功能列表，枚举
+    #   versions: 支持多版本
+    #   commits: 支持变更历史（暂未定义）
+    #   patches: 支持补丁方式更新
+    #   oauth_client: 该部件类型需要关联 oauth 应用
+    features: [ String! ]
 }
 
 """
@@ -197,6 +202,16 @@ type Workshop {
 }
 
 """
+OAuth 应用信息
+"""
+type Client {
+    # client_id
+    name: ID!
+    # 中文名
+    text: String
+}
+
+"""
 部件：可以独立运行的微服务/微应用
 """
 type Part {
@@ -210,6 +225,8 @@ type Part {
     tags: String
     # 类型，包含于 AssembleConfiguration.partKinds
     kind: String
+    # OAuth 应用信息，可选
+    client: Client
     # 所属车间，无车间组件视为遗留组件
     workshop : Workshop
     # 各环境当前发布版
@@ -363,7 +380,6 @@ type Dependency {
     # 类型，枚举；
     #   UserFilter：用户筛选器，参考：https://github.com/infoplus/docs/wiki/UserFilter
     #   TypeFilter：服务筛选器，参考：https://github.com/ketanyun/docs/wiki/TypeFilter
-    #   OAuthClient: 应用
     kind: String
     # 人读信息
     text: String
@@ -385,12 +401,22 @@ input WorkshopInput {
 }
 
 """
+OAuth 应用信息
+"""
+input ClientInput {
+    # client_id
+    name: ID!
+    # 中文名
+    text: String
+}
+
+"""
 组件依赖输入
 """
 input DependencyInput {
     # 机读标识，用于更新
     name: ID
-    # 类型：UserFilter、TypeFilter、OAuthClient
+    # 类型：UserFilter、TypeFilter
     kind: String
     # 人读信息
     text: String
