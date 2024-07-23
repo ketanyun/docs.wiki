@@ -26,17 +26,17 @@ type Query {
     """
     查询部件详情
     """
-    part(name: String!, filter: PartFilter) : Part!
+    part(name: ID!, filter: PartFilter) : Part!
 
     """
     查询部件版本详情
     """
-    partVersion(name: String!, filter: PartVersionFilter) : PartVersion!
+    partVersion(name: ID!, filter: PartVersionFilter) : PartVersion!
 
     """
     导出部件版本详情
     """
-    exportPartVersion(name: String! filter: PartVersionFilter) : PartVersion!
+    exportPartVersion(name: ID! filter: PartVersionFilter) : PartVersion!
 }
 
 type Mutation {
@@ -63,7 +63,7 @@ type Mutation {
     """
     updatePart(
         # 部件标识
-        name: String!
+        name: ID!
         # 描述
         description: String
         # 标签
@@ -83,7 +83,7 @@ type Mutation {
     """
     deletePart(
         # 部件标识
-        name: String!
+        name: ID!
         # 过滤器
         filter: PartFilter
     ) : Part!
@@ -93,7 +93,7 @@ type Mutation {
     """
     createPartVersion(
         # 源版本标识
-        name: String!
+        name: ID!
         # 过滤器
         filter: PartVersionFilter
     ): PartVersion!
@@ -104,7 +104,7 @@ type Mutation {
     """
     updatePartVersion(
         # 组件版本标识
-        name: String!
+        name: ID!
         # 要更新的源代码
         sources: [ PartSourceInput! ]
         # 要更新的插槽
@@ -133,7 +133,7 @@ type Mutation {
     """
     deletePartVersion(
         # 组件版本标识
-        name: String!
+        name: ID!
         # 过滤器
         # @description("用于DataFilter数据权限控制")
         filter: PartVersionFilter
@@ -144,7 +144,7 @@ type Mutation {
     """
     patchPartVersion(
         # 组件版本标识
-        name: String!
+        name: ID!
         # 补丁列表，delete表示删除
         patches: [ PartSourcePatchInput! ]
         # 过滤器
@@ -168,7 +168,7 @@ type AssembleConfiguration {
 """
 type AssemblePartKind {
     # 枚举：QCanvas、QWorkflow、QSurvey、QFunction
-    name: String
+    name: ID!
     # 人读名称
     text: String
     # 支持的功能列表，枚举
