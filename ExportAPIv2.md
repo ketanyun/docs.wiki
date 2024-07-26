@@ -62,7 +62,8 @@ type ExportFile {
 ## 补充说明
 * [1] data格式参考：[流程数据](https://github.com/infoplus/docs/wiki/FormData)
 * [2] type参数：[流程表单数据类型](https://github.com/infoplus/docs/wiki/Controls)
-  * 对于KV类型的字段（`User` `Organize` `Code`)，将自动获取 `字段名_Name` 作为显示值导出 
+  * 对于 `KV类型`(比如 `User` `Organize` `Code`)的字段，将自动获取 `字段名_Name` 作为显示值导出 
+  * 对于 `File` 的字段，如果 `mime` = `image/*`，则获取`uri`导出为图片；否则获取`name`和`uri`导出为超链接。
 
 
 ## 报错
