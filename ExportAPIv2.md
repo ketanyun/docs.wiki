@@ -62,6 +62,7 @@ type ExportFile {
 ## 补充说明
 * [1] data格式参考：[流程数据](https://github.com/infoplus/docs/wiki/FormData)
 * [2] type参数：[流程表单数据类型](https://github.com/infoplus/docs/wiki/Controls)
+  * 对于KV类型的字段（`User` `Organize` `Code`)，将自动获取 `字段名_Name` 作为显示值导出 
 
 
 ## 报错
