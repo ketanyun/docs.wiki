@@ -58,7 +58,7 @@
 | export | `REST` | 平台 | 导出接口 | [导出API](https://github.com/infoplus/docs/wiki/ExportAPI) | - |  
 | export_v2 | `GraphQL` | 平台 | 导出服务 | [导出API-v2版](https://github.com/ketanyun/docs/wiki/ExportAPIv2) | - |  
 | wopi | `REST` | 平台 | 在线编辑 | [文档在线编辑](https://wopi.readthedocs.io/) | - |  
-| signature | `GraphQL` | 应用 | 签章中心 | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `signature` | 
+| signature | `GraphQL` | 应用 | 签章中心 | [签章服务](https://github.com/infoplus/docs/wiki/SignatureAPI) | `data` | 
 | push | `GraphQL` | 应用 | 推送服务 | 暂不支持，未来拼接到提醒中心 | - |  
 | preview | `Javascript` | 平台 | 预览服务 | 预览服务 | - |  
 | console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | 
