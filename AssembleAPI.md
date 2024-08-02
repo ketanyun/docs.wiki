@@ -46,6 +46,8 @@ type Mutation {
     createPart(
         # 类型
         kind: String
+        # 显示名
+        text: String
         # 描述
         description: String
         # 标签
@@ -64,6 +66,8 @@ type Mutation {
     updatePart(
         # 部件标识
         name: ID!
+        # 显示名
+        text: String
         # 描述
         description: String
         # 标签
