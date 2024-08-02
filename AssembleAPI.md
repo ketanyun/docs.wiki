@@ -241,10 +241,10 @@ type Part {
 type PartVersion {
     # 机读标识
     name: ID!
-    # 创建时间戳
-    created: Int
-    # 更新时间戳
-    updated: Int
+    # 创建时间戳，精确到毫秒
+    created: Timestamp
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
     # 源代码列表
     sources: [ PartSource! ]
     # 根部件项，描述部件版本自身
@@ -309,10 +309,10 @@ type PartSourcePatch {
     text: String
     # 操作人
     operator: AssembleUser
-    # 创建时间戳
-    created: Int
-    # 更新时间戳
-    updated: Int
+    # 创建时间戳，精确到毫秒
+    created: Timestamp
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
     # 原子操作列表
     ops: [ PartSourcePatchOp! ]!
 }
