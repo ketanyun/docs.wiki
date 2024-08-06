@@ -317,6 +317,8 @@ type PartSourcePatch {
     created: Timestamp
     # 更新时间戳，精确到毫秒
     updated: Timestamp
+    # 删除时间戳，精确到毫秒
+    deleted: Timestamp
     # 原子操作列表
     ops: [ PartSourcePatchOp! ]!
 }
@@ -538,4 +540,7 @@ input StringFilter {
     # 包含运算符
     in: [ String! ]
 }
+
+# 长整型时间戳，精确到毫秒
+scalar Timestamp
 ```
