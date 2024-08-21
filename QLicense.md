@@ -18,14 +18,20 @@
       {string}, 
     ]
   },
-  services: [{
+  scopes: [{
     name: {string},          // 服务名
     expire: {int},           // 过期时间
+    kind: {string},          // 适用类型，`service` 或 `sitemap`
     features: [{             // 功能点，可选
       name: {string},        // 功能点名称
       value: {object}        // 授权值
-    }],  
-  }]
+    }]  
+  }],
+  chain: {
+    issuer: {string},        // 颁发者标识，仅批量授权自动颁发需要给出
+    publicKey: {string}      // 公钥内容，即批量授权需要给出
+  }
+  
 }
 ```
 
