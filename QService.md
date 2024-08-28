@@ -63,6 +63,7 @@
 | preview | `Javascript` | 平台 | 预览服务 | 预览服务 | - |  
 | console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | 
 | copilot | `GraphQL` | 平台 | 人工智能引擎 | AI封装，目前支持QA及其训练 | - | 
+| copilot_assemble | `GraphQL` | 工具 | 人工智能产线 | 大模型设计器、超级工厂使用  | - | 
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
