@@ -61,8 +61,8 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | taskapi | system_invoke_max_time_ms<br /> `system` `type` `status` | gauge | 接口请求的最大毫秒数 | 20230519 |
 | taskapi | user_invoke_failed_count<br /> `user` `type` | counter | 按用户接口调用失败次数 | 20230519 |
 | bus | api_invoked_seconds<br /> `service` `type` `operation` `client` `result` | histogram | 按时间分桶的调用次数 | 20230629 |
-| bus | privilege_access_total<br /> `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | - |
-| bus | license_remaining_days<br /> `service` | gauge | 授权剩余天数 | - |
+| bus | privilege_access_total<br /> `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | 20240613 |
+| bus | license_remaining_days<br /> `service` | gauge | 授权剩余天数 | 20240613 |
 
 
 ## infoplus:background_tasks_total
