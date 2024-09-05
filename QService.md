@@ -37,6 +37,7 @@
 | infoplus_v2 | `REST` | 工具 | 流程接口 | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) |
 | infoplus_data | `GraphQL` | 流程 | 流程数据 | - | `data` |
 | infoplus_analysis | `GraphQL` | 平台 | 流程分析 | 流程数据分析 | `data` |
+| infoplus_assemble | `GraphQL` | 工具 | 流程工厂 | 流程设计器和超级工厂组装 | `data` |
 | maker`A` `B` | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` | `data` | 
 | answer | `GraphQL` | 工具 | 问卷平台 | 问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | 平台 | 开放授权 | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
@@ -67,8 +68,8 @@
 | push | `GraphQL` | 应用 | 推送服务 | 暂不支持，未来拼接到提醒中心 | - |  
 | preview | `Javascript` | 平台 | 预览服务 | 预览服务 | - |  
 | console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | 
-| copilot | `GraphQL` | 平台 | 人工智能引擎 | AI封装，目前支持QA及其训练 | - | 
-| copilot_assemble | `GraphQL` | 工具 | 人工智能产线 | 大模型设计器、超级工厂使用  | - | 
+| copilot | `GraphQL` | 平台 | 智能助手引擎 | AI封装，包括大模型/RAG/等 | - | 
+| copilot_assemble | `GraphQL` | 工具 | 智能助手工厂 | 智能助手设计器和超级工厂使用  | - | 
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
