@@ -58,9 +58,10 @@ spec:
   services:               # 授权到的服务（QService），仅描述
   - name: str()           # 服务名 
     expire: timestamp()   # 过期时间
-    features:             # 功能点列表[1]，可选
+    scopes:             # 授权功能点列表[1]，可选
     - name: str()         # 功能点标识
     - text: str()         # 功能点名称 
+    - text: str()         # 功能点类型，service 或 sitemap
     - dataType: str()     # 功能点数据类型[2]
     - value: str()
   license: str()          # 实际授权内容，JWT格式
@@ -71,7 +72,9 @@ spec:
 
 ```
 
-* [1] 功能点定义参考：[QService](https://github.com/ketanyun/docs/wiki/QService) 
+* [1] 功能点分为 `service` 和 `sitemap` 两种类型。
+  * 对于 `service` 参考：[QService](https://github.com/ketanyun/docs/wiki/QService) 
+  * 对于 `sitemap` 参考：[QSitemap](https://github.com/ketanyun/docs/wiki/QSitemap) 
 
 * [2] 功能点数据类型解释：
   * `boolean` 类型：`true` 表示该功能点被授权，`false` 和 `未给出` 视为未授权。
