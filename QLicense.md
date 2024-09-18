@@ -25,11 +25,14 @@
     features: [{             // 功能点，可选
       name: {string},        // 功能点名称
       value: {object}        // 授权值
-    }]  
+    }],
+    renewal: {
+      maxPeriod: {int}       // 最长授权时间，仅批量授权使用
+    }  
   }],
   chain: {
     issuer: {string},        // 颁发者标识，仅批量授权自动颁发需要给出
-    publicKey: {string}      // 公钥内容，即批量授权需要给出
+    publicKey: {string}      // 公钥内容，仅批量授权使用
   }
   
 }
