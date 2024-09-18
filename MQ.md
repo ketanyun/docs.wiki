@@ -44,6 +44,7 @@
 | user.task.changed | {openid} | 用户待办变化 | 
 | user.password.changed | {openid} | 用户密码变化 | 
 | user.notification.changed | {openid} | 用户提醒变化，含新提醒、已读 | 
+| user.issue.changed | {openid} | 用户工单变化，含新提醒、已读 | 
 | users.changed | `"*"` | 批量用户变化 |
 | dept.created/updated/deleted`[3]` | {部门代码} | 部门创建/更新/删除 |
 | post.created/updated/deleted`[3]` | {岗位代码} | 岗位创建/更新/删除 |
@@ -51,7 +52,6 @@
 | usersource.cdc | `"*"` | 身份权威源数据发生变化 | 
 | infoplus.user.task_changed | {用户账号@域名} | 用户待办发生变化 | 
 | infoplus.user.cc_changed | {用户账号@域名} | 用户抄送发生变化 | 
-
 
 * [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
 * [2] 应用激活/取消激活的一些解释
