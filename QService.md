@@ -37,8 +37,8 @@
 | infoplus_v2 | `REST` | 工具 | 流程接口 | [流程平台API v2](https://github.com/infoplus/docs/wiki/InfoPlusAPI) | `task` [等](https://github.com/infoplus/docs/wiki/InfoPlusAPI#scopes) |
 | infoplus_data | `GraphQL` | 流程 | 流程数据 | - | `data` |
 | infoplus_analysis | `GraphQL` | 平台 | 流程分析 | 流程数据分析 | `data` |
-| infoplus_assemble | `GraphQL` | 工具 | 流程工厂 | 流程设计器和超级工厂组装 | `data` |
-| maker`A` `B` | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` | `data` | 
+| infoplus_assemble `A` | `GraphQL` | 工具 | 流程工厂 | 流程设计器和超级工厂组装 | `data` |
+| maker`A` `B` | `GraphQL` | 工具 | 应用平台 | 数据应用开发工具 | `bootstrap` `data` | 
 | answer | `GraphQL` | 工具 | 问卷平台 | 问卷开发工具 | `bootstrap` | `api/v1[d]` |
 | oauth | `REST` | 平台 | 开放授权 | [OAuth](https://datatracker.ietf.org/doc/html/rfc6749)及其[内省](https://datatracker.ietf.org/doc/html/rfc7662)和[OIDC](https://openid.net/developers/specs/) | `openid` `introspect` | `oauth2/` | 
 | sso |  `REST` | 平台 | 统一认证 | [身份认证API](https://git.qtgl.com.cn/open/ketanyun-sdk/-/wikis/KetanyunAPIs) | `profile` 等 |
@@ -69,11 +69,13 @@
 | preview | `Javascript` | 平台 | 预览服务 | 预览服务 | - |  
 | console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | 
 | copilot | `GraphQL` | 平台 | 智能助手引擎 | AI封装，包括大模型/RAG/等 | - | 
-| copilot_assemble | `GraphQL` | 工具 | 智能助手工厂 | 智能助手设计器和超级工厂使用  | - | 
+| copilot_assemble `A` | `GraphQL` | 工具 | 智能助手工厂 | 智能助手设计器和超级工厂使用  | - | 
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
-| function`A` `B` | `GraphQL` | 工具 | 函数编排 | 函数开发与事件编排 | `data` |  
+| function `A` `B` | `GraphQL` | 工具 | 函数编排 | 函数开发与事件编排 | `data` |  
+| tabler `A` `B` | `GraphQL` | 工具 | 多维表格工厂 | 多维表格工厂 |  | `data` | 
+
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
