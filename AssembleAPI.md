@@ -299,6 +299,8 @@ type PartSource {
     kind: String
     # 源码内容
     content: String
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
     # 补丁列表
     patches: [ PartSourcePatch! ]
 }
@@ -439,6 +441,8 @@ input PartSourceInput {
     kind: String
     # 源码内容，内容未空表示删除此源码
     content: String
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
     # 是否删除，仅用于增量模式，默认 false
     delete: Boolean
 }
