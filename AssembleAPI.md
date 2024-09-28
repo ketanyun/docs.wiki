@@ -115,8 +115,10 @@ type Mutation {
         slots: [ PartSlotInput! ]
         # 要更新的依赖
         dependencies: [ DependencyInput! ]
-        # 增量更新（默认：true），仅对
+        # 增量更新（默认：true），仅对 sources 有效，不删除不存在的 source 
         incremental: Boolean
+        # 强制更新（默认：false），跳过不兼容检测 
+        force: Boolean
         # 过滤器
         filter: PartVersionFilter
     ) : PartVersion!
