@@ -60,7 +60,8 @@
   * `data.temlateId` 和 [WorkspaceAPI](https://github.com/ketanyun/docs/wiki/WorkspaceAPI) 中的 [TQ2] 查询的 `id` 参数一致 
 
 # Data结构
-* 不同的Topic对应的data的数据结构不同，本节按Topic定义同其对应的data结构 
+* 不同的Topic对应的消息中`data`字段的数据结构不同 
+
 ## datasource.cdc 
 
 ```javascript 
@@ -82,7 +83,7 @@
 ```
 
 # 使用方式 
-* 属于数据网关的内置功能，通过GraphQL协议进行Mutation（pub）和Subscription（sub）  
+* 属于数据网关的内置功能，通过GraphQL协议进行 `Mutation`（`pub`）和 `Subscription`（`sub`）  
 * pub接口 
 ```graphql 
 
