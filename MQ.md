@@ -52,6 +52,7 @@
 | usersource.cdc | `"*"` | 身份权威源数据发生变化 | 
 | infoplus.user.task_changed | {用户账号@域名} | 用户待办发生变化 | 
 | infoplus.user.cc_changed | {用户账号@域名} | 用户抄送发生变化 | 
+| factory.part.changed | {部件ID} | 应用工厂中部件定义发生变化 | 
 
 * [1] tenant参数参考[Multitenancy](https://github.com/ketanyun/docs/wiki/Multitenancy)
 * [2] 应用激活/取消激活的一些解释
@@ -79,6 +80,14 @@
 ```javascript
 {
   "password": {string},  // 密码明文 
+}
+```
+## factory.part.changed 
+
+```javascript
+{
+  "patches": [ {Patch} ],         // 补丁信息 
+  "traces": [ {Trace} ]           // 用户行为信息 
 }
 ```
 
