@@ -24,11 +24,6 @@ type Query {
     parts(filter: PartFilter) : [ Part! ]
 
     """
-    查询当前用户可管理的部件
-    """
-    partsAdmin(filter: PartFilter) : [ Part! ]
-
-    """
     查询部件详情
     """
     part(name: ID!, filter: PartFilter) : Part!
