@@ -52,6 +52,7 @@
 | taskapi | `GraphQL` | 应用 | 待办中心 | [待办中心API](https://github.com/infoplus/docs/wiki/TaskCenterAPI) | `data` | 
 | workspace | `GraphQL` | 应用 | 聚合门户 | - | `data` | 
 | appcenter | `GraphQL` | 应用 | 应用中心 | [应用中心API](WorkspaceAPI)| `?` | 
+| knowledge | `GraphQL` | 应用 | 知识中心 | - | `data` | 
 | knowledge_label | `GraphQL` | 应用 | 知识标注 | - | - | 
 | knowledge_bot | `REST` | 应用 | 知识问答 | - | - | 
 | news | `GraphQL` | 应用 | 公告中心 | 公告中心API | `data` |  
