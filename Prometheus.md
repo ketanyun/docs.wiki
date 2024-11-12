@@ -46,6 +46,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 # 具体指标
 | 模块 | 指标<br />标签 | 类型 | 解释 | 最低版本 |
 |------|-----|------|---------|------|
+| sso | user_login_total<br /> `ip` `result`  | counter | 用户登录尝试次数 | - |
 | infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | - |
 | infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 20230901 |
 | infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | - |
@@ -64,6 +65,12 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | bus | privilege_access_total<br /> `service` `type` `operation` `client` `result` | histogram | 特权接口访问次数 | 20240613 |
 | bus | license_remaining_days<br /> `service` | gauge | 授权剩余天数 | 20240613 |
 
+## user_login_total
+* 用户登录尝试次数 
+* `result`:
+  * `success`：登录成功
+  * `fail`：登录失败。包括各种可预期的问题，比如密码错、验证码错、账号冻结等
+  * `exception`：登录异常，比如和上游网络不通等不可预期的问题，需及时触发监控告警 
 
 ## infoplus:background_tasks_total
 * 流程平台后台任务运行次数 
