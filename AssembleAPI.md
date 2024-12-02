@@ -93,6 +93,25 @@ type Mutation {
     ) : Part!
 
     """
+    复制部件
+    """
+    clonePart(
+        # 被复制部件标识
+        name: ID!
+        # 显示名
+        text: String
+        # 复制深度
+        # @description("可选，shallow（默认）、deep")
+        depth: String
+        # 应用信息
+        client: ClientInput
+        # 车间信息
+        workshop: WorkshopInput
+        # 过滤器
+        filter: PartFilter
+    ) : Part!
+
+    """
     克隆部件版本
     """
     createPartVersion(
