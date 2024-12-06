@@ -52,6 +52,8 @@ type Mutation {
         description: String
         # 标签
         tags: String
+        # 扩展属性，JSON格式
+        attributes: String
         # 应用信息
         client: ClientInput
         # 车间信息
@@ -72,6 +74,8 @@ type Mutation {
         description: String
         # 标签
         tags: String
+        # 扩展属性，JSON格式
+        attributes: String
         # 应用信息
         client: ClientInput
         # 车间信息
@@ -134,9 +138,9 @@ type Mutation {
         slots: [ PartSlotInput! ]
         # 要更新的依赖
         dependencies: [ DependencyInput! ]
-        # 增量更新（默认：true），仅对 sources 有效，不删除不存在的 source 
+        # 增量更新（默认：true），仅对 sources 有效，不删除不存在的 source
         incremental: Boolean
-        # 强制更新（默认：false），跳过不兼容检测 
+        # 强制更新（默认：false），跳过不兼容检测
         force: Boolean
         # 过滤器
         filter: PartVersionFilter
@@ -320,10 +324,10 @@ type PartSource {
     kind: String
     # 源码内容
     content: String
-    # 更新时间戳，精确到毫秒
-    updated: Timestamp
     # 补丁列表
     patches: [ PartSourcePatch! ]
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
 }
 
 """
