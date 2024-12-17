@@ -254,6 +254,8 @@ type Part {
     tags: String
     # 类型，包含于 AssembleConfiguration.partKinds
     kind: String
+    # 扩展属性，JSON格式
+    attributes: String
     # OAuth 应用信息，可选
     client: Client
     # 所属车间，无车间组件视为遗留组件
