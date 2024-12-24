@@ -104,6 +104,8 @@ type Mutation {
         name: ID!
         # 显示名
         text: String
+        # 扩展属性，JSON格式
+        attributes: String
         # 复制深度
         # @description("可选，shallow（默认）、deep")
         depth: String
