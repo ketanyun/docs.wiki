@@ -257,6 +257,7 @@ type ProductVersion {
     text: String          # 人读版本号，如20210504
     timestamp: Int        # 版本发布时间
     activated: Boolean    # 是否激活（当前查询租户）
+    chartVersion: String  # 对应的Chart版本号，仅Chart安装提供
 }
 
 # 产品市场
