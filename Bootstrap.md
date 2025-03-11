@@ -10,16 +10,17 @@
 
 ```php
 # 支持增删改查。查询操作目前尚无需支持。
-CRUD "bootstrap/{type}/{name}" @returns CustomResource
+// CRUD "bootstrap/{type}/{name}" @returns CustomResource
+CRUD "bootstrap" @returns CustomResource
 ```
 * 参数表 
 
 | Parameter | Type  |  Description   | 
 |----------:|:------|:---------------|
-| type | `enum` | `QApp`、`QResource` 等，参考 [Ketanyun CRD](Home) |
-| name | `String` | 该资源名称 |
-| resource | `json` | CR完整内容 |
-| context  | `json` | 上下文数据，视具体接口而定 |
+| type | `enum` | `QApp`、`QResource` 等自定义资源类型，参考 [Ketanyun CRD](Home)。尚不支持，可从resource解析 |
+| name | `String` | 该资源名称。尚不支持，可从resource解析 |
+| resource | `json` | 自定义资源完整内容 |
+| context  | `json` | 可选，上下文数据，视具体接口而定 |
 
 * 数据类型
 
