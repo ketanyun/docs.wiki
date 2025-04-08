@@ -549,6 +549,8 @@ input PartFilter {
     # 数据过滤器
     # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
+    # 按主管部门过滤
+    dept: StringFilter
     # 网关过滤器
     _ORs: [ PartFilter ]
 }
@@ -560,6 +562,8 @@ input PartVersionFilter {
     # 数据过滤器
     # @description("用于 DataFilter 数据权限控制，目前仅支持按 workshop 过滤")
     data: StringFilter
+    # 按主管部门过滤
+    dept: StringFilter
     # 网关过滤器
     _ORs: [ PartVersionFilter ]
 }
