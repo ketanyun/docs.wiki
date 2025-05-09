@@ -127,8 +127,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
   * `blocked`：未正常授权被阻断的请求
   * `warning`：未正常授权理应被阻断的请求（过渡阶段）
   * `suspected`：
-    * 无论是否授权，大岗位（超过100人岗位）用户token的特权接口请求
-    * 无论是否授权，使用 隐式授权（implicit）模式 获取的token调用特权接口 
-
+    * 无论是否授权，大岗位（超过100人岗位）用户token的特权接口请求，且，
+    * ~~无论是否授权，使用 隐式授权（implicit）模式 获取的token调用特权接口~~
 ## bus:license_remaining_days
 * 授权剩余天数，可以为负数（表示已过期）
