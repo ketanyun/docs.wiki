@@ -256,6 +256,10 @@ type Part {
     tags: String
     # 类型，包含于 AssembleConfiguration.partKinds
     kind: String
+    # 创建时间戳，精确到毫秒
+    created: Timestamp
+    # 更新时间戳，精确到毫秒
+    updated: Timestamp
     # 扩展属性，JSON格式
     attributes: String
     # OAuth 应用信息，可选
