@@ -79,6 +79,8 @@
 | sitemap `A` `B` | `GraphQL` | 工具 | 站点地图工厂 | 站点地图工厂 | | `data` | 
 | installer | `GraphQL` | 平台 | 云原生服务 | 支持`K8s` 和 `Helm` 安装与查询 | | `data` | 
 | prometheus | `REST` | 平台 | 监控服务 | 监控时序数据库 | 仅内网访问，无鉴权 |  |
+| my | `GraphQL` | 应用 | 个人中心 | 个人中心服务 |  | `data` | 
+
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
 * `GraphQL`类型的EndPoint为其HTTP端点，参考[Serve Over HTTP](https://graphql.org/learn/serving-over-http/) 
