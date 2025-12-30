@@ -47,7 +47,7 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | 模块 | 指标<br />标签 | 类型 | 解释 | 最低版本 |
 |------|-----|------|---------|------|
 | sso | user_login_total<br /> `ip` `result`  | counter | 用户登录尝试次数 | - |
-| infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | - |
+| infoplus | messenger_invoked_total<br /> `endpoint` `event` `result`  | counter | msgr调用次数 | 20250102 |
 | infoplus | background_tasks_total<br /> `kind` `result` | counter | 后台任务运行次数 | 20230901 |
 | infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | - |
 | infoplus | triple_count<br /> `kind` | gauge | 三元组同步数量 |- |
