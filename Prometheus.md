@@ -52,10 +52,10 @@ triple_count{kind="dept", tenant="t1", } 50.0
 | infoplus | license_remaining_days<br /> `tenant` | gauge | 授权剩余天数 | - |
 | infoplus | triple_count<br /> `kind` | gauge | 三元组同步数量 |- |
 | iga | triple_tasks_total<br /> `result` | counter | 身份治理任务运行次数 | 20230629 |
-| iga | triple_count<br />  `kind` `status` | gauge | 底座三元组数量 |- |
-| iga | triple_added_total<br /> `kind` `upstream`  | counter | 底座三元组增加数累加| - |
-| iga | triple_updated_total<br /> `kind` `upstream`  | counter | 底座三元组更新数累加 |- |
-| iga | triple_deleted_total<br /> `kind` `upstream` | counter | 底座三元组删除数累加  |- |
+| iga | triple_count<br />  `kind` `status` | gauge | 底座三元组数量 | 20240411 |
+| iga | triple_added_total<br /> `kind` `upstream`  | counter | 底座三元组增加数累加| 20240411 |
+| iga | triple_updated_total<br /> `kind` `upstream`  | counter | 底座三元组更新数累加 | 20240411 |
+| iga | triple_deleted_total<br /> `kind` `upstream` | counter | 底座三元组删除数累加  | 20240411 |
 | notification | notification_api_invoked_total<br /> `channel` `type` `result` | counter | 提醒API被调用次数 |- |
 | etl | etl_tasks_total<br /> `result` | counter | 数据交换任务执行次数 |- |
 | taskapi | system_invoke_total<br /> `system` `mode` `type` `status` | counter | 接口调用次数（含推拉） | 20230519 |
