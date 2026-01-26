@@ -52,6 +52,7 @@
 | usersource.cdc | `"*"` | 身份权威源数据发生变化 | 
 | infoplus.user.task_changed | {用户账号@域名} | 用户待办发生变化 | 
 | infoplus.user.cc_changed | {用户账号@域名} | 用户抄送发生变化 | 
+| infoplus.process.changed | {流水号} | 流水的发起/办理/终止/撤回 | 
 | infoplus.workflow.changed | {流程编码@域名} | 流程定义或属性发生变化 | 
 | factory.part.changed | {部件ID} | 应用工厂中部件定义发生变化 | 
 
