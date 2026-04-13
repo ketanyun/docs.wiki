@@ -71,6 +71,7 @@
 | console | `Javascript` | 平台 | 控制台 | 控制台前端能力：数据目录选择器、人员选择器 | - | 
 | copilot | `GraphQL` | 平台 | 智能助手引擎 | AI封装，包括大模型/RAG/等 | - | 
 | copilot_assemble `A` | `GraphQL` | 工具 | 智能助手工厂 | 智能助手设计器和超级工厂使用  | - | 
+| copilot_http | `HTTP` | 工具 | 智能助手工厂 | /asr, /v1/（OpenAI兼容）  | - | 
 | search | `GraphQL` | 平台 | 全文检索 | 统计数据、索引数据查询 | `data` |  
 | trace | `GraphQL` | 平台 | 行为追踪 | 用户行为追踪服务 | `data` | 
 | dba | `REST` | 平台 | 数据库自动运维 | 数据库自动运维bootstrap服务 | `bootstrap` |  
