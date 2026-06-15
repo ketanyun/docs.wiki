@@ -82,6 +82,8 @@
 | prometheus | `REST` | 平台 | 监控服务 | 监控时序数据库 | 仅内网访问，无鉴权 |  |
 | my | `GraphQL` | 应用 | 个人中心 | 个人中心服务 |  | `data` | 
 | twins | `GraphQL` | 平台 | 数字员工 | 数字员工平台 |  | `data` | 
+| mcps | `GraphQL` | 平台 | 智能体插件 | MCP服务 |  | `data` | 
+| skills | `GraphQL` | 平台 | 智能体技能 | Agent SKILLs 服务 |  | `data` | 
 
 
 * `REST`类型的服务 EndPoint 为其提供API的基础地址，一般是其 ContextPath 
