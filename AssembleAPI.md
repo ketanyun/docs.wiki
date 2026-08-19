@@ -31,12 +31,12 @@ type Query {
     """
     查询部件版本详情
     """
-    partVersion(name: ID!, filter: PartVersionFilter) : PartVersion!
+    partVersion(name: ID!, options: String, filter: PartVersionFilter) : PartVersion!
 
     """
     导出部件版本详情
     """
-    exportPartVersion(name: ID! filter: PartVersionFilter) : PartVersion!
+    exportPartVersion(name: ID!, options: String, filter: PartVersionFilter) : PartVersion!
 }
 
 type Mutation {
