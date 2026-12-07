@@ -10,6 +10,8 @@
 * 通过在 `OAuth授权` 增加 `privilege` 授权范围（`scope`）
 ### 阻断逻辑（报 `PRIVILEGE_BLOCKED` 错误码）
 * 没有 `privilege` 授权范围，阻断并报 `PRIVILEGE_SCOPE_REQUIRED` 错误
-* 有 `privilege` 授权范围，但授权用户有权限的`用户范围超过过大`，阻断并报 `PRIVILEGE_USER_BLOCKED` 错误
-  * `用户范围超过过大`，是指其某项 [UserFilter](https://github.com/infoplus/docs/wiki/UserFilter) 人数超过100人，比如 "*:Teacher" 
-
+* 有 `privilege` 授权范围，但授权用户有权限的`用户授权范围过大`（肠胃），阻断并报 `PRIVILEGE_USER_BLOCKED` 错误
+  * `用户授权范围过大`：指该用户有权限的[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)存在人数超过100人的项。比如 "*:Teacher" 
+### FAQ
+* 如果业务逻辑上的确需要大范围用户授权，比如所有用户都可以查询其他用户添加为日程联系人
+* 注意[用户身份选择器/CONSOLE_USER_SELECTOR_URL](https://github.com/ketanyun/docs/wiki/QService) 目前仅提供给特权用户使用
