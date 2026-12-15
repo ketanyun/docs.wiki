@@ -11,7 +11,10 @@
 * `用户级token`：仅支持小用户范围授权。否则报 `PRIVILEGE_USERS_EXCEEDED`（`用户授权范围过大[2]`）
 ### 注：
 * [1] `privilege` 授权范围 仅支持 `client_credentials`，不支持 `implicit` 或者 `authorization_code` 授权方式
-* [2] 用户授权范围过大`：指该用户有权限的[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)存在人数超过100人的项。比如 "*:Students" 
+* [2] 用户授权范围过大`：指该用户有权限的[UserFilter](https://github.com/infoplus/docs/wiki/UserFilter)项中，拥有该接口的权限仅由范围超过100人（可配置）的项获得。比如用户因如下身份拥有该权限：
+  * 普通用户(10000人)，拒绝
+  * 管理员(10人），通过
+  * 普通用户(10000人)+管理员(10人），通过 
 * [3] 如果业务逻辑上的确需要大范围用户授权，则需应用自行封装，通过 `client_credentials` + `privilege` 方式授权
   * 举例：场地预约时，所有用户都可以查询和添加其他所有用户
 * [4] 注意[用户身份选择器/CONSOLE_USER_SELECTOR_URL](https://github.com/ketanyun/docs/wiki/QService) 目前仅提供给特权用户使用 
